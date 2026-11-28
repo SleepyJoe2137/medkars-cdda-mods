@@ -29,7 +29,6 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 
 ## 1. Hub 01 Hardshell
 
-![Hub 01 Hardshell Showcase]
 
 Adds high-end Hub 01 tactical armor, a craftable stealth camouflage netting layer, a starting profession, trader inventory, and NPC loadouts — all with male/female UltiCa sprites.
 
@@ -46,7 +45,6 @@ Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
 ## 2. Visible Items
 
-[Visible Items - NVGs & Headgear]
 
 Makes night vision goggles, infrared/AR headgear, and slung firearms visibly render on your character in **UltiCa** via lightweight, zero-weight `AURA`-layer visual overlays synced automatically by Effect-On-Condition (`EOC`) rules.
 
