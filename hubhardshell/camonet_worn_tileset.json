@@ -1,0 +1,25 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [ "UltimateCataclysm" ],
+    "tiles-new": [
+      {
+        "file": "cloak_camonet_worn.png",
+        "sprite_width": 32,
+        "sprite_height": 36,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -8,
+        "tiles": [
+          {
+            "id": [ "overlay_male_worn_cloak_camonet", "overlay_worn_cloak_camonet" ],
+            "fg": 0
+          },
+          {
+            "id": "overlay_female_worn_cloak_camonet",
+            "fg": 1
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "type": "enchantment",
+    "id": "ench_vis_military_nvg_off",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_MILITARY_NVG_OFF"
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_vis_military_nvg_on",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_MILITARY_NVG_ON"
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_vis_advanced_gpnvg_off",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_ADVANCED_GPNVG_OFF"
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_vis_advanced_gpnvg_on",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_ADVANCED_GPNVG_ON"
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_vis_enhanced_nvg_off",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_ENHANCED_NVG_OFF"
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_vis_enhanced_nvg_on",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [
+      "VIS_ENHANCED_NVG_ON"
+    ]
+  }
+]

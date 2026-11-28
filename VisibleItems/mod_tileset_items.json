@@ -1,0 +1,25 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [ "UltimateCataclysm" ],
+    "tiles-new": [
+      {
+        "file": "visible_nvgs_items.png",
+        "sprite_width": 20,
+        "sprite_height": 20,
+        "sprite_offset_x": 6,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": [ "military_nvg", "military_nvg_on" ], "fg": 0 },
+          { "id": [ "advanced_gpnvg", "advanced_gpnvg_on" ], "fg": 1 },
+          { "id": [ "enhanced_nvg", "enhanced_nvg_on" ], "fg": 2 },
+          { "id": [ "goggles_nv", "goggles_nv_on" ], "fg": 3 },
+          { "id": [ "goggles_ir", "goggles_ir_on" ], "fg": 4 },
+          { "id": [ "military_vis_aug_system", "military_vis_aug_system_on" ], "fg": 5 },
+          { "id": [ "robofac_head_rig", "robofac_head_rig_nv" ], "fg": 6 },
+          { "id": [ "robofac_head_rig_ar", "robofac_head_rig_ar_on" ], "fg": 7 }
+        ]
+      }
+    ]
+  }
+]

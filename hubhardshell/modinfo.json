@@ -1,0 +1,11 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "hubhardshell",
+    "name": "Hub 01 Hardshell",
+    "authors": [ "Medkar" ],
+    "description": "Adds Hub 01 hardshell armor and a craftable woodland camouflage leaf suit (both with UltiCa sprites), a starting Armored Mercenary profession, Hub 01 trader stock, and updated Hub 01/Ancilla NPC loadouts.",
+    "category": "items",
+    "dependencies": [ "dda" ]
+  }
+]

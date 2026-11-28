@@ -1,0 +1,15 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "visible_items",
+    "name": "Visible Items",
+    "authors": [
+      "Medkar"
+    ],
+    "description": "Makes helmet-mounted NVGs, standalone NVG/IR/AR headgear, and firearms carried on rifle slings, single-point slings, back holsters, and load-bearing vest slings visibly render on characters in the UltiCa tileset.",
+    "category": "graphical",
+    "dependencies": [
+      "dda"
+    ]
+  }
+]

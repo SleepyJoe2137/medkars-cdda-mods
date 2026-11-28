@@ -1,0 +1,643 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "visible_guns_worn.png",
+        "sprite_width": 32,
+        "sprite_height": 48,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -16,
+        "tiles": [
+          {
+            "id": [
+              "overlay_male_worn_mossberg_500",
+              "overlay_female_worn_mossberg_500",
+              "overlay_worn_mossberg_500"
+            ],
+            "fg": 20
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_ar_black",
+              "overlay_worn_vis_gun_back_ar_black"
+            ],
+            "fg": 0
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_ar_black",
+            "fg": 21
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_ar_black",
+              "overlay_worn_vis_gun_front_ar_black"
+            ],
+            "fg": 42
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_ar_black",
+            "fg": 63
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_ar_black",
+              "overlay_worn_vis_gun_vest_ar_black"
+            ],
+            "fg": 84
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_ar_black",
+            "fg": 105
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_ar_fde",
+              "overlay_worn_vis_gun_back_ar_fde"
+            ],
+            "fg": 1
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_ar_fde",
+            "fg": 22
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_ar_fde",
+              "overlay_worn_vis_gun_front_ar_fde"
+            ],
+            "fg": 43
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_ar_fde",
+            "fg": 64
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_ar_fde",
+              "overlay_worn_vis_gun_vest_ar_fde"
+            ],
+            "fg": 85
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_ar_fde",
+            "fg": 106
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_battle_rifle",
+              "overlay_worn_vis_gun_back_battle_rifle"
+            ],
+            "fg": 2
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_battle_rifle",
+            "fg": 23
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_battle_rifle",
+              "overlay_worn_vis_gun_front_battle_rifle"
+            ],
+            "fg": 44
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_battle_rifle",
+            "fg": 65
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_battle_rifle",
+              "overlay_worn_vis_gun_vest_battle_rifle"
+            ],
+            "fg": 86
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_battle_rifle",
+            "fg": 107
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_ak_wood",
+              "overlay_worn_vis_gun_back_ak_wood"
+            ],
+            "fg": 3
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_ak_wood",
+            "fg": 24
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_ak_wood",
+              "overlay_worn_vis_gun_front_ak_wood"
+            ],
+            "fg": 45
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_ak_wood",
+            "fg": 66
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_ak_wood",
+              "overlay_worn_vis_gun_vest_ak_wood"
+            ],
+            "fg": 87
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_ak_wood",
+            "fg": 108
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_ak_modern",
+              "overlay_worn_vis_gun_back_ak_modern"
+            ],
+            "fg": 4
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_ak_modern",
+            "fg": 25
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_ak_modern",
+              "overlay_worn_vis_gun_front_ak_modern"
+            ],
+            "fg": 46
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_ak_modern",
+            "fg": 67
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_ak_modern",
+              "overlay_worn_vis_gun_vest_ak_modern"
+            ],
+            "fg": 88
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_ak_modern",
+            "fg": 109
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_wood_rifle",
+              "overlay_worn_vis_gun_back_wood_rifle"
+            ],
+            "fg": 5
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_wood_rifle",
+            "fg": 26
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_wood_rifle",
+              "overlay_worn_vis_gun_front_wood_rifle"
+            ],
+            "fg": 47
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_wood_rifle",
+            "fg": 68
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_wood_rifle",
+              "overlay_worn_vis_gun_vest_wood_rifle"
+            ],
+            "fg": 89
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_wood_rifle",
+            "fg": 110
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_synth_rifle",
+              "overlay_worn_vis_gun_back_synth_rifle"
+            ],
+            "fg": 6
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_synth_rifle",
+            "fg": 27
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_synth_rifle",
+              "overlay_worn_vis_gun_front_synth_rifle"
+            ],
+            "fg": 48
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_synth_rifle",
+            "fg": 69
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_synth_rifle",
+              "overlay_worn_vis_gun_vest_synth_rifle"
+            ],
+            "fg": 90
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_synth_rifle",
+            "fg": 111
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_bullpup_mil",
+              "overlay_worn_vis_gun_back_bullpup_mil"
+            ],
+            "fg": 7
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_bullpup_mil",
+            "fg": 28
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_bullpup_mil",
+              "overlay_worn_vis_gun_front_bullpup_mil"
+            ],
+            "fg": 49
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_bullpup_mil",
+            "fg": 70
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_bullpup_mil",
+              "overlay_worn_vis_gun_vest_bullpup_mil"
+            ],
+            "fg": 91
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_bullpup_mil",
+            "fg": 112
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_scifi_energy",
+              "overlay_worn_vis_gun_back_scifi_energy"
+            ],
+            "fg": 8
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_scifi_energy",
+            "fg": 29
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_scifi_energy",
+              "overlay_worn_vis_gun_front_scifi_energy"
+            ],
+            "fg": 50
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_scifi_energy",
+            "fg": 71
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_scifi_energy",
+              "overlay_worn_vis_gun_vest_scifi_energy"
+            ],
+            "fg": 92
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_scifi_energy",
+            "fg": 113
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_sniper",
+              "overlay_worn_vis_gun_back_sniper"
+            ],
+            "fg": 9
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_sniper",
+            "fg": 30
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_sniper",
+              "overlay_worn_vis_gun_front_sniper"
+            ],
+            "fg": 51
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_sniper",
+            "fg": 72
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_sniper",
+              "overlay_worn_vis_gun_vest_sniper"
+            ],
+            "fg": 93
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_sniper",
+            "fg": 114
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_lmg",
+              "overlay_worn_vis_gun_back_lmg"
+            ],
+            "fg": 10
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_lmg",
+            "fg": 31
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_lmg",
+              "overlay_worn_vis_gun_front_lmg"
+            ],
+            "fg": 52
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_lmg",
+            "fg": 73
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_lmg",
+              "overlay_worn_vis_gun_vest_lmg"
+            ],
+            "fg": 94
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_lmg",
+            "fg": 115
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_wood_shotgun",
+              "overlay_worn_vis_gun_back_wood_shotgun"
+            ],
+            "fg": 11
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_wood_shotgun",
+            "fg": 32
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_wood_shotgun",
+              "overlay_worn_vis_gun_front_wood_shotgun"
+            ],
+            "fg": 53
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_wood_shotgun",
+            "fg": 74
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_wood_shotgun",
+              "overlay_worn_vis_gun_vest_wood_shotgun"
+            ],
+            "fg": 95
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_wood_shotgun",
+            "fg": 116
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_double_shotgun",
+              "overlay_worn_vis_gun_back_double_shotgun"
+            ],
+            "fg": 12
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_double_shotgun",
+            "fg": 33
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_double_shotgun",
+              "overlay_worn_vis_gun_front_double_shotgun"
+            ],
+            "fg": 54
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_double_shotgun",
+            "fg": 75
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_double_shotgun",
+              "overlay_worn_vis_gun_vest_double_shotgun"
+            ],
+            "fg": 96
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_double_shotgun",
+            "fg": 117
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_tac_shotgun",
+              "overlay_worn_vis_gun_back_tac_shotgun"
+            ],
+            "fg": 13
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_tac_shotgun",
+            "fg": 34
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_tac_shotgun",
+              "overlay_worn_vis_gun_front_tac_shotgun"
+            ],
+            "fg": 55
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_tac_shotgun",
+            "fg": 76
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_tac_shotgun",
+              "overlay_worn_vis_gun_vest_tac_shotgun"
+            ],
+            "fg": 97
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_tac_shotgun",
+            "fg": 118
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_smg_tac",
+              "overlay_worn_vis_gun_back_smg_tac"
+            ],
+            "fg": 14
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_smg_tac",
+            "fg": 35
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_smg_tac",
+              "overlay_worn_vis_gun_front_smg_tac"
+            ],
+            "fg": 56
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_smg_tac",
+            "fg": 77
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_smg_tac",
+              "overlay_worn_vis_gun_vest_smg_tac"
+            ],
+            "fg": 98
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_smg_tac",
+            "fg": 119
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_smg_classic",
+              "overlay_worn_vis_gun_back_smg_classic"
+            ],
+            "fg": 15
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_smg_classic",
+            "fg": 36
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_smg_classic",
+              "overlay_worn_vis_gun_front_smg_classic"
+            ],
+            "fg": 57
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_smg_classic",
+            "fg": 78
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_smg_classic",
+              "overlay_worn_vis_gun_vest_smg_classic"
+            ],
+            "fg": 99
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_smg_classic",
+            "fg": 120
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_gl_launcher",
+              "overlay_worn_vis_gun_back_gl_launcher"
+            ],
+            "fg": 16
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_gl_launcher",
+            "fg": 37
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_gl_launcher",
+              "overlay_worn_vis_gun_front_gl_launcher"
+            ],
+            "fg": 58
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_gl_launcher",
+            "fg": 79
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_gl_launcher",
+              "overlay_worn_vis_gun_vest_gl_launcher"
+            ],
+            "fg": 100
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_gl_launcher",
+            "fg": 121
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_rocket_tube",
+              "overlay_worn_vis_gun_back_rocket_tube"
+            ],
+            "fg": 17
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_rocket_tube",
+            "fg": 38
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_flamethrower",
+              "overlay_worn_vis_gun_back_flamethrower"
+            ],
+            "fg": 18
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_flamethrower",
+            "fg": 39
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_back_compact",
+              "overlay_worn_vis_gun_back_compact"
+            ],
+            "fg": 19
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_back_compact",
+            "fg": 40
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_front_compact",
+              "overlay_worn_vis_gun_front_compact"
+            ],
+            "fg": 61
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_front_compact",
+            "fg": 82
+          },
+          {
+            "id": [
+              "overlay_male_worn_vis_gun_vest_compact",
+              "overlay_worn_vis_gun_vest_compact"
+            ],
+            "fg": 103
+          },
+          {
+            "id": "overlay_female_worn_vis_gun_vest_compact",
+            "fg": 124
+          }
+        ]
+      }
+    ]
+  }
+]

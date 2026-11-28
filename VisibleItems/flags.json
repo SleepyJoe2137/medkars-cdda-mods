@@ -1,0 +1,130 @@
+[
+  {
+    "id": "VIS_WORN_MIL_OFF",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_MIL_ON",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_GPNVG_OFF",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_GPNVG_ON",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_ENH_OFF",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_ENH_ON",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_GUN_BACK",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_WORN_GUN_FRONT",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUNMOD_FRONT_SLING",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_SLING_BACK",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_SLING_FRONT",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_SLING_VEST",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_AR_BLACK",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_AR_FDE",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_BATTLE_RIFLE",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_AK_WOOD",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_AK_MODERN",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_WOOD_RIFLE",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_SYNTH_RIFLE",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_BULLPUP_MIL",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_SCIFI_ENERGY",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_SNIPER",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_LMG",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_WOOD_SHOTGUN",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_DOUBLE_SHOTGUN",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_TAC_SHOTGUN",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_SMG_TAC",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_SMG_CLASSIC",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_GL_LAUNCHER",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_ROCKET_TUBE",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_FLAMETHROWER",
+    "type": "json_flag"
+  },
+  {
+    "id": "VIS_GUN_COMPACT",
+    "type": "json_flag"
+  }
+]

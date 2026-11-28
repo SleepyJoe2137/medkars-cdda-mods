@@ -1,0 +1,259 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_SYNC",
+    "effect": [
+      {
+        "run_eocs": [
+          "EOC_VIS_SYNC_MIL_OFF",
+          "EOC_VIS_SYNC_MIL_ON",
+          "EOC_VIS_SYNC_GPNVG_OFF",
+          "EOC_VIS_SYNC_GPNVG_ON",
+          "EOC_VIS_SYNC_ENH_OFF",
+          "EOC_VIS_SYNC_ENH_ON"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_MIL_OFF",
+    "condition": { "u_has_trait": "VIS_MILITARY_NVG_OFF" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_MIL_OFF" } },
+        "then": [ { "u_spawn_item": "vis_overlay_military_nvg_off", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_MIL_OFF" },
+            { "u_has_item": "vis_overlay_military_nvg_off" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_military_nvg_off" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_MIL_ON",
+    "condition": { "u_has_trait": "VIS_MILITARY_NVG_ON" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_MIL_ON" } },
+        "then": [ { "u_spawn_item": "vis_overlay_military_nvg_on", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_MIL_ON" },
+            { "u_has_item": "vis_overlay_military_nvg_on" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_military_nvg_on" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_GPNVG_OFF",
+    "condition": { "u_has_trait": "VIS_ADVANCED_GPNVG_OFF" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_GPNVG_OFF" } },
+        "then": [ { "u_spawn_item": "vis_overlay_advanced_gpnvg_off", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_GPNVG_OFF" },
+            { "u_has_item": "vis_overlay_advanced_gpnvg_off" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_advanced_gpnvg_off" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_GPNVG_ON",
+    "condition": { "u_has_trait": "VIS_ADVANCED_GPNVG_ON" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_GPNVG_ON" } },
+        "then": [ { "u_spawn_item": "vis_overlay_advanced_gpnvg_on", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_GPNVG_ON" },
+            { "u_has_item": "vis_overlay_advanced_gpnvg_on" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_advanced_gpnvg_on" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_ENH_OFF",
+    "condition": { "u_has_trait": "VIS_ENHANCED_NVG_OFF" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_ENH_OFF" } },
+        "then": [ { "u_spawn_item": "vis_overlay_enhanced_nvg_off", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_ENH_OFF" },
+            { "u_has_item": "vis_overlay_enhanced_nvg_off" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_enhanced_nvg_off" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_SYNC_ENH_ON",
+    "condition": { "u_has_trait": "VIS_ENHANCED_NVG_ON" },
+    "effect": [
+      {
+        "if": { "not": { "u_has_worn_with_flag": "VIS_WORN_ENH_ON" } },
+        "then": [ { "u_spawn_item": "vis_overlay_enhanced_nvg_on", "suppress_message": true, "force_equip": true } ]
+      }
+    ],
+    "false_effect": [
+      {
+        "if": {
+          "or": [
+            { "u_has_worn_with_flag": "VIS_WORN_ENH_ON" },
+            { "u_has_item": "vis_overlay_enhanced_nvg_on" }
+          ]
+        },
+        "then": [ { "u_remove_item_with": "vis_overlay_enhanced_nvg_on" } ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_CLEAR_ALL",
+    "effect": [
+      { "u_remove_item_with": "vis_overlay_military_nvg_off" },
+      { "u_remove_item_with": "vis_overlay_military_nvg_on" },
+      { "u_remove_item_with": "vis_overlay_advanced_gpnvg_off" },
+      { "u_remove_item_with": "vis_overlay_advanced_gpnvg_on" },
+      { "u_remove_item_with": "vis_overlay_enhanced_nvg_off" },
+      { "u_remove_item_with": "vis_overlay_enhanced_nvg_on" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_WEAR",
+    "eoc_type": "EVENT",
+    "required_event": "character_wears_item",
+    "condition": {
+      "not": {
+        "or": [
+          { "compare_string": [ "vis_overlay_military_nvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_military_nvg_on", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_advanced_gpnvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_advanced_gpnvg_on", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_enhanced_nvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_enhanced_nvg_on", { "context_val": "itype" } ] }
+        ]
+      }
+    },
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_TAKEOFF",
+    "eoc_type": "EVENT",
+    "required_event": "character_takeoff_item",
+    "condition": {
+      "not": {
+        "or": [
+          { "compare_string": [ "vis_overlay_military_nvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_military_nvg_on", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_advanced_gpnvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_advanced_gpnvg_on", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_enhanced_nvg_off", { "context_val": "itype" } ] },
+          { "compare_string": [ "vis_overlay_enhanced_nvg_on", { "context_val": "itype" } ] }
+        ]
+      }
+    },
+    "effect": [
+      {
+        "if": {
+          "or": [
+            { "compare_string": [ "helmet_army", { "context_val": "itype" } ] },
+            { "compare_string": [ "tac_helmet", { "context_val": "itype" } ] },
+            { "compare_string": [ "tac_fullhelmet", { "context_val": "itype" } ] },
+            { "compare_string": [ "flight_helmet", { "context_val": "itype" } ] },
+            { "compare_string": [ "flight_helmet_on", { "context_val": "itype" } ] },
+            { "compare_string": [ "airsoft_helmet", { "context_val": "itype" } ] },
+            { "compare_string": [ "helmet_motor_modified", { "context_val": "itype" } ] },
+            { "compare_string": [ "combat_exoskeleton_light", { "context_val": "itype" } ] },
+            { "compare_string": [ "combat_exoskeleton_medium", { "context_val": "itype" } ] },
+            { "compare_string": [ "combat_exoskeleton_heavy", { "context_val": "itype" } ] },
+            { "compare_string": [ "robofac_hardshell_armor", { "context_val": "itype" } ] },
+            { "compare_string": [ "robofac_hardshell_armor_on", { "context_val": "itype" } ] }
+          ]
+        },
+        "then": [ { "run_eocs": "EOC_VIS_CLEAR_ALL" } ]
+      },
+      { "run_eocs": "EOC_VIS_NVG_SYNC", "time_in_future": 1 }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_ACTIVITY",
+    "eoc_type": "EVENT",
+    "required_event": "character_finished_activity",
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_DESTROY",
+    "eoc_type": "EVENT",
+    "required_event": "character_armor_destroyed",
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC", "time_in_future": 1 } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_GAIN_GREEN",
+    "eoc_type": "EVENT",
+    "required_event": "character_gains_effect",
+    "condition": { "compare_string": [ "nvg_green", { "context_val": "effect" } ] },
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_ON_LOSE_GREEN",
+    "eoc_type": "EVENT",
+    "required_event": "character_loses_effect",
+    "condition": { "compare_string": [ "nvg_green", { "context_val": "effect" } ] },
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_NVG_SYNC_FALLBACK",
+    "eoc_type": "RECURRING",
+    "global": true,
+    "recurrence": 1,
+    "effect": [ { "run_eocs": "EOC_VIS_NVG_SYNC" } ]
+  }
+]

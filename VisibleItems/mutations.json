@@ -1,0 +1,74 @@
+[
+  {
+    "type": "mutation",
+    "id": "VIS_MILITARY_NVG_OFF",
+    "name": {
+      "str": "Mounted NVGs (raised)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_MILITARY_NVG_ON",
+    "name": {
+      "str": "Mounted NVGs (lowered)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_ADVANCED_GPNVG_OFF",
+    "name": {
+      "str": "Mounted GPNVG (raised)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_ADVANCED_GPNVG_ON",
+    "name": {
+      "str": "Mounted GPNVG (lowered)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_ENHANCED_NVG_OFF",
+    "name": {
+      "str": "Mounted Enhanced NVGs (raised)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_ENHANCED_NVG_ON",
+    "name": {
+      "str": "Mounted Enhanced NVGs (lowered)"
+    },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  }
+]

@@ -1,0 +1,5720 @@
+[
+  {
+    "abstract": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str_sp": "slung weapon overlay"
+    },
+    "description": "Visual overlay representing a slung firearm.",
+    "weight": "0 g",
+    "volume": "0 ml",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": "[",
+    "color": "dark_gray",
+    "warmth": 0,
+    "material_thickness": 0,
+    "environmental_protection": 0,
+    "max_worn": 1,
+    "armor": [
+      {
+        "encumbrance": 0,
+        "coverage": 0,
+        "covers": [
+          "torso"
+        ],
+        "layers": [
+          "AURA"
+        ]
+      }
+    ],
+    "flags": [
+      "AURA",
+      "SEMITANGIBLE",
+      "ZERO_WEIGHT",
+      "UNBREAKABLE",
+      "NO_TAKEOFF",
+      "NO_DROP",
+      "TRADER_AVOID",
+      "NO_SALVAGE",
+      "OVERSIZE",
+      "ALLOWS_NATURAL_ATTACKS"
+    ]
+  },
+  {
+    "id": "vis_gun_back_ar_black",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung black AR carbine"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_ar_black",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung black AR carbine"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_ar_black",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung black AR carbine"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_ar_fde",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung tan tactical rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_ar_fde",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung tan tactical rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_ar_fde",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung tan tactical rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_battle_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung battle rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_battle_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung battle rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_battle_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung battle rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_ak_wood",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung wooden AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_ak_wood",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung wooden AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_ak_wood",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung wooden AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_ak_modern",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung modern AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_ak_modern",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung modern AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_ak_modern",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung modern AK rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_wood_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung wooden rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_wood_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung wooden rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_wood_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung wooden rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_synth_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung synthetic rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_synth_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung synthetic rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_synth_rifle",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung synthetic rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_bullpup_mil",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung bullpup rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_bullpup_mil",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung bullpup rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_bullpup_mil",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung bullpup rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_scifi_energy",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung energy rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_scifi_energy",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung energy rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_scifi_energy",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung energy rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_sniper",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung precision rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_sniper",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung precision rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_sniper",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung precision rifle"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_lmg",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung machine gun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_lmg",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung machine gun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_lmg",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung machine gun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_wood_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung wooden shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_wood_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung wooden shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_wood_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung wooden shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_double_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung double-barrel shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_double_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung double-barrel shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_double_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung double-barrel shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_tac_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung tactical shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_tac_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung tactical shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_tac_shotgun",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung tactical shotgun"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_smg_tac",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung tactical SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_smg_tac",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung tactical SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_smg_tac",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung tactical SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_smg_classic",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung classic SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_smg_classic",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung classic SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_smg_classic",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung classic SMG"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_gl_launcher",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung grenade launcher"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_gl_launcher",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung grenade launcher"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_gl_launcher",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung grenade launcher"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_rocket_tube",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung rocket launcher"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_flamethrower",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung flamethrower"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_back_compact",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "back-slung compact firearm"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_BACK"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_front_compact",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "front-slung compact firearm"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "vis_gun_vest_compact",
+    "copy-from": "vis_gun_overlay_base",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str_sp": "vest-slung compact firearm"
+    },
+    "extend": {
+      "flags": [
+        "VIS_WORN_GUN_FRONT"
+      ]
+    }
+  },
+  {
+    "id": "shoulder_strap_front",
+    "copy-from": "shoulder_strap_front",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR",
+      "GUNMOD"
+    ],
+    "looks_like": "shoulder_strap",
+    "extend": {
+      "flags": [
+        "VIS_GUNMOD_FRONT_SLING"
+      ]
+    }
+  },
+  {
+    "id": "single_sling",
+    "copy-from": "single_sling",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "slingpack",
+    "extend": {
+      "flags": [
+        "VIS_SLING_FRONT"
+      ]
+    },
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1000 ml",
+        "max_contains_volume": "8 L",
+        "max_contains_weight": "8200 g",
+        "max_item_length": "120 cm",
+        "moves": 30,
+        "inherits_flags": true
+      }
+    ]
+  },
+  {
+    "id": "back_holster",
+    "copy-from": "back_holster",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "quiver_large",
+    "extend": {
+      "flags": [
+        "VIS_SLING_BACK"
+      ]
+    },
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1500 ml",
+        "max_contains_volume": "9 L",
+        "max_contains_weight": "10 kg",
+        "max_item_length": "133 cm",
+        "moves": 150,
+        "volume_encumber_modifier": 0.4,
+        "inherits_flags": true
+      }
+    ]
+  },
+  {
+    "id": "load_bearing_vest_sling",
+    "copy-from": "load_bearing_vest_sling",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "load_bearing_vest",
+    "extend": {
+      "flags": [
+        "VIS_SLING_VEST"
+      ]
+    },
+    "pocket_data": [
+      {
+        "description": "Rifle sling.",
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1000 ml",
+        "max_contains_volume": "8 L",
+        "max_contains_weight": "8200 g",
+        "max_item_length": "120 cm",
+        "//": "volume encumber set high since the whole vest is already scaled. This equals .4 overall",
+        "volume_encumber_modifier": 1.6,
+        "moves": 30,
+        "inherits_flags": true
+      }
+    ]
+  },
+  {
+    "id": "heavy_load_bearing_vest_sling",
+    "copy-from": "heavy_load_bearing_vest_sling",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "heavy_load_bearing_vest",
+    "extend": {
+      "flags": [
+        "VIS_SLING_VEST"
+      ]
+    },
+    "pocket_data": [
+      {
+        "description": "Rifle sling.",
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1000 ml",
+        "max_contains_volume": "8 L",
+        "max_contains_weight": "8200 g",
+        "max_item_length": "120 cm",
+        "//": "volume encumber set high since the whole vest is already scaled. This equals .4 overall",
+        "volume_encumber_modifier": 2,
+        "moves": 30,
+        "inherits_flags": true
+      }
+    ]
+  },
+  {
+    "id": "heavy_load_bearing_vest_breacher",
+    "copy-from": "heavy_load_bearing_vest_breacher",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "heavy_load_bearing_vest",
+    "extend": {
+      "flags": [
+        "VIS_SLING_VEST"
+      ]
+    },
+    "pocket_data": [
+      {
+        "description": "Rifle sling.",
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1000 ml",
+        "max_contains_volume": "8 L",
+        "max_contains_weight": "8200 g",
+        "max_item_length": "120 cm",
+        "//": "volume encumber set high since the whole vest is already scaled. This equals .4 overall",
+        "volume_encumber_modifier": 2,
+        "moves": 30,
+        "inherits_flags": true
+      },
+      {
+        "description": "Breaching shotgun magnets.",
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1 L",
+        "max_contains_volume": "4 L",
+        "max_contains_weight": "8200 g",
+        "min_item_length": "45 cm",
+        "max_item_length": "80 cm",
+        "//": "volume encumber set high since the whole vest is already scaled. This equals .4 overall",
+        "volume_encumber_modifier": 2,
+        "moves": 60,
+        "inherits_flags": true
+      }
+    ]
+  },
+  {
+    "id": "survivor_vest",
+    "copy-from": "survivor_vest",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "looks_like": "tacvest",
+    "extend": {
+      "flags": [
+        "VIS_SLING_VEST"
+      ]
+    },
+    "pocket_data": [
+      {
+        "description": "Rifle sling.",
+        "pocket_type": "CONTAINER",
+        "holster": true,
+        "min_item_volume": "1000 ml",
+        "max_contains_volume": "8 L",
+        "max_contains_weight": "8200 g",
+        "max_item_length": "120 cm",
+        "volume_encumber_modifier": 0.4,
+        "moves": 30,
+        "inherits_flags": true
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "1500 ml",
+        "max_contains_weight": "5 kg",
+        "max_item_length": "20 cm",
+        "volume_encumber_modifier": 0.3,
+        "moves": 80
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "1500 ml",
+        "max_contains_weight": "5 kg",
+        "max_item_length": "20 cm",
+        "volume_encumber_modifier": 0.3,
+        "moves": 80
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "1500 ml",
+        "max_contains_weight": "5 kg",
+        "max_item_length": "20 cm",
+        "volume_encumber_modifier": 0.3,
+        "moves": 80
+      }
+    ]
+  },
+  {
+    "id": "1895sbl",
+    "copy-from": "1895sbl",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "1911_22",
+    "copy-from": "1911_22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "1911"
+  },
+  {
+    "id": "2_shot_special",
+    "copy-from": "2_shot_special",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "460_xvr",
+    "copy-from": "460_xvr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "AT4",
+    "copy-from": "AT4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m3_carlgustav"
+  },
+  {
+    "id": "LAW",
+    "copy-from": "LAW",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "M24",
+    "copy-from": "M24",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "TDI",
+    "copy-from": "TDI",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "air_pistol_beretta_9mm",
+    "copy-from": "air_pistol_beretta_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m9"
+  },
+  {
+    "id": "airspeargun",
+    "copy-from": "airspeargun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ak308",
+    "copy-from": "ak308",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AK_MODERN"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ak47",
+    "copy-from": "ak47",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AK_WOOD"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ak556",
+    "copy-from": "ak556",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AK_MODERN"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ak74_semi",
+    "copy-from": "ak74_semi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AK_MODERN"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "aksemi",
+    "copy-from": "aksemi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AK_WOOD"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ar10",
+    "copy-from": "ar10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ar12_shotgun",
+    "copy-from": "ar12_shotgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "as50",
+    "copy-from": "as50",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "m107a1"
+  },
+  {
+    "id": "ashot",
+    "copy-from": "ashot",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "atgm_launcher",
+    "copy-from": "atgm_launcher",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "axmc",
+    "copy-from": "axmc",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "bbgun",
+    "copy-from": "bbgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "benelli_m4",
+    "copy-from": "benelli_m4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "benelli_sa",
+    "copy-from": "benelli_sa",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "benelli_tsa",
+    "copy-from": "benelli_tsa",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "bfr",
+    "copy-from": "bfr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "bigun",
+    "copy-from": "bigun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "bio_emp_gun",
+    "copy-from": "bio_emp_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    }
+  },
+  {
+    "id": "bio_laser_gun",
+    "copy-from": "bio_laser_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "v29"
+  },
+  {
+    "id": "bio_lightning",
+    "copy-from": "bio_lightning",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "laser_rifle"
+  },
+  {
+    "id": "bio_shotgun_gun",
+    "copy-from": "bio_shotgun_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "blunderbuss",
+    "copy-from": "blunderbuss",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "bond_410",
+    "copy-from": "bond_410",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "bren2_556",
+    "copy-from": "bren2_556",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "briefcase_smg",
+    "copy-from": "briefcase_smg",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR",
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_briefcase"
+  },
+  {
+    "id": "brogyaga",
+    "copy-from": "brogyaga",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "trexgun"
+  },
+  {
+    "id": "brogyeki",
+    "copy-from": "brogyeki",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "browning_a5",
+    "copy-from": "browning_a5",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "browning_blr",
+    "copy-from": "browning_blr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "browning_citori_20",
+    "copy-from": "browning_citori_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "bt_apc9k",
+    "copy-from": "bt_apc9k",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "cannon_3in_ordnance",
+    "copy-from": "cannon_3in_ordnance",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "carbine_flintlock",
+    "copy-from": "carbine_flintlock",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "carbine_flintlock_double",
+    "copy-from": "carbine_flintlock_double",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "carbine_flintlock"
+  },
+  {
+    "id": "chemical_thrower",
+    "copy-from": "chemical_thrower",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_FLAMETHROWER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "chiappa_rhino",
+    "copy-from": "chiappa_rhino",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "coilgun",
+    "copy-from": "coilgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "colt_anaconda_4",
+    "copy-from": "colt_anaconda_4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "colt_anaconda_8"
+  },
+  {
+    "id": "colt_anaconda_6",
+    "copy-from": "colt_anaconda_6",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "colt_anaconda_8"
+  },
+  {
+    "id": "colt_anaconda_8",
+    "copy-from": "colt_anaconda_8",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "colt_army",
+    "copy-from": "colt_army",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "colt_navy",
+    "copy-from": "colt_navy",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "colt_python",
+    "copy-from": "colt_python",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "colt_ro635",
+    "copy-from": "colt_ro635",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "colt_saa",
+    "copy-from": "colt_saa",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "combination_gun",
+    "copy-from": "combination_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "crude_40mm",
+    "copy-from": "crude_40mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "cz75",
+    "copy-from": "cz75",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "doublespeargun",
+    "copy-from": "doublespeargun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "dp_12",
+    "copy-from": "dp_12",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "emp_gun",
+    "copy-from": "emp_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "exodii_plasma_fan",
+    "copy-from": "exodii_plasma_fan",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "plasma_gun"
+  },
+  {
+    "id": "exodii_plasma_projectile",
+    "copy-from": "exodii_plasma_projectile",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "plasma_gun"
+  },
+  {
+    "id": "flamethrower",
+    "copy-from": "flamethrower",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR",
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_FLAMETHROWER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "flaregun",
+    "copy-from": "flaregun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "fn57",
+    "copy-from": "fn57",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "fn_fal_semi",
+    "copy-from": "fn_fal_semi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BATTLE_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "fn_p90",
+    "copy-from": "fn_p90",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "fn_ps90",
+    "copy-from": "fn_ps90",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "fn_p90"
+  },
+  {
+    "id": "garand",
+    "copy-from": "garand",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "gatling_mech_laser",
+    "copy-from": "gatling_mech_laser",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    }
+  },
+  {
+    "id": "gatling_mech_laser_single",
+    "copy-from": "gatling_mech_laser_single",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "m134"
+  },
+  {
+    "id": "gfy_1",
+    "copy-from": "gfy_1",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "glock_17",
+    "copy-from": "glock_17",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "glock_18c",
+    "copy-from": "glock_18c",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_19",
+    "copy-from": "glock_19",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_20",
+    "copy-from": "glock_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_21",
+    "copy-from": "glock_21",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_22",
+    "copy-from": "glock_22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_23",
+    "copy-from": "glock_23",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_26",
+    "copy-from": "glock_26",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_27",
+    "copy-from": "glock_27",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_29",
+    "copy-from": "glock_29",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_30",
+    "copy-from": "glock_30",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_34",
+    "copy-from": "glock_34",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "glock_36",
+    "copy-from": "glock_36",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "glock_40",
+    "copy-from": "glock_40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_20"
+  },
+  {
+    "id": "glock_42",
+    "copy-from": "glock_42",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_43",
+    "copy-from": "glock_43",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_43x",
+    "copy-from": "glock_43x",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "glock_44",
+    "copy-from": "glock_44",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock19"
+  },
+  {
+    "id": "glock_48",
+    "copy-from": "glock_48",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "greasegun",
+    "copy-from": "greasegun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_CLASSIC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "henry_big_boy",
+    "copy-from": "henry_big_boy",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "henry_golden_boy",
+    "copy-from": "henry_golden_boy",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "marlin_9a"
+  },
+  {
+    "id": "hi_power_40",
+    "copy-from": "hi_power_40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "hi_power_9mm",
+    "copy-from": "hi_power_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "hk417_13",
+    "copy-from": "hk417_13",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "hk_g3",
+    "copy-from": "hk_g3",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BATTLE_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "hk_g80",
+    "copy-from": "hk_g80",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "hk_mp5",
+    "copy-from": "hk_mp5",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    }
+  },
+  {
+    "id": "hk_mp5_semi_pistol",
+    "copy-from": "hk_mp5_semi_pistol",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "hk_mp5k",
+    "copy-from": "hk_mp5k",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "hk_mp5sd",
+    "copy-from": "hk_mp5sd",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "hk_usc45",
+    "copy-from": "hk_usc45",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "hm12",
+    "copy-from": "hm12",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "laser_rifle"
+  },
+  {
+    "id": "hpt3895",
+    "copy-from": "hpt3895",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "hptc9",
+    "copy-from": "hptc9",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "hptcf380",
+    "copy-from": "hptcf380",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "hptjcp",
+    "copy-from": "hptjcp",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "hptjhp",
+    "copy-from": "hptjhp",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "ithaca37",
+    "copy-from": "ithaca37",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "iwi_tavor_x95_300blk",
+    "copy-from": "iwi_tavor_x95_300blk",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "khuunaofaai",
+    "copy-from": "khuunaofaai",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "m202_flash"
+  },
+  {
+    "id": "kord",
+    "copy-from": "kord",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ksg",
+    "copy-from": "ksg",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "ksub2000",
+    "copy-from": "ksub2000",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "laser_rifle",
+    "copy-from": "laser_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "long_speargun",
+    "copy-from": "long_speargun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "longrifle_flintlock",
+    "copy-from": "longrifle_flintlock",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "rifle_flintlock"
+  },
+  {
+    "id": "lws32",
+    "copy-from": "lws32",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "m1014",
+    "copy-from": "m1014",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "benelli_m4"
+  },
+  {
+    "id": "m107a1",
+    "copy-from": "m107a1",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m11",
+    "copy-from": "m11",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "m110a1",
+    "copy-from": "m110a1",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m134",
+    "copy-from": "m134",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m14ebr",
+    "copy-from": "m14ebr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BATTLE_RIFLE"
+      ]
+    },
+    "looks_like": "m1a"
+  },
+  {
+    "id": "m17",
+    "copy-from": "m17",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "m18",
+    "copy-from": "m18",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m17"
+  },
+  {
+    "id": "m1903",
+    "copy-from": "m1903",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m1911",
+    "copy-from": "m1911",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "m1911_10",
+    "copy-from": "m1911_10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m1911"
+  },
+  {
+    "id": "m1911a1_38super",
+    "copy-from": "m1911a1_38super",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "m1918",
+    "copy-from": "m1918",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m1a",
+    "copy-from": "m1a",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BATTLE_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m1carbine",
+    "copy-from": "m1carbine",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "garand"
+  },
+  {
+    "id": "m2010",
+    "copy-from": "m2010",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m202_flash",
+    "copy-from": "m202_flash",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "m240",
+    "copy-from": "m240",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m249",
+    "copy-from": "m249",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m249_semi",
+    "copy-from": "m249_semi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "m249"
+  },
+  {
+    "id": "m26_mass_standalone",
+    "copy-from": "m26_mass_standalone",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "m2browning",
+    "copy-from": "m2browning",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "m107a1"
+  },
+  {
+    "id": "m2carbine",
+    "copy-from": "m2carbine",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "garand"
+  },
+  {
+    "id": "m320",
+    "copy-from": "m320",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "m3_carlgustav",
+    "copy-from": "m3_carlgustav",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "m4_carlgustav",
+    "copy-from": "m4_carlgustav",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m3_carlgustav"
+  },
+  {
+    "id": "m60",
+    "copy-from": "m60",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "m60_semi",
+    "copy-from": "m60_semi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_LMG"
+      ]
+    },
+    "looks_like": "m60"
+  },
+  {
+    "id": "m79",
+    "copy-from": "m79",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    }
+  },
+  {
+    "id": "m9",
+    "copy-from": "m9",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "mac_10",
+    "copy-from": "mac_10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "mac_11",
+    "copy-from": "mac_11",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "makarov",
+    "copy-from": "makarov",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "mark19",
+    "copy-from": "mark19",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "marlin60",
+    "copy-from": "marlin60",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "ruger1022"
+  },
+  {
+    "id": "marlin_336_3030",
+    "copy-from": "marlin_336_3030",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "marlin_9a",
+    "copy-from": "marlin_9a",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mauser_c96",
+    "copy-from": "mauser_c96",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "mdrx",
+    "copy-from": "mdrx",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mgl",
+    "copy-from": "mgl",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "mk47",
+    "copy-from": "mk47",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "model_10_revolver",
+    "copy-from": "model_10_revolver",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "modular_ar15",
+    "copy-from": "modular_ar15",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    }
+  },
+  {
+    "id": "modular_ar_pistol",
+    "copy-from": "modular_ar_pistol",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "modular_deagle",
+    "copy-from": "modular_deagle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "modular_m16_auto_rifle",
+    "copy-from": "modular_m16_auto_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_m16a4"
+  },
+  {
+    "id": "modular_m16a4",
+    "copy-from": "modular_m16a4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "modular_m27_assault_rifle",
+    "copy-from": "modular_m27_assault_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "modular_m4_carbine",
+    "copy-from": "modular_m4_carbine",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "modular_ump",
+    "copy-from": "modular_ump",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "mosin44",
+    "copy-from": "mosin44",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mosin91_30",
+    "copy-from": "mosin91_30",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mossberg_500",
+    "copy-from": "mossberg_500",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "mossberg_500_20",
+    "copy-from": "mossberg_500_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "mossberg_500"
+  },
+  {
+    "id": "mossberg_500_410",
+    "copy-from": "mossberg_500_410",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "mossberg_500"
+  },
+  {
+    "id": "mossberg_590",
+    "copy-from": "mossberg_590",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "mossberg_500"
+  },
+  {
+    "id": "mossberg_590_shockwave",
+    "copy-from": "mossberg_590_shockwave",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "mossberg_500"
+  },
+  {
+    "id": "mossberg_590m",
+    "copy-from": "mossberg_590m",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "mossberg_590"
+  },
+  {
+    "id": "mossberg_930",
+    "copy-from": "mossberg_930",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "mp40",
+    "copy-from": "mp40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_CLASSIC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "mp40semi",
+    "copy-from": "mp40semi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "mp_15",
+    "copy-from": "mp_15",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mp_15_22",
+    "copy-from": "mp_15_22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mrad_smr",
+    "copy-from": "mrad_smr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "mut_longpull",
+    "copy-from": "mut_longpull",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    }
+  },
+  {
+    "id": "mut_quills",
+    "copy-from": "mut_quills",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "nailgun",
+    "copy-from": "nailgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "nl_chem_thrower",
+    "copy-from": "nl_chem_thrower",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_FLAMETHROWER"
+      ]
+    },
+    "looks_like": "laser_rifle"
+  },
+  {
+    "id": "number4_mki",
+    "copy-from": "number4_mki",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "obrez",
+    "copy-from": "obrez",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "mosin91_30"
+  },
+  {
+    "id": "p08",
+    "copy-from": "p08",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "p220_10",
+    "copy-from": "p220_10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "p226_357sig"
+  },
+  {
+    "id": "p226_357sig",
+    "copy-from": "p226_357sig",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "p226_9mm",
+    "copy-from": "p226_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "p320_357sig",
+    "copy-from": "p320_357sig",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "p365",
+    "copy-from": "p365",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "paintballgun",
+    "copy-from": "paintballgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "pamd68",
+    "copy-from": "pamd68",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "pamd68mountable",
+    "copy-from": "pamd68mountable",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "pamd68"
+  },
+  {
+    "id": "pamd71z",
+    "copy-from": "pamd71z",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "pipe_double_shotgun",
+    "copy-from": "pipe_double_shotgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "pipe_shotgun",
+    "copy-from": "pipe_shotgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "pistol_flintlock",
+    "copy-from": "pistol_flintlock",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "pressin",
+    "copy-from": "pressin",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "lws32"
+  },
+  {
+    "id": "pseudo_m203",
+    "copy-from": "pseudo_m203",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "m203"
+  },
+  {
+    "id": "psl",
+    "copy-from": "psl",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "px4",
+    "copy-from": "px4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "px4_40",
+    "copy-from": "px4_40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "raging_bull",
+    "copy-from": "raging_bull",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "rdb_223",
+    "copy-from": "rdb_223",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "recon_mech_laser",
+    "copy-from": "recon_mech_laser",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    }
+  },
+  {
+    "id": "recon_mech_laser_single",
+    "copy-from": "recon_mech_laser_single",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "m107a1"
+  },
+  {
+    "id": "ree_33",
+    "copy-from": "ree_33",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "m2browning"
+  },
+  {
+    "id": "remington700_270",
+    "copy-from": "remington700_270",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "remington_1100",
+    "copy-from": "remington_1100",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "remington_700",
+    "copy-from": "remington_700",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "remington_700_308",
+    "copy-from": "remington_700_308",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "remington_870",
+    "copy-from": "remington_870",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "remington_870_20",
+    "copy-from": "remington_870_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "remington_870_express",
+    "copy-from": "remington_870_express",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "revolver_shotgun",
+    "copy-from": "revolver_shotgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "rfb_308",
+    "copy-from": "rfb_308",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rifle_22",
+    "copy-from": "rifle_22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rifle_38",
+    "copy-from": "rifle_38",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rifle_44",
+    "copy-from": "rifle_44",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rifle_45_410",
+    "copy-from": "rifle_45_410",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rifle_flintlock",
+    "copy-from": "rifle_flintlock",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rio_bravo",
+    "copy-from": "rio_bravo",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "marlin_9a"
+  },
+  {
+    "id": "rm103a_pistol",
+    "copy-from": "rm103a_pistol",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "rm11b_sniper_rifle",
+    "copy-from": "rm11b_sniper_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rm2000_smg",
+    "copy-from": "rm2000_smg",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "rm451_flamethrower",
+    "copy-from": "rm451_flamethrower",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR",
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_FLAMETHROWER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "rm51_assault_rifle",
+    "copy-from": "rm51_assault_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    }
+  },
+  {
+    "id": "robofac_gun",
+    "copy-from": "robofac_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SCIFI_ENERGY"
+      ]
+    },
+    "looks_like": "fn_p90"
+  },
+  {
+    "id": "robofac_gun_40mm",
+    "copy-from": "robofac_gun_40mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "mark19"
+  },
+  {
+    "id": "rossi_gallery",
+    "copy-from": "rossi_gallery",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rossi_r92_357_16",
+    "copy-from": "rossi_r92_357_16",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rossi_r92_357_20",
+    "copy-from": "rossi_r92_357_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rossi_r92_44_16",
+    "copy-from": "rossi_r92_44_16",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rossi_r92_44_20",
+    "copy-from": "rossi_r92_44_20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rough_rider_pistol",
+    "copy-from": "rough_rider_pistol",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "rough_rider_pistol_9",
+    "copy-from": "rough_rider_pistol_9",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "rough_rider_pistol"
+  },
+  {
+    "id": "rp63",
+    "copy-from": "rp63",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "ruger_1022",
+    "copy-from": "ruger_1022",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ruger_1022_auto",
+    "copy-from": "ruger_1022_auto",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "ruger_1022"
+  },
+  {
+    "id": "ruger_57",
+    "copy-from": "ruger_57",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "ruger_arr",
+    "copy-from": "ruger_arr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ruger_lcr_22",
+    "copy-from": "ruger_lcr_22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "ruger_lcr_38",
+    "copy-from": "ruger_lcr_38",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "ruger_m77",
+    "copy-from": "ruger_m77",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ruger_mini",
+    "copy-from": "ruger_mini",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "ruger_mk4",
+    "copy-from": "ruger_mk4",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "ruger_pr",
+    "copy-from": "ruger_pr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "rugerlcp",
+    "copy-from": "rugerlcp",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "rugerpcc",
+    "copy-from": "rugerpcc",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "saiga_12",
+    "copy-from": "saiga_12",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "sapra",
+    "copy-from": "sapra",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "smle_mk3"
+  },
+  {
+    "id": "savage112",
+    "copy-from": "savage112",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "savage_model_220",
+    "copy-from": "savage_model_220",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    }
+  },
+  {
+    "id": "savage_rascal",
+    "copy-from": "savage_rascal",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "marlin_9a"
+  },
+  {
+    "id": "scar_16s",
+    "copy-from": "scar_16s",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_FDE"
+      ]
+    },
+    "looks_like": "scar_l"
+  },
+  {
+    "id": "scar_17s",
+    "copy-from": "scar_17s",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_FDE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "scar_h",
+    "copy-from": "scar_h",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_FDE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "scar_h_mk20",
+    "copy-from": "scar_h_mk20",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "scar_l",
+    "copy-from": "scar_l",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_FDE"
+      ]
+    }
+  },
+  {
+    "id": "sharps",
+    "copy-from": "sharps",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "shotgun_d",
+    "copy-from": "shotgun_d",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    },
+    "looks_like": "shotgun_s"
+  },
+  {
+    "id": "shotgun_s",
+    "copy-from": "shotgun_s",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "shotgun_triple",
+    "copy-from": "shotgun_triple",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "shotgun_s"
+  },
+  {
+    "id": "sig_40",
+    "copy-from": "sig_40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "sig_assault_rifle",
+    "copy-from": "sig_assault_rifle",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "sig_mcx_rattler_sbr",
+    "copy-from": "sig_mcx_rattler_sbr",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "sig_mosquito",
+    "copy-from": "sig_mosquito",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "sks",
+    "copy-from": "sks",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "sl8",
+    "copy-from": "sl8",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_AR_BLACK"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "slamfire_shotgun",
+    "copy-from": "slamfire_shotgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "pipe"
+  },
+  {
+    "id": "slamfire_shotgun_d",
+    "copy-from": "slamfire_shotgun_d",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_DOUBLE_SHOTGUN"
+      ]
+    },
+    "looks_like": "slamfire_shotgun"
+  },
+  {
+    "id": "smg_40",
+    "copy-from": "smg_40",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "smg_45",
+    "copy-from": "smg_45",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "smg_9mm",
+    "copy-from": "smg_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "smle_mk3",
+    "copy-from": "smle_mk3",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "sp2022",
+    "copy-from": "sp2022",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "speargun",
+    "copy-from": "speargun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "sr22",
+    "copy-from": "sr22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "srm_1216",
+    "copy-from": "srm_1216",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870"
+  },
+  {
+    "id": "sten",
+    "copy-from": "sten",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_CLASSIC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "steyr_aug",
+    "copy-from": "steyr_aug",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_BULLPUP_MIL"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "steyr_scout",
+    "copy-from": "steyr_scout",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "surv_rocket_launcher",
+    "copy-from": "surv_rocket_launcher",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_ROCKET_TUBE"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "sw617",
+    "copy-from": "sw617",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "sw629",
+    "copy-from": "sw629",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "sw642",
+    "copy-from": "sw642",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "sw_500",
+    "copy-from": "sw_500",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "sw_619",
+    "copy-from": "sw_619",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "swbodyguard",
+    "copy-from": "swbodyguard",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "tac338",
+    "copy-from": "tac338",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "tac50",
+    "copy-from": "tac50",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "m107a1"
+  },
+  {
+    "id": "taurus_judge",
+    "copy-from": "taurus_judge",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "sw_619"
+  },
+  {
+    "id": "tavor_12",
+    "copy-from": "tavor_12",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_TAC_SHOTGUN"
+      ]
+    },
+    "looks_like": "ksg"
+  },
+  {
+    "id": "tokarev",
+    "copy-from": "tokarev",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "tommygun",
+    "copy-from": "tommygun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_CLASSIC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "type99",
+    "copy-from": "type99",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "type99_sniper",
+    "copy-from": "type99_sniper",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SNIPER"
+      ]
+    },
+    "looks_like": "type99"
+  },
+  {
+    "id": "uberti_1873",
+    "copy-from": "uberti_1873",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "usp_45",
+    "copy-from": "usp_45",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    }
+  },
+  {
+    "id": "usp_9mm",
+    "copy-from": "usp_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "uzi",
+    "copy-from": "uzi",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SMG_TAC"
+      ]
+    },
+    "looks_like": "hk_mp5"
+  },
+  {
+    "id": "v29",
+    "copy-from": "v29",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "varmint_airgun",
+    "copy-from": "varmint_airgun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "walther_ccp",
+    "copy-from": "walther_ccp",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "walther_p22",
+    "copy-from": "walther_p22",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "walther_p38",
+    "copy-from": "walther_p38",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "walther_ppk",
+    "copy-from": "walther_ppk",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "walther_ppq_45",
+    "copy-from": "walther_ppq_45",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "walther_ppq_9mm",
+    "copy-from": "walther_ppq_9mm",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_17"
+  },
+  {
+    "id": "watercannon",
+    "copy-from": "watercannon",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "m79"
+  },
+  {
+    "id": "weatherby_5",
+    "copy-from": "weatherby_5",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "win70",
+    "copy-from": "win70",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "win70_458",
+    "copy-from": "win70_458",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "win70"
+  },
+  {
+    "id": "winchester_1897",
+    "copy-from": "winchester_1897",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_SHOTGUN"
+      ]
+    },
+    "looks_like": "remington_870_express"
+  },
+  {
+    "id": "winchester_94_3030",
+    "copy-from": "winchester_94_3030",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_WOOD_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "witness_10",
+    "copy-from": "witness_10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "cz75"
+  },
+  {
+    "id": "xd_10",
+    "copy-from": "xd_10",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "glock_19"
+  },
+  {
+    "id": "xedra_gun",
+    "copy-from": "xedra_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_SYNTH_RIFLE"
+      ]
+    },
+    "looks_like": "modular_ar15"
+  },
+  {
+    "id": "yrax_delta_laser_gun",
+    "copy-from": "yrax_delta_laser_gun",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_COMPACT"
+      ]
+    },
+    "looks_like": "v29"
+  },
+  {
+    "id": "yrax_metaljet_cannon",
+    "copy-from": "yrax_metaljet_cannon",
+    "type": "ITEM",
+    "subtypes": [
+      "GUN"
+    ],
+    "extend": {
+      "flags": [
+        "VIS_GUN_GL_LAUNCHER"
+      ]
+    },
+    "looks_like": "v29"
+  }
+]

@@ -1,0 +1,66 @@
+name: Release Mod
+
+on:
+  push:
+    tags:
+      - 'hubhardshell-v*'
+      - 'visible-items-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine mod and package metadata
+        id: meta
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" == hubhardshell-* ]]; then
+            MOD_DIR="hubhardshell"
+            VERSION="${TAG#hubhardshell-}"
+            ASSET="hubhardshell-${VERSION}.zip"
+            TITLE="Hub 01 Hardshell ${VERSION}"
+          elif [[ "$TAG" == visible-items-* ]]; then
+            MOD_DIR="VisibleItems"
+            VERSION="${TAG#visible-items-}"
+            ASSET="VisibleItems-${VERSION}.zip"
+            TITLE="Visible Items ${VERSION}"
+          else
+            echo "Unsupported tag format: $TAG"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "mod_dir=$MOD_DIR" >> "$GITHUB_OUTPUT"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
+          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+
+      - name: Check if release already exists
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build release archive
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          zip -r "${{ steps.meta.outputs.asset }}" "${{ steps.meta.outputs.mod_dir }}"
+
+      - name: Publish GitHub Release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.meta.outputs.tag }}" "${{ steps.meta.outputs.asset }}" \
+            --title "${{ steps.meta.outputs.title }}" \
+            --generate-notes

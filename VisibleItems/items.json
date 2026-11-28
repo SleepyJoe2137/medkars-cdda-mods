@@ -1,0 +1,151 @@
+[
+  {
+    "abstract": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "armor",
+    "name": { "str_sp": "mounted NVG overlay" },
+    "description": "Visual overlay representing helmet-mounted night vision goggles.",
+    "weight": "0 g",
+    "volume": "0 ml",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "material": [ "plastic" ],
+    "symbol": "[",
+    "color": "dark_gray",
+    "warmth": 0,
+    "material_thickness": 0,
+    "environmental_protection": 0,
+    "max_worn": 1,
+    "armor": [
+      {
+        "encumbrance": 0,
+        "coverage": 0,
+        "covers": [ "head" ],
+        "layers": [ "AURA" ]
+      }
+    ],
+    "flags": [
+      "AURA",
+      "SEMITANGIBLE",
+      "ZERO_WEIGHT",
+      "UNBREAKABLE",
+      "NO_TAKEOFF",
+      "NO_DROP",
+      "TRADER_AVOID",
+      "NO_SALVAGE",
+      "OVERSIZE",
+      "ALLOWS_NATURAL_ATTACKS"
+    ]
+  },
+  {
+    "id": "vis_overlay_military_nvg_off",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted night vision goggles (raised)" },
+    "extend": { "flags": [ "VIS_WORN_MIL_OFF" ] }
+  },
+  {
+    "id": "vis_overlay_military_nvg_on",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted night vision goggles (on)" },
+    "extend": { "flags": [ "VIS_WORN_MIL_ON" ] }
+  },
+  {
+    "id": "vis_overlay_advanced_gpnvg_off",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted panoramic NVGs (raised)" },
+    "extend": { "flags": [ "VIS_WORN_GPNVG_OFF" ] }
+  },
+  {
+    "id": "vis_overlay_advanced_gpnvg_on",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted panoramic NVGs (on)" },
+    "extend": { "flags": [ "VIS_WORN_GPNVG_ON" ] }
+  },
+  {
+    "id": "vis_overlay_enhanced_nvg_off",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted enhanced NVGs (raised)" },
+    "extend": { "flags": [ "VIS_WORN_ENH_OFF" ] }
+  },
+  {
+    "id": "vis_overlay_enhanced_nvg_on",
+    "copy-from": "vis_overlay_nvg_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "mounted enhanced NVGs (on)" },
+    "extend": { "flags": [ "VIS_WORN_ENH_ON" ] }
+  },
+  {
+    "id": "military_nvg",
+    "copy-from": "military_nvg",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_normal" },
+      { "id": "ench_vis_military_nvg_off" }
+    ]
+  },
+  {
+    "id": "military_nvg_on",
+    "copy-from": "military_nvg_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_normal" },
+      { "id": "ench_vis_military_nvg_on" }
+    ]
+  },
+  {
+    "id": "advanced_gpnvg",
+    "copy-from": "advanced_gpnvg",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "ench_vis_advanced_gpnvg_off" }
+    ]
+  },
+  {
+    "id": "advanced_gpnvg_on",
+    "copy-from": "advanced_gpnvg_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "ench_vis_advanced_gpnvg_on" }
+    ]
+  },
+  {
+    "id": "enhanced_nvg",
+    "copy-from": "enhanced_nvg",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "THERMAL_VISION_GOOD" },
+      { "id": "ench_vis_enhanced_nvg_off" }
+    ]
+  },
+  {
+    "id": "enhanced_nvg_on",
+    "copy-from": "enhanced_nvg_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "THERMAL_VISION_GOOD" },
+      { "id": "ench_vis_enhanced_nvg_on" }
+    ]
+  }
+]

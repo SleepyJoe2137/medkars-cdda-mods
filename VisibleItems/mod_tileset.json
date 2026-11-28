@@ -1,0 +1,145 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [ "UltimateCataclysm" ],
+    "tiles-new": [
+      {
+        "file": "visible_nvgs_worn.png",
+        "sprite_width": 32,
+        "sprite_height": 48,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -16,
+        "tiles": [
+          {
+            "id": [ "overlay_male_worn_vis_overlay_military_nvg_off", "overlay_worn_vis_overlay_military_nvg_off" ],
+            "fg": 0
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_military_nvg_off",
+            "fg": 16
+          },
+          {
+            "id": [ "overlay_male_worn_vis_overlay_military_nvg_on", "overlay_worn_vis_overlay_military_nvg_on" ],
+            "fg": 1
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_military_nvg_on",
+            "fg": 17
+          },
+          {
+            "id": [ "overlay_male_worn_vis_overlay_advanced_gpnvg_off", "overlay_worn_vis_overlay_advanced_gpnvg_off" ],
+            "fg": 2
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_advanced_gpnvg_off",
+            "fg": 18
+          },
+          {
+            "id": [ "overlay_male_worn_vis_overlay_advanced_gpnvg_on", "overlay_worn_vis_overlay_advanced_gpnvg_on" ],
+            "fg": 3
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_advanced_gpnvg_on",
+            "fg": 19
+          },
+          {
+            "id": [ "overlay_male_worn_vis_overlay_enhanced_nvg_off", "overlay_worn_vis_overlay_enhanced_nvg_off" ],
+            "fg": 4
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_enhanced_nvg_off",
+            "fg": 20
+          },
+          {
+            "id": [ "overlay_male_worn_vis_overlay_enhanced_nvg_on", "overlay_worn_vis_overlay_enhanced_nvg_on" ],
+            "fg": 5
+          },
+          {
+            "id": "overlay_female_worn_vis_overlay_enhanced_nvg_on",
+            "fg": 21
+          },
+          {
+            "id": [ "overlay_male_worn_goggles_nv", "overlay_worn_goggles_nv" ],
+            "fg": 6
+          },
+          {
+            "id": "overlay_female_worn_goggles_nv",
+            "fg": 22
+          },
+          {
+            "id": [ "overlay_male_worn_goggles_nv_on", "overlay_worn_goggles_nv_on" ],
+            "fg": 7
+          },
+          {
+            "id": "overlay_female_worn_goggles_nv_on",
+            "fg": 23
+          },
+          {
+            "id": [ "overlay_male_worn_goggles_ir", "overlay_worn_goggles_ir" ],
+            "fg": 8
+          },
+          {
+            "id": "overlay_female_worn_goggles_ir",
+            "fg": 24
+          },
+          {
+            "id": [ "overlay_male_worn_goggles_ir_on", "overlay_worn_goggles_ir_on" ],
+            "fg": 9
+          },
+          {
+            "id": "overlay_female_worn_goggles_ir_on",
+            "fg": 25
+          },
+          {
+            "id": [ "overlay_male_worn_military_vis_aug_system", "overlay_worn_military_vis_aug_system" ],
+            "fg": 10
+          },
+          {
+            "id": "overlay_female_worn_military_vis_aug_system",
+            "fg": 26
+          },
+          {
+            "id": [ "overlay_male_worn_military_vis_aug_system_on", "overlay_worn_military_vis_aug_system_on" ],
+            "fg": 11
+          },
+          {
+            "id": "overlay_female_worn_military_vis_aug_system_on",
+            "fg": 27
+          },
+          {
+            "id": [ "overlay_male_worn_robofac_head_rig", "overlay_worn_robofac_head_rig" ],
+            "fg": 12
+          },
+          {
+            "id": "overlay_female_worn_robofac_head_rig",
+            "fg": 28
+          },
+          {
+            "id": [ "overlay_male_worn_robofac_head_rig_nv", "overlay_worn_robofac_head_rig_nv" ],
+            "fg": 13
+          },
+          {
+            "id": "overlay_female_worn_robofac_head_rig_nv",
+            "fg": 29
+          },
+          {
+            "id": [ "overlay_male_worn_robofac_head_rig_ar", "overlay_worn_robofac_head_rig_ar" ],
+            "fg": 14
+          },
+          {
+            "id": "overlay_female_worn_robofac_head_rig_ar",
+            "fg": 30
+          },
+          {
+            "id": [ "overlay_male_worn_robofac_head_rig_ar_on", "overlay_worn_robofac_head_rig_ar_on" ],
+            "fg": 15
+          },
+          {
+            "id": "overlay_female_worn_robofac_head_rig_ar_on",
+            "fg": 31
+          }
+        ]
+      }
+    ]
+  }
+]

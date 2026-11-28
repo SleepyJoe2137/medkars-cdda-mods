@@ -1,0 +1,61 @@
+[
+  {
+    "type": "item_group",
+    "id": "NC_ANCILLA_GRUNT_CHOP_SHOP_worn",
+    "subtype": "collection",
+    "items": [
+      { "group": "charged_hardshell" },
+      { "item": "under_armor" },
+      { "item": "under_armor_shorts" },
+      { "item": "socks" },
+      { "item": "legpouch_large", "contents-group": "army_mags_m4" },
+      { "item": "rucksack" },
+      { "item": "holster" },
+      { "item": "survivor_machete_qt", "container-item": "scabbard" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_ANCILLA_GRUNT_worn",
+    "subtype": "collection",
+    "items": [
+      { "group": "charged_hardshell" },
+      { "item": "under_armor" },
+      { "item": "under_armor_shorts" },
+      { "item": "socks" },
+      { "item": "legpouch_large", "contents-group": "army_mags_m4" },
+      { "item": "rucksack" },
+      { "item": "holster" },
+      { "item": "survivor_machete_qt", "container-item": "scabbard" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_ANCILLA_BOSS_CHOP_SHOP_worn",
+    "subtype": "collection",
+    "items": [
+      { "group": "charged_hardshell" },
+      { "item": "under_armor" },
+      { "item": "under_armor_shorts" },
+      { "item": "socks" },
+      { "group": "molle_backpacks_and_accessories" },
+      { "group": "clothing_watch" },
+      { "item": "knife_combat", "container-item": "bootsheath" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_ROBOFAC_MERC_1_worn",
+    "subtype": "collection",
+    "items": [
+      { "group": "charged_hardshell" },
+      { "item": "under_armor" },
+      { "item": "under_armor_shorts" },
+      { "item": "socks" },
+      { "item": "ring_wedding" },
+      { "group": "molle_backpacks_and_accessories" },
+      { "group": "clothing_watch" },
+      { "item": "knife_combat", "container-item": "bootsheath" }
+    ]
+  }
+]

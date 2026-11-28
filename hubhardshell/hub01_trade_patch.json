@@ -1,0 +1,16 @@
+[
+  {
+    "type": "item_group",
+    "id": "robofac_basic_trade",
+    "extend": {
+      "items": [
+        { "item": "robofac_hardshell_armor", "count": 2, "prob": 100 },
+        { "item": "hardshell_battery", "count": 2, "prob": 100 },
+        { "item": "rebreather_cartridge_air", "count": 2, "prob": 100 },
+        { "item": "rebreather_filler_soda_lime", "count": 200, "prob": 100 },
+        { "item": "cloak_camonet", "count": 2, "prob": 100 },
+        { "group": "charged_military_nvg", "count": 2, "prob": 100 }
+      ]
+    }
+  }
+]

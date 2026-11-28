@@ -1,0 +1,56 @@
+[
+  {
+    "type": "profession",
+    "id": "hubmerc",
+    "name": "Armored Mercenary",
+    "description": "You have made contact with Hub 01, and have acquired some of their custom gear as a result.",
+    "npc_background": "BG_survival_story_SOLDIER",
+    "points": 12,
+    "proficiencies": [
+      "prof_gunsmithing_basic",
+      "prof_spotting",
+      "prof_gun_cleaning",
+      "prof_knives_familiar",
+      "prof_auto_rifles_familiar",
+      "prof_auto_pistols_familiar"
+    ],
+    "skills": [
+      { "level": 4, "name": "gun" },
+      { "level": 4, "name": "rifle" },
+      { "level": 3, "name": "pistol" },
+      { "level": 4, "name": "melee" },
+      { "level": 3, "name": "stabbing" },
+      { "level": 3, "name": "dodge" },
+      { "level": 3, "name": "firstaid" },
+      { "level": 3, "name": "throw" },
+      { "level": 3, "name": "mechanics" },
+      { "level": 3, "name": "electronics" },
+      { "level": 2, "name": "survival" },
+      { "level": 2, "name": "swimming" }
+    ],
+    "items": {
+      "both": {
+        "entries": [
+          { "group": "charged_hardshell" },
+          { "item": "cloak_camonet" },
+          { "item": "under_armor" },
+          { "item": "under_armor_shorts" },
+          { "item": "socks" },
+          { "item": "holster" },
+          { "item": "rucksack" },
+          { "item": "legpouch_large", "contents-group": "army_mags_m4" },
+          { "item": "multitool" },
+          { "item": "diving_watch" },
+          { "item": "water_clean", "container-item": "canteen" },
+          { "item": "knife_combat_marine", "container-item": "sheath" },
+          {
+            "group": "modular_m4a1",
+            "ammo-item": "556_mk318",
+            "charges": 30,
+            "contents-item": [ "shoulder_strap", "holo_sight" ]
+          }
+        ]
+      }
+    }
+  }
+]
