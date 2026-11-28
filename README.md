@@ -1,16 +1,14 @@
-![Medkar's C:DDA Mods](docs/images/banner.png)
+![Medkar's C:DDA Mods]
 
 # Medkar's C:DDA Mods
 
-A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the **UltiCa (`UltimateCataclysm`)** tileset by **Medkar**.
+A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the **UltiCa (`UltimateCataclysm`)** tileset.
 
-Both mods work standalone or together — `Visible Items` includes built-in helmet NVG overlay compatibility for the **Hub 01 hardshell armor** from `Hub 01 Hardshell`.
 
 ---
 
 ## Downloads & Releases
 
-Each mod is versioned and packaged independently so you can install either one or both:
 
 | Mod | Latest Release | Direct Download | Target | Details |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,7 +22,6 @@ Each mod is versioned and packaged independently so you can install either one o
 1. Download the `.zip` archive(s) from the table above (or from the [Releases](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases) page).
 2. Extract the mod folder(s) (`hubhardshell/` and/or `VisibleItems/`) into your Cataclysm: Dark Days Ahead mods directory:
    - `<C:DDA folder>/data/mods/` (or your user `mods/` folder)
-3. Verify that `modinfo.json` sits directly inside `<mods>/hubhardshell/modinfo.json` and/or `<mods>/VisibleItems/modinfo.json`.
 4. Ensure your tileset is set to **UltiCa (`UltimateCataclysm`)** in **Options → Graphics → Tileset**.
 5. Enable **Hub 01 Hardshell** and/or **Visible Items** during world creation (or add them to your world's `mods.json`).
 
@@ -32,7 +29,7 @@ Each mod is versioned and packaged independently so you can install either one o
 
 ## 1. Hub 01 Hardshell
 
-![Hub 01 Hardshell Showcase](docs/images/hubhardshell-showcase.png)
+![Hub 01 Hardshell Showcase]
 
 Adds high-end Hub 01 tactical armor, a craftable stealth camouflage netting layer, a starting profession, trader inventory, and NPC loadouts — all with male/female UltiCa sprites.
 
@@ -49,7 +46,7 @@ Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
 ## 2. Visible Items
 
-![Visible Items - NVGs & Headgear](docs/images/visible-items-nvg.png)
+[Visible Items - NVGs & Headgear]
 
 Makes night vision goggles, infrared/AR headgear, and slung firearms visibly render on your character in **UltiCa** via lightweight, zero-weight `AURA`-layer visual overlays synced automatically by Effect-On-Condition (`EOC`) rules.
 
@@ -68,7 +65,7 @@ Makes night vision goggles, infrared/AR headgear, and slung firearms visibly ren
 
 ### Slung Firearms (327 Vanilla Weapons, 20 Archetypes)
 
-![Visible Items - Slung Firearms](docs/images/visible-items-guns.png)
+[Visible Items - Slung Firearms]
 
 Automatically renders weapons stowed in **back slings/holsters** (`shoulder_strap`, `back_holster`), **front/single-point slings** (`shoulder_strap_front`, `single_sling`), and **load-bearing vest slings** (`load_bearing_vest_sling`, `heavy_load_bearing_vest_sling`, `heavy_load_bearing_vest_breacher`, `survivor_vest`) across 20 visual archetypes (including Black/FDE ARs, AKs, battle rifles, sniper rifles, LMGs, shotguns, SMGs, grenade launchers, rocket launchers, flamethrowers, sci-fi energy weapons, and compact PDWs).
 
