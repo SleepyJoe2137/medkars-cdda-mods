@@ -1,4 +1,4 @@
-![Medkar's C:DDA Mods]
+
 
 # Medkar's C:DDA Mods
 
