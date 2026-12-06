@@ -41,6 +41,9 @@ Adds high-end Hub 01 tactical armor, a craftable stealth camouflage netting laye
 
 Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
+<img width="246" height="258" alt="obraz" src="https://github.com/user-attachments/assets/07a0db95-bb94-4068-86cb-f3e224f7fea2" />
+
+
 ---
 
 ## 2. Visible Items
@@ -61,6 +64,9 @@ Makes night vision goggles, infrared/AR headgear, and slung firearms visibly ren
   - `robofac_head_rig` / `robofac_head_rig_nv`
   - `robofac_head_rig_ar` / `robofac_head_rig_ar_on`
 
+<img width="886" height="652" alt="obraz" src="https://github.com/user-attachments/assets/a842a45e-9fc0-4dff-bfc1-671ee277cb8f" />
+
+
 ### Slung Firearms (327 Vanilla Weapons, 20 Archetypes)
 
 [Visible Items - Slung Firearms]
@@ -68,6 +74,8 @@ Makes night vision goggles, infrared/AR headgear, and slung firearms visibly ren
 Automatically renders weapons stowed in **back slings/holsters** (`shoulder_strap`, `back_holster`), **front/single-point slings** (`shoulder_strap_front`, `single_sling`), and **load-bearing vest slings** (`load_bearing_vest_sling`, `heavy_load_bearing_vest_sling`, `heavy_load_bearing_vest_breacher`, `survivor_vest`) across 20 visual archetypes (including Black/FDE ARs, AKs, battle rifles, sniper rifles, LMGs, shotguns, SMGs, grenade launchers, rocket launchers, flamethrowers, sci-fi energy weapons, and compact PDWs).
 
 Read the full breakdown in [VisibleItems/README.md](VisibleItems/README.md).
+
+<img width="1600" height="755" alt="obraz" src="https://github.com/user-attachments/assets/e437ed79-45a4-478b-b8c3-86e2e2d00111" />
 
 ---
 
