@@ -8,11 +8,11 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 ## Downloads & Releases
 
 
-| Mod | Latest Release | Direct Download | Target | Details |
-| :--- | :--- | :--- | :--- | :--- |
-| **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.0.0) | [`NoosphereV1-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.0.0/NoosphereV1-v1.0.0.zip) | C:DDA Experimental + UltiCa | [Mod README](NoosphereV1/README.md) |
-| **Visible Items** | [`visible-items-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/visible-items-v1.0.0) | [`VisibleItems-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/visible-items-v1.0.0/VisibleItems-v1.0.0.zip) | C:DDA Experimental + UltiCa | [Mod README](VisibleItems/README.md) |
-| **Hub 01 Hardshell** | [`hubhardshell-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/hubhardshell-v1.0.0) | [`hubhardshell-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/hubhardshell-v1.0.0/hubhardshell-v1.0.0.zip) | C:DDA Experimental + UltiCa | [Mod README](hubhardshell/README.md) |
+| Mod | Latest Release | Direct Download | Target | 
+| :--- | :--- | :--- | :--- | 
+| **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.0.0) | [`NoosphereV1-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.0.0/NoosphereV1-v1.0.0.zip) | C:DDA Experimental + UltiCa |
+| **Visible Items** | [`visible-items-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/visible-items-v1.0.0) | [`VisibleItems-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/visible-items-v1.0.0/VisibleItems-v1.0.0.zip) | C:DDA Experimental + UltiCa |
+| **Hub 01 Hardshell** | [`hubhardshell-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/hubhardshell-v1.0.0) | [`hubhardshell-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/hubhardshell-v1.0.0/hubhardshell-v1.0.0.zip) | C:DDA Experimental + UltiCa |
 
 ---
 
