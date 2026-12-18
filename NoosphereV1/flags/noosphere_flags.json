@@ -1,0 +1,17 @@
+[
+  {
+    "id": "NOOSPHERE_ARTIFACT",
+    "type": "json_flag",
+    "info": "This anomalous object was recovered from a localized post-Storm anomaly field and is sought by Hub 01 researchers."
+  },
+  {
+    "id": "ABLATIVE_VAMBRACES",
+    "type": "json_flag",
+    "info": "This Hub 01 forearm armor can be clipped onto the modular limb mounts of a SKAT-9 Hazardous Excursion Suit."
+  },
+  {
+    "id": "ABLATIVE_GREAVES",
+    "type": "json_flag",
+    "info": "This Hub 01 shin armor can be clipped onto the modular limb mounts of a SKAT-9 Hazardous Excursion Suit."
+  }
+]

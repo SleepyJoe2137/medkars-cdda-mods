@@ -1,0 +1,617 @@
+[
+  {
+    "type": "item_group",
+    "id": "noosphere_skat9_ballistic_loaded",
+    "subtype": "collection",
+    "container-item": "noosphere_skat9_suit",
+    "entries": [
+      { "item": "heavy_battery_cell", "ammo-item": "battery", "charges": 259 },
+      { "item": "gasfilter_med", "ammo-item": "gasfilter_m", "charges": 100 },
+      { "item": "noosphere_internal_air_tank", "ammo-item": "noosphere_compressed_air", "charges": 40 },
+      { "item": "robofac_kevlar_mantle" },
+      { "item": "robofac_kevlar_skirt" },
+      { "item": "robofac_kevlar_helmet" },
+      { "item": "noosphere_skat9_kevlar_vambraces" },
+      { "item": "noosphere_skat9_kevlar_greaves" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_skat9_ballistic_nvg_loaded",
+    "subtype": "collection",
+    "container-item": "noosphere_skat9_suit",
+    "entries": [
+      { "item": "heavy_battery_cell", "ammo-item": "battery", "charges": 259 },
+      { "item": "gasfilter_med", "ammo-item": "gasfilter_m", "charges": 100 },
+      { "item": "noosphere_internal_air_tank", "ammo-item": "noosphere_compressed_air", "charges": 40 },
+      { "item": "robofac_kevlar_mantle" },
+      { "item": "robofac_kevlar_skirt" },
+      { "item": "robofac_kevlar_helmet" },
+      { "item": "noosphere_skat9_kevlar_vambraces" },
+      { "item": "noosphere_skat9_kevlar_greaves" },
+      { "item": "military_nvg" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_backpack",
+    "subtype": "distribution",
+    "entries": [
+      { "item": "molle_pack", "prob": 45 },
+      { "item": "rucksack", "prob": 30 },
+      { "item": "backpack_hiking", "prob": 25 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_freelance_helmet",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "tac_helmet_nvg", "prob": 40 },
+      { "item": "tac_helmet", "prob": 60 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_sidearm",
+    "subtype": "distribution",
+    "entries": [
+      { "item": "m9", "container-item": "holster", "ammo-item": "9mm", "charges": 15, "prob": 55 },
+      { "item": "glock_19", "container-item": "holster", "ammo-item": "9mm", "charges": 15, "prob": 45 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_bolt_pouch_loaded",
+    "subtype": "collection",
+    "container-item": "noosphere_bolt_pouch",
+    "entries": [
+      { "item": "noosphere_throwing_bolt", "charges": 12 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_kit_skat9",
+    "subtype": "collection",
+    "entries": [
+      { "item": "under_armor", "prob": 100 },
+      { "item": "under_armor_shorts", "prob": 100 },
+      { "item": "socks", "prob": 100 },
+      { "group": "noosphere_skat9_ballistic_loaded", "prob": 100 },
+      { "group": "noosphere_bolt_pouch_loaded", "prob": 100 },
+      { "group": "noosphere_hunter_backpack", "prob": 100 },
+      { "item": "noosphere_cloak_camonet", "prob": 35 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_kit_skat9_nvg",
+    "subtype": "collection",
+    "entries": [
+      { "item": "under_armor", "prob": 100 },
+      { "item": "under_armor_shorts", "prob": 100 },
+      { "item": "socks", "prob": 100 },
+      { "group": "noosphere_skat9_ballistic_nvg_loaded", "prob": 100 },
+      { "group": "noosphere_bolt_pouch_loaded", "prob": 100 },
+      { "group": "noosphere_hunter_backpack", "prob": 100 },
+      { "item": "noosphere_cloak_camonet", "prob": 50 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_kit_hub01",
+    "subtype": "collection",
+    "entries": [
+      { "item": "under_armor", "prob": 100 },
+      { "item": "under_armor_shorts", "prob": 100 },
+      { "item": "socks", "prob": 100 },
+      { "item": "robofac_enviro_suit", "prob": 100 },
+      { "group": "robofac_mantle_merc", "prob": 100 },
+      { "group": "robofac_helmet_merc", "prob": 100 },
+      { "item": "robofac_kevlar_vambraces", "prob": 100 },
+      { "item": "robofac_kevlar_greaves", "prob": 100 },
+      { "group": "noosphere_bolt_pouch_loaded", "prob": 100 },
+      { "group": "noosphere_hunter_backpack", "prob": 100 },
+      { "item": "noosphere_cloak_camonet", "prob": 30 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_kit_freelance",
+    "subtype": "collection",
+    "entries": [
+      { "item": "under_armor", "prob": 100 },
+      { "item": "under_armor_shorts", "prob": 100 },
+      { "item": "socks", "prob": 100 },
+      { "item": "pants_army", "prob": 100 },
+      { "item": "boots_combat", "prob": 100 },
+      { "item": "gloves_tactical", "prob": 100 },
+      { "item": "jacket_army", "prob": 100 },
+      { "group": "military_ballistic_vest_pristine", "prob": 100 },
+      { "group": "noosphere_hunter_freelance_helmet", "prob": 100 },
+      { "group": "full_gasmask", "prob": 100 },
+      { "group": "noosphere_bolt_pouch_loaded", "prob": 100 },
+      { "group": "noosphere_hunter_backpack", "prob": 100 },
+      { "item": "noosphere_cloak_camonet", "prob": 60 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_worn",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "noosphere_hunter_kit_skat9", "prob": 35 },
+      { "group": "noosphere_hunter_kit_skat9_nvg", "prob": 20 },
+      { "group": "noosphere_hunter_kit_hub01", "prob": 25 },
+      { "group": "noosphere_hunter_kit_freelance", "prob": 20 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_carry",
+    "subtype": "collection",
+    "entries": [
+      { "item": "noosphere_artifact_detector", "ammo-item": "battery", "charges": 56, "prob": 100 },
+      { "item": "noosphere_throwing_bolt", "charges": [ 8, 16 ], "prob": 100 },
+      { "item": "gasfilter_med", "ammo-item": "gasfilter_m", "charges": 100, "prob": 80 },
+      { "item": "heavy_battery_cell", "ammo-item": "battery", "charges": 259, "prob": 80 },
+      { "item": "noosphere_internal_air_tank", "ammo-item": "noosphere_compressed_air", "charges": 40, "prob": 60 },
+      { "group": "used_ifak", "prob": 90 },
+      { "group": "prussian_blue_bottle_plastic_pill_supplement_1_10", "prob": 75 },
+      { "group": "noosphere_hunter_sidearm", "prob": 45 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_weapon",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "modular_m4a1", "prob": 22 },
+      { "group": "modular_ar15", "prob": 16 },
+      { "item": "hk_mp5", "prob": 14 },
+      { "item": "mossberg_590", "prob": 14 },
+      { "item": "m1014", "prob": 8 },
+      { "item": "m1a", "prob": 10 },
+      { "item": "ar10", "prob": 8 },
+      { "item": "steyr_scout", "prob": 8 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_weapon_slung",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "modular_m4a1", "contents-item": [ "shoulder_strap" ], "prob": 22 },
+      { "group": "modular_ar15", "contents-item": [ "shoulder_strap" ], "prob": 16 },
+      { "item": "hk_mp5", "contents-item": [ "shoulder_strap" ], "prob": 14 },
+      { "item": "mossberg_590", "contents-item": [ "shoulder_strap" ], "prob": 14 },
+      { "item": "m1014", "contents-item": [ "shoulder_strap" ], "prob": 8 },
+      { "item": "m1a", "contents-item": [ "shoulder_strap" ], "prob": 10 },
+      { "item": "ar10", "contents-item": [ "shoulder_strap" ], "prob": 8 },
+      { "item": "steyr_scout", "contents-item": [ "shoulder_strap" ], "prob": 8 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_worn_offduty",
+    "subtype": "collection",
+    "entries": [
+      { "group": "noosphere_hunter_worn", "prob": 100 },
+      { "group": "noosphere_hunter_weapon_slung", "prob": 100 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_hunter_trade_stock",
+    "subtype": "collection",
+    "entries": [
+      { "item": "RobofacCoin", "count": [ 2, 8 ], "prob": 85 },
+      { "item": "noosphere_throwing_bolt", "charges": [ 10, 25 ], "prob": 100 },
+      { "item": "noosphere_bolt_pouch", "prob": 75 },
+      { "item": "gasfilter_med", "ammo-item": "gasfilter_m", "charges": 100, "prob": 80 },
+      { "item": "heavy_battery_cell", "ammo-item": "battery", "charges": 259, "prob": 75 },
+      { "item": "noosphere_internal_air_tank", "ammo-item": "noosphere_compressed_air", "charges": 40, "prob": 50 },
+      { "item": "hand_pump", "prob": 40 },
+      { "group": "prussian_blue_bottle_plastic_pill_supplement_1_10", "prob": 80 },
+      { "group": "used_ifak", "prob": 85 },
+      { "group": "noosphere_artifact_drop_thermal", "prob": 12 },
+      { "group": "noosphere_artifact_drop_electro", "prob": 12 }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_NOOSPHERE_HUNTER",
+    "name": { "str": "Artifact Hunter" },
+    "job_description": "I scout post-Storm anomaly fields and pull out whatever the Hub's paying for.",
+    "common": false,
+    "traits": [ { "group": "NPC_starting_traits" }, { "group": "Appearance_demographics" }, { "trait": "RETURN_TO_START_POS" } ],
+    "worn_override": "noosphere_hunter_worn",
+    "carry_override": "noosphere_hunter_carry",
+    "weapon_override": "noosphere_hunter_weapon",
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 2, 2 ] }, { "constant": -1 } ] } },
+      { "skill": "gun", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "rifle", "bonus": { "rng": [ 1, 3 ] } },
+      { "skill": "throw", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "survival", "bonus": { "rng": [ 2, 4 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_NOOSPHERE_HUNTER_OFFDUTY",
+    "copy-from": "NC_NOOSPHERE_HUNTER",
+    "worn_override": "noosphere_hunter_worn_offduty",
+    "weapon_override": "EMPTY_GROUP"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_NOOSPHERE_HUNTER_TRADER",
+    "copy-from": "NC_NOOSPHERE_HUNTER",
+    "name": { "str": "Artifact Hunter" },
+    "worn_override": "noosphere_hunter_worn_offduty",
+    "weapon_override": "EMPTY_GROUP",
+    "shopkeeper_item_group": [ { "group": "noosphere_hunter_trade_stock", "rigid": true } ],
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 2, 2 ] }, { "constant": -1 } ] } },
+      { "skill": "gun", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "throw", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "speech", "bonus": { "rng": [ 1, 3 ] } }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_surface_hunter_scout",
+    "name_suffix": "Artifact Hunter",
+    "class": "NC_NOOSPHERE_HUNTER",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_NOOSPHERE_HUNTER_SCOUT",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_surface_hunter_trader",
+    "name_suffix": "Artifact Hunter",
+    "class": "NC_NOOSPHERE_HUNTER_TRADER",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_NOOSPHERE_HUNTER_TRADER",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_bem_stalker_veteran",
+    "name_unique": "the scarred artifact hunter",
+    "class": "NC_NOOSPHERE_HUNTER_OFFDUTY",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_NOOSPHERE_HUNTER_SCOUT",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_bem_stalker_trader",
+    "name_unique": "the off-duty artifact hunter",
+    "class": "NC_NOOSPHERE_HUNTER_TRADER",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_NOOSPHERE_HUNTER_TRADER",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_bem_stalker_hireable",
+    "name_suffix": "Veteran Artifact Hunter",
+    "class": "NC_NOOSPHERE_HUNTER_OFFDUTY",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_NOOSPHERE_HUNTER_HIREABLE",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_SCOUT",
+    "type": "talk_topic",
+    "dynamic_line": [
+      "What's up?  Just trying to thaw my boots out before the next run.",
+      "*glances toward the treeline.  Heading out into the scars?  Keep your eyes open, the ground out there lies.",
+      "Rough out there, isn't it?"
+    ],
+    "responses": [
+      { "text": "Got any advice for walking through those anomaly fields?", "topic": "TALK_NOOSPHERE_HUNTER_TIPS" },
+      { "text": "How do you actually pull artifacts out of them?", "topic": "TALK_NOOSPHERE_HUNTER_ARTIFACTS" },
+      { "text": "<end_talking_bye>", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_TIPS",
+    "type": "talk_topic",
+    "dynamic_line": "Toss a steel bolt ahead of every step that looks wrong.  Has to be metal, though… wood and plastic don't trip them.  Some pockets reach a lot farther out from the shimmer than you'd think.  When a bolt pops one, you only get a few seconds to slip past before it snaps back.",
+    "responses": [
+      { "text": "What about finding the artifacts?", "topic": "TALK_NOOSPHERE_HUNTER_ARTIFACTS" },
+      { "text": "Thanks.  I'll watch my step.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_ARTIFACTS",
+    "type": "talk_topic",
+    "dynamic_line": "Flip the Hub's detector on once you're inside the field and follow the beeps.  There's nothing to see until you're right up on top of it, then the scanner drags the thing into view.  And don't scratch a cleared field off your map… after a portal storm passes through, fresh ones usually show up.",
+    "responses": [
+      { "text": "Good to know.  Thanks.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_TRADER",
+    "type": "talk_topic",
+    "dynamic_line": [
+      "Back from a run with spare bolts and canisters, if you're looking.",
+      "Need field gear?  Got extra filters, cells, and steel bolts… maybe something weirder if luck held."
+    ],
+    "responses": [
+      { "text": "Let's see what you've got.", "effect": "start_trade", "topic": "TALK_NOOSPHERE_HUNTER_TRADER" },
+      { "text": "Any advice for the fields?", "topic": "TALK_NOOSPHERE_HUNTER_TIPS" },
+      { "text": "How do you find artifacts out there?", "topic": "TALK_NOOSPHERE_HUNTER_ARTIFACTS" },
+      { "text": "<end_talking_bye>", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_HIREABLE",
+    "type": "talk_topic",
+    "dynamic_line": "I'm done running solo for a bit.  If you're headed into the fields and want another rifle watching your back, I'm looking for work.",
+    "responses": [
+      { "text": "What does it cost to hire you?", "topic": "TALK_NOOSPHERE_HUNTER_HIREABLE_RATE" },
+      { "text": "Maybe another time.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_HIREABLE_RATE",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "gendered_line": "The hunter shifts on <npc_pronoun> stool and checks the bolt pouch at <npc_pronoun> belt.  \"Fourteen Hubcoin.  Covers my ammo, filters, and the odds of getting cooked out there.\"",
+      "relevant_genders": [ "npc" ]
+    },
+    "responses": [
+      {
+        "text": "[14 HGC] You have a deal.",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 14 } },
+        "effect": { "u_consume_item": "RobofacCoin", "count": 14, "popup": true },
+        "topic": "TALK_NOOSPHERE_HUNTER_HIREABLE_JOIN"
+      },
+      { "text": "Too steep right now.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_HUNTER_HIREABLE_JOIN",
+    "type": "talk_topic",
+    "dynamic_line": "Lead the way.",
+    "responses": [
+      {
+        "text": "Glad to have you aboard.",
+        "success": { "effect": "follow", "opinion": { "trust": 1, "value": 1 }, "topic": "TALK_DONE" }
+      }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_surface_hunter_camp_roof",
+    "object": {
+      "mapgensize": [ 9, 9 ],
+      "rows": [
+        "         ",
+        " rrr     ",
+        " rrr     ",
+        " rrr     ",
+        "         ",
+        "         ",
+        " rrr     ",
+        " rrr     ",
+        " rrr     "
+      ],
+      "terrain": { "r": "t_canvas_roof" }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_surface_hunter_camp",
+    "object": {
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
+      "mapgensize": [ 9, 9 ],
+      "rows": [
+        ".........",
+        ".###..c..",
+        ".#g+..s..",
+        ".###.F...",
+        "....s.c..",
+        ".........",
+        ".###.....",
+        ".#g+.....",
+        ".###....."
+      ],
+      "terrain": {
+        ".": "t_dirt",
+        "#": "t_dirt",
+        "+": "t_dirt",
+        "g": "t_dirt",
+        "c": "t_dirt",
+        "F": "t_dirt",
+        "s": "t_dirt"
+      },
+      "furniture": {
+        "#": "f_canvas_wall",
+        "+": "f_canvas_door",
+        "g": "f_groundsheet",
+        "c": "f_crate_c",
+        "F": "f_firering",
+        "s": "f_camp_chair"
+      },
+      "traps": {
+        "g": "tr_fur_rollmat"
+      },
+      "place_npcs": [
+        { "class": "noosphere_surface_hunter_scout", "x": 4, "y": 2 },
+        { "class": "noosphere_surface_hunter_trader", "x": 6, "y": 3 }
+      ],
+      "place_nested": [ { "chunks": [ "noosphere_surface_hunter_camp_roof" ], "x": 0, "y": 0, "z": 1 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "noosphere_place_surface_hunters",
+    "object": {
+      "place_nested": [ { "chunks": [ "noosphere_surface_hunter_camp" ], "x": 2, "y": 15 } ]
+    }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_SURFACE_HUNTERS_SPAWN",
+    "recurrence": "6 hours",
+    "global": true,
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_surface_hunters_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_parking" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_surface_hunters", "om_terrain": "robofachq_surface_parking" },
+      { "math": [ "noosphere_surface_hunters_placed = 1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_SURFACE_HUNTERS_ON_APPROACH",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_enters_omt",
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_surface_hunters_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_parking" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_surface_hunters", "om_terrain": "robofachq_surface_parking" },
+      { "math": [ "noosphere_surface_hunters_placed = 1" ] }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "noosphere_ancilla_bar_remove_hunters",
+    "object": {
+      "remove_npcs": [
+        { "class": "noosphere_bem_stalker_veteran", "x": 6, "y": 10 },
+        { "class": "noosphere_bem_stalker_trader", "x": 6, "y": 10 },
+        { "class": "noosphere_bem_stalker_hireable", "x": 6, "y": 10 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_bem_stalker_veteran_chunk",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_npcs": [ { "class": "noosphere_bem_stalker_veteran", "x": 0, "y": 0 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_bem_stalker_trader_chunk",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_npcs": [ { "class": "noosphere_bem_stalker_trader", "x": 0, "y": 0 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_bem_stalker_hireable_chunk",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_npcs": [ { "class": "noosphere_bem_stalker_hireable", "x": 0, "y": 0 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "noosphere_ancilla_bar_place_hunters",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "      1                 ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "nested": {
+        "1": {
+          "chunks": [
+            [ "noosphere_bem_stalker_veteran_chunk", 35 ],
+            [ "noosphere_bem_stalker_trader_chunk", 35 ],
+            [ "noosphere_bem_stalker_hireable_chunk", 30 ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANCILLA_BAR_HUNTERS",
+    "recurrence": "12 hours",
+    "global": true,
+    "condition": {
+      "and": [
+        { "not": { "u_near_om_location": "robofachq_subcc_a2", "range": 1 } },
+        { "math": [ "ancilla_bar_exists == 1" ] }
+      ]
+    },
+    "effect": [
+      {
+        "mapgen_update": "noosphere_ancilla_bar_remove_hunters",
+        "om_terrain": "robofachq_subcc_a2",
+        "target_var": { "global_val": "ancilla_bar_loc" }
+      },
+      {
+        "mapgen_update": "noosphere_ancilla_bar_place_hunters",
+        "om_terrain": "robofachq_subcc_a2",
+        "target_var": { "global_val": "ancilla_bar_loc" }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANCILLA_BAR_HUNTERS_INIT",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_enters_omt",
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_bar_hunters_init != 1" ] },
+        { "math": [ "ancilla_bar_exists == 1" ] },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_near_om_location": "robofachq_subcc_a2", "range": 1 } }
+      ]
+    },
+    "effect": [
+      { "run_eocs": [ "EOC_NOOSPHERE_ANCILLA_BAR_HUNTERS" ] },
+      { "math": [ "noosphere_bar_hunters_init = 1" ] }
+    ]
+  }
+]

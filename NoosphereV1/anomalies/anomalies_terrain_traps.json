@@ -1,0 +1,573 @@
+[
+  {
+    "id": "emit_noosphere_hot_air",
+    "type": "emit",
+    "field": "fd_hot_air2",
+    "intensity": 3,
+    "qty": 6,
+    "chance": 35
+  },
+  {
+    "id": "emit_noosphere_caustic_gas",
+    "type": "emit",
+    "field": "fd_toxic_gas",
+    "intensity": 2,
+    "qty": 4,
+    "chance": 20
+  },
+  {
+    "id": "emit_noosphere_static_flicker",
+    "type": "emit",
+    "field": "fd_electricity",
+    "intensity": 1,
+    "qty": 2,
+    "chance": 10
+  },
+  {
+    "id": "emit_noosphere_rad_ambient",
+    "type": "emit",
+    "field": "fd_nuke_gas",
+    "intensity": 1,
+    "qty": 2,
+    "chance": 15
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal",
+    "name": "thermal anomaly shimmer",
+    "description": "The air above this scorched patch ripples with intense heat distortion.",
+    "symbol": "^",
+    "color": "light_red",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "emissions": [ "emit_noosphere_hot_air" ],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal_cd",
+    "copy-from": "f_noosphere_anom_thermal",
+    "name": "cooling thermal scar",
+    "description": "A freshly discharged thermal anomaly; the scorched ground is still smoking.",
+    "color": "dark_gray",
+    "emissions": [],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal_r1",
+    "copy-from": "f_noosphere_anom_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal_r1_cd",
+    "copy-from": "f_noosphere_anom_thermal_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal_r2",
+    "copy-from": "f_noosphere_anom_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_thermal_r2_cd",
+    "copy-from": "f_noosphere_anom_thermal_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical",
+    "name": "caustic anomaly puddle",
+    "description": "Yellow-green droplets hiss and bubble restlessly across the soil.",
+    "symbol": "~",
+    "color": "light_green",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "emissions": [ "emit_noosphere_caustic_gas" ],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical_cd",
+    "copy-from": "f_noosphere_anom_chemical",
+    "name": "spent caustic slick",
+    "description": "A recently discharged chemical anomaly, leaving a fizzing residue.",
+    "color": "green",
+    "emissions": [],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical_r1",
+    "copy-from": "f_noosphere_anom_chemical"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical_r1_cd",
+    "copy-from": "f_noosphere_anom_chemical_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical_r2",
+    "copy-from": "f_noosphere_anom_chemical"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_chemical_r2_cd",
+    "copy-from": "f_noosphere_anom_chemical_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro",
+    "name": "static anomaly cluster",
+    "description": "Tiny blue sparks snap and dance over the ground with an ozone tang.",
+    "symbol": "*",
+    "color": "light_cyan",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "emissions": [ "emit_noosphere_static_flicker" ],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro_cd",
+    "copy-from": "f_noosphere_anom_electro",
+    "name": "discharged static patch",
+    "description": "A freshly grounded electrical anomaly, faint embers of charge fading.",
+    "color": "blue",
+    "emissions": [],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro_r1",
+    "copy-from": "f_noosphere_anom_electro"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro_r1_cd",
+    "copy-from": "f_noosphere_anom_electro_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro_r2",
+    "copy-from": "f_noosphere_anom_electro"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_electro_r2_cd",
+    "copy-from": "f_noosphere_anom_electro_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad",
+    "name": "irradiated pocket",
+    "description": "Faintly luminescent dust hangs motionless over a blighted patch of earth.",
+    "symbol": "%",
+    "color": "yellow",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "emissions": [ "emit_noosphere_rad_ambient" ],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad_cd",
+    "copy-from": "f_noosphere_anom_rad",
+    "name": "settled fallout pocket",
+    "description": "A recently discharged radiation pocket.",
+    "color": "brown",
+    "emissions": [],
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad_r1",
+    "copy-from": "f_noosphere_anom_rad"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad_r1_cd",
+    "copy-from": "f_noosphere_anom_rad_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad_r2",
+    "copy-from": "f_noosphere_anom_rad"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_rad_r2_cd",
+    "copy-from": "f_noosphere_anom_rad_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav",
+    "name": "gravitational swirl",
+    "description": "Pebbles and dry leaves orbit slowly in mid-air above a compressed crater.",
+    "symbol": "O",
+    "color": "light_gray",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav_cd",
+    "copy-from": "f_noosphere_anom_grav",
+    "name": "collapsed gravity well",
+    "description": "A freshly discharged gravitational distortion; the air feels heavy.",
+    "color": "dark_gray",
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav_r1",
+    "copy-from": "f_noosphere_anom_grav"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav_r1_cd",
+    "copy-from": "f_noosphere_anom_grav_cd"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav_r2",
+    "copy-from": "f_noosphere_anom_grav"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_anom_grav_r2_cd",
+    "copy-from": "f_noosphere_anom_grav_cd"
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "tft_noosphere_discharge_all",
+    "furniture": [
+      { "result": "f_noosphere_anom_thermal_cd", "valid_furniture": [ "f_noosphere_anom_thermal" ] },
+      { "result": "f_noosphere_anom_thermal_r1_cd", "valid_furniture": [ "f_noosphere_anom_thermal_r1" ] },
+      { "result": "f_noosphere_anom_thermal_r2_cd", "valid_furniture": [ "f_noosphere_anom_thermal_r2" ] },
+      { "result": "f_noosphere_anom_chemical_cd", "valid_furniture": [ "f_noosphere_anom_chemical" ] },
+      { "result": "f_noosphere_anom_chemical_r1_cd", "valid_furniture": [ "f_noosphere_anom_chemical_r1" ] },
+      { "result": "f_noosphere_anom_chemical_r2_cd", "valid_furniture": [ "f_noosphere_anom_chemical_r2" ] },
+      { "result": "f_noosphere_anom_electro_cd", "valid_furniture": [ "f_noosphere_anom_electro" ] },
+      { "result": "f_noosphere_anom_electro_r1_cd", "valid_furniture": [ "f_noosphere_anom_electro_r1" ] },
+      { "result": "f_noosphere_anom_electro_r2_cd", "valid_furniture": [ "f_noosphere_anom_electro_r2" ] },
+      { "result": "f_noosphere_anom_rad_cd", "valid_furniture": [ "f_noosphere_anom_rad" ] },
+      { "result": "f_noosphere_anom_rad_r1_cd", "valid_furniture": [ "f_noosphere_anom_rad_r1" ] },
+      { "result": "f_noosphere_anom_rad_r2_cd", "valid_furniture": [ "f_noosphere_anom_rad_r2" ] },
+      { "result": "f_noosphere_anom_grav_cd", "valid_furniture": [ "f_noosphere_anom_grav" ] },
+      { "result": "f_noosphere_anom_grav_r1_cd", "valid_furniture": [ "f_noosphere_anom_grav_r1" ] },
+      { "result": "f_noosphere_anom_grav_r2_cd", "valid_furniture": [ "f_noosphere_anom_grav_r2" ] }
+    ]
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "tft_noosphere_rearm_all",
+    "furniture": [
+      { "result": "f_noosphere_anom_thermal", "valid_furniture": [ "f_noosphere_anom_thermal_cd" ] },
+      { "result": "f_noosphere_anom_thermal_r1", "valid_furniture": [ "f_noosphere_anom_thermal_r1_cd" ] },
+      { "result": "f_noosphere_anom_thermal_r2", "valid_furniture": [ "f_noosphere_anom_thermal_r2_cd" ] },
+      { "result": "f_noosphere_anom_chemical", "valid_furniture": [ "f_noosphere_anom_chemical_cd" ] },
+      { "result": "f_noosphere_anom_chemical_r1", "valid_furniture": [ "f_noosphere_anom_chemical_r1_cd" ] },
+      { "result": "f_noosphere_anom_chemical_r2", "valid_furniture": [ "f_noosphere_anom_chemical_r2_cd" ] },
+      { "result": "f_noosphere_anom_electro", "valid_furniture": [ "f_noosphere_anom_electro_cd" ] },
+      { "result": "f_noosphere_anom_electro_r1", "valid_furniture": [ "f_noosphere_anom_electro_r1_cd" ] },
+      { "result": "f_noosphere_anom_electro_r2", "valid_furniture": [ "f_noosphere_anom_electro_r2_cd" ] },
+      { "result": "f_noosphere_anom_rad", "valid_furniture": [ "f_noosphere_anom_rad_cd" ] },
+      { "result": "f_noosphere_anom_rad_r1", "valid_furniture": [ "f_noosphere_anom_rad_r1_cd" ] },
+      { "result": "f_noosphere_anom_rad_r2", "valid_furniture": [ "f_noosphere_anom_rad_r2_cd" ] },
+      { "result": "f_noosphere_anom_grav", "valid_furniture": [ "f_noosphere_anom_grav_cd" ] },
+      { "result": "f_noosphere_anom_grav_r1", "valid_furniture": [ "f_noosphere_anom_grav_r1_cd" ] },
+      { "result": "f_noosphere_anom_grav_r2", "valid_furniture": [ "f_noosphere_anom_grav_r2_cd" ] }
+    ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_thermal",
+    "name": "bare ground",
+    "description": "Nothing appears to be here, though the air feels oddly dense.",
+    "symbol": ".",
+    "color": "brown",
+    "move_cost_mod": 0,
+    "required_str": -1,
+    "flags": [ "TRANSPARENT", "NOCOLLIDE", "FLAT" ]
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_thermal_spent",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_chemical",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_chemical_spent",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_electro",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_electro_spent",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_rad",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_rad_spent",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_grav",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "furniture",
+    "id": "f_noosphere_node_grav_spent",
+    "copy-from": "f_noosphere_node_thermal"
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "tft_noosphere_spend_nodes",
+    "furniture": [
+      { "result": "f_noosphere_node_thermal_spent", "valid_furniture": [ "f_noosphere_node_thermal" ] },
+      { "result": "f_noosphere_node_chemical_spent", "valid_furniture": [ "f_noosphere_node_chemical" ] },
+      { "result": "f_noosphere_node_electro_spent", "valid_furniture": [ "f_noosphere_node_electro" ] },
+      { "result": "f_noosphere_node_rad_spent", "valid_furniture": [ "f_noosphere_node_rad" ] },
+      { "result": "f_noosphere_node_grav_spent", "valid_furniture": [ "f_noosphere_node_grav" ] }
+    ]
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "tft_noosphere_respawn_nodes",
+    "furniture": [
+      { "result": "f_noosphere_node_thermal", "valid_furniture": [ "f_noosphere_node_thermal_spent" ] },
+      { "result": "f_noosphere_node_chemical", "valid_furniture": [ "f_noosphere_node_chemical_spent" ] },
+      { "result": "f_noosphere_node_electro", "valid_furniture": [ "f_noosphere_node_electro_spent" ] },
+      { "result": "f_noosphere_node_rad", "valid_furniture": [ "f_noosphere_node_rad_spent" ] },
+      { "result": "f_noosphere_node_grav", "valid_furniture": [ "f_noosphere_node_grav_spent" ] }
+    ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_thermal",
+    "name": "thermal anomaly",
+    "color": "light_red",
+    "symbol": "^",
+    "visibility": 99,
+    "always_invisible": true,
+    "avoidance": 99,
+    "difficulty": 99,
+    "trap_radius": 0,
+    "flags": [ "UNDODGEABLE" ],
+    "action": "eocs",
+    "eocs": [ "EOC_NOOSPHERE_TRIG_THERMAL" ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_chemical",
+    "copy-from": "tr_noosphere_thermal",
+    "name": "chemical anomaly",
+    "color": "light_green",
+    "eocs": [ "EOC_NOOSPHERE_TRIG_CHEMICAL" ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_electro",
+    "copy-from": "tr_noosphere_thermal",
+    "name": "electrical anomaly",
+    "color": "light_cyan",
+    "eocs": [ "EOC_NOOSPHERE_TRIG_ELECTRO" ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_rad",
+    "copy-from": "tr_noosphere_thermal",
+    "name": "radioactive anomaly",
+    "color": "yellow",
+    "eocs": [ "EOC_NOOSPHERE_TRIG_RAD" ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_grav",
+    "copy-from": "tr_noosphere_thermal",
+    "name": "gravitational anomaly",
+    "color": "light_gray",
+    "eocs": [ "EOC_NOOSPHERE_TRIG_GRAV" ]
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_thermal_r1",
+    "copy-from": "tr_noosphere_thermal",
+    "trap_radius": 1
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_thermal_r2",
+    "copy-from": "tr_noosphere_thermal",
+    "trap_radius": 2
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_chemical_r1",
+    "copy-from": "tr_noosphere_chemical",
+    "trap_radius": 1
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_chemical_r2",
+    "copy-from": "tr_noosphere_chemical",
+    "trap_radius": 2
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_electro_r1",
+    "copy-from": "tr_noosphere_electro",
+    "trap_radius": 1
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_electro_r2",
+    "copy-from": "tr_noosphere_electro",
+    "trap_radius": 2
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_rad_r1",
+    "copy-from": "tr_noosphere_rad",
+    "trap_radius": 1
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_rad_r2",
+    "copy-from": "tr_noosphere_rad",
+    "trap_radius": 2
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_grav_r1",
+    "copy-from": "tr_noosphere_grav",
+    "trap_radius": 1
+  },
+  {
+    "type": "trap",
+    "id": "tr_noosphere_grav_r2",
+    "copy-from": "tr_noosphere_grav",
+    "trap_radius": 2
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_thermal_burst",
+    "name": { "str": "Thermal Anomaly Burst", "//~": "NO_I18N" },
+    "description": { "str": "Thermal anomaly flare.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "heat",
+    "min_damage": 28,
+    "max_damage": 48,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "field_id": "fd_fire",
+    "field_chance": 1,
+    "min_field_intensity": 2,
+    "max_field_intensity": 2,
+    "flags": [ "RANDOM_DAMAGE", "NO_EXPLOSION_SFX" ]
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_chemical_burst",
+    "name": { "str": "Chemical Anomaly Burst", "//~": "NO_I18N" },
+    "description": { "str": "Chemical anomaly splash.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "acid",
+    "min_damage": 24,
+    "max_damage": 42,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "field_id": "fd_acid",
+    "field_chance": 1,
+    "min_field_intensity": 2,
+    "max_field_intensity": 2,
+    "flags": [ "RANDOM_DAMAGE", "NO_EXPLOSION_SFX" ]
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_electro_burst",
+    "name": { "str": "Electrical Anomaly Burst", "//~": "NO_I18N" },
+    "description": { "str": "Electrical anomaly arc.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "electric",
+    "min_damage": 28,
+    "max_damage": 46,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "field_id": "fd_electricity",
+    "field_chance": 1,
+    "min_field_intensity": 2,
+    "max_field_intensity": 2,
+    "flags": [ "RANDOM_DAMAGE", "NO_EXPLOSION_SFX" ]
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_rad_burst",
+    "name": { "str": "Radioactive Anomaly Burst", "//~": "NO_I18N" },
+    "description": { "str": "Radioactive anomaly pulse.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "heat",
+    "min_damage": 6,
+    "max_damage": 14,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "field_id": "fd_nuke_gas",
+    "field_chance": 1,
+    "min_field_intensity": 1,
+    "max_field_intensity": 2,
+    "flags": [ "RANDOM_DAMAGE", "NO_EXPLOSION_SFX" ]
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_grav_fling",
+    "name": { "str": "Gravitational Anomaly Fling", "//~": "NO_I18N" },
+    "description": { "str": "Gravitational anomaly kinetic surge.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "bash",
+    "min_damage": 30,
+    "max_damage": 52,
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "extra_effects": [ { "id": "spell_noosphere_grav_push" } ],
+    "flags": [ "RANDOM_DAMAGE", "NO_EXPLOSION_SFX" ]
+  },
+  {
+    "type": "SPELL",
+    "id": "spell_noosphere_grav_push",
+    "name": { "str": "Gravitational Push", "//~": "NO_I18N" },
+    "description": { "str": "Flings creatures outward.", "//~": "NO_I18N" },
+    "valid_targets": [ "self", "ally", "hostile", "ground", "item" ],
+    "effect": "area_push",
+    "shape": "blast",
+    "min_aoe": 3,
+    "max_aoe": 3,
+    "flags": [ "SILENT" ]
+  }
+]

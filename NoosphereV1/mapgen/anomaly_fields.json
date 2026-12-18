@@ -1,0 +1,2978 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_thermal",
+    "name": "thermal anomaly field",
+    "sym": "A",
+    "color": "light_red",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_chemical",
+    "name": "caustic anomaly mire",
+    "sym": "A",
+    "color": "light_green",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_electro",
+    "name": "static anomaly clearing",
+    "sym": "A",
+    "color": "light_cyan",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_rad",
+    "name": "irradiated deadzone",
+    "sym": "A",
+    "color": "yellow",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_grav",
+    "name": "gravitational distortion field",
+    "sym": "A",
+    "color": "light_gray",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "noosphere_field_mixed",
+    "name": "poly-anomalous scar",
+    "sym": "A",
+    "color": "magenta",
+    "see_cost": "all_clear"
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_thermal",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_thermal_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      6,
+      -1
+    ],
+    "occurrences": [
+      1,
+      2
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_chemical",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_chemical_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      6,
+      -1
+    ],
+    "occurrences": [
+      1,
+      2
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_electro",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_electro_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      6,
+      -1
+    ],
+    "occurrences": [
+      1,
+      2
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_rad",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_rad_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      6,
+      -1
+    ],
+    "occurrences": [
+      1,
+      2
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_grav",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_grav_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      6,
+      -1
+    ],
+    "occurrences": [
+      1,
+      2
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "noosphere_special_mixed",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "noosphere_field_mixed_north"
+      }
+    ],
+    "locations": [
+      "field",
+      "forest"
+    ],
+    "city_distance": [
+      10,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "flags": [
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_thermal",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_thermal"
+      },
+      "traps": {
+        "x": "tr_noosphere_thermal"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_thermal_r1",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_thermal_r1"
+      },
+      "traps": {
+        "x": "tr_noosphere_thermal_r1"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_thermal_r2",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_thermal_r2"
+      },
+      "traps": {
+        "x": "tr_noosphere_thermal_r2"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_chemical",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_chemical"
+      },
+      "traps": {
+        "x": "tr_noosphere_chemical"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_chemical_r1",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_chemical_r1"
+      },
+      "traps": {
+        "x": "tr_noosphere_chemical_r1"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_chemical_r2",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_chemical_r2"
+      },
+      "traps": {
+        "x": "tr_noosphere_chemical_r2"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_electro",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_electro"
+      },
+      "traps": {
+        "x": "tr_noosphere_electro"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_electro_r1",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_electro_r1"
+      },
+      "traps": {
+        "x": "tr_noosphere_electro_r1"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_electro_r2",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_electro_r2"
+      },
+      "traps": {
+        "x": "tr_noosphere_electro_r2"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_rad",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_rad"
+      },
+      "traps": {
+        "x": "tr_noosphere_rad"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_rad_r1",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_rad_r1"
+      },
+      "traps": {
+        "x": "tr_noosphere_rad_r1"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_rad_r2",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_rad_r2"
+      },
+      "traps": {
+        "x": "tr_noosphere_rad_r2"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_grav",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_grav"
+      },
+      "traps": {
+        "x": "tr_noosphere_grav"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_grav_r1",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_grav_r1"
+      },
+      "traps": {
+        "x": "tr_noosphere_grav_r1"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_grav_r2",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "furniture": {
+        "x": "f_noosphere_anom_grav_r2"
+      },
+      "traps": {
+        "x": "tr_noosphere_grav_r2"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_anom_tile_none",
+    "object": {
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        " "
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_edge_deadgrass",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "terrain": {
+        "x": "t_grass_dead"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_edge_dirt",
+    "object": {
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "x"
+      ],
+      "terrain": {
+        "x": "t_dirt"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_thermal"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "1": "f_noosphere_node_thermal",
+        "2": "f_noosphere_node_thermal",
+        "b": "f_boulder_small",
+        "D": [
+          [
+            "f_ash",
+            3
+          ],
+          [
+            "f_rubble",
+            1
+          ]
+        ]
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              10
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_thermal"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "1": "f_noosphere_node_thermal",
+        "2": "f_noosphere_node_thermal",
+        "b": "f_boulder_small",
+        "D": [
+          [
+            "f_ash",
+            3
+          ],
+          [
+            "f_rubble",
+            1
+          ]
+        ]
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              10
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_thermal"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "1": "f_noosphere_node_thermal",
+        "2": "f_noosphere_node_thermal",
+        "b": "f_boulder_small",
+        "D": [
+          [
+            "f_ash",
+            3
+          ],
+          [
+            "f_rubble",
+            1
+          ]
+        ]
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              10
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_chemical"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "A": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_chemical",
+        "2": "f_noosphere_node_chemical",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_chemical",
+              10
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_chemical"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "A": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_chemical",
+        "2": "f_noosphere_node_chemical",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_chemical",
+              10
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_chemical"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "A": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_chemical",
+        "2": "f_noosphere_node_chemical",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_chemical",
+              10
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_electro"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_electro",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_electro",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_electro"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_electro",
+              10
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_electro"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_electro",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_electro",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_electro"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_electro",
+              10
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_electro"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_electro",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_electro",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_electro"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_electro",
+              10
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_rad"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_rad",
+        "1": "f_noosphere_node_rad",
+        "2": "f_noosphere_node_rad",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_rad"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_rad",
+              10
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_rad"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_rad",
+        "1": "f_noosphere_node_rad",
+        "2": "f_noosphere_node_rad",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_rad"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_rad",
+              10
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_rad"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_dirt",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_rad",
+        "1": "f_noosphere_node_rad",
+        "2": "f_noosphere_node_rad",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_rad"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_rad",
+              10
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_grav"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_pit_shallow",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_grav",
+        "1": "f_noosphere_node_grav",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_grav"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_grav",
+              10
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_grav"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_pit_shallow",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_grav",
+        "1": "f_noosphere_node_grav",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_grav"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_grav",
+              10
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_grav"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "D": "t_pit_shallow",
+        "A": "t_dirt",
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_grav",
+        "1": "f_noosphere_node_grav",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_grav"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_grav",
+              10
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              17
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              11
+            ],
+            [
+              "noosphere_anom_tile_none",
+              62
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 80,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_mixed"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "       e.e.ee           ",
+        "     e..,,,,..e         ",
+        "    e.,D,?.,A,.e    t   ",
+        "   e.,A...D..?,e        ",
+        "  e.,?..D.1.A.,e        ",
+        "  e.,A.D...D.?,.e   b   ",
+        "  e.,.,?.,A.,.,e        ",
+        "   e.,.,c,.,.,.e        ",
+        "    e.,D,.,?.,.e        ",
+        "   b e.,A.2.D,.e        ",
+        "      e.,?,A.,.e        ",
+        "  t    e..,,,.e         ",
+        "        ee.e.e          ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "A": "t_dirt",
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "D": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal",
+        "D": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              2
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical",
+              2
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro",
+              2
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad",
+              2
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav",
+              2
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_none",
+              50
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 8,
+          "y": 8,
+          "chance": 90,
+          "repeat": [
+            1,
+            3
+          ]
+        },
+        {
+          "item": "noosphere_bolt_pouch",
+          "x": 8,
+          "y": 8,
+          "chance": 45
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_mixed"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "     e.e.e              ",
+        "   e..,,,,..e           ",
+        "  e.,A.?..D,.e     t    ",
+        "  e.,.1.A..?,e          ",
+        "  e.,?D...A.,.e         ",
+        "   e.,c,,,.,,.e         ",
+        "    ee.,,,A.,,.e   b    ",
+        "       e.,?.,.,.e       ",
+        "   t    e.,A.2.?,.e     ",
+        "         e.,D.?A.,.e    ",
+        "          e..,,,,.e     ",
+        "        b   ee.e.e      ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "A": "t_dirt",
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "D": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal",
+        "D": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              2
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical",
+              2
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro",
+              2
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad",
+              2
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav",
+              2
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_none",
+              50
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 6,
+          "y": 7,
+          "chance": 90,
+          "repeat": [
+            1,
+            3
+          ]
+        },
+        {
+          "item": "noosphere_bolt_pouch",
+          "x": 6,
+          "y": 7,
+          "chance": 45
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "noosphere_field_mixed"
+    ],
+    "weight": 100,
+    "object": {
+      "predecessor_mapgen": "field",
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "rows": [
+        "                        ",
+        "   e.e.e                ",
+        "  e..,,,..e             ",
+        "  e.,A.?.D,.e      t    ",
+        "  e.,?1..A.,e           ",
+        "  e.,D..?.c,e           ",
+        "   e..,,,,.e            ",
+        "    ee..,.e             ",
+        "       e.,.e   b        ",
+        "       e.,,.e.e         ",
+        "      e.,A.,?,,..e      ",
+        "  t   e.,?.2..A.,.e     ",
+        "      e.,D..A.?.,.e     ",
+        "       e..,,,,,.e       ",
+        "     b   ee.e.ee        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "terrain": {
+        ".": "t_grass_dead",
+        ",": "t_dirt",
+        "A": "t_dirt",
+        "D": [
+          [
+            "t_dirt",
+            5
+          ],
+          [
+            "t_grass_dead",
+            4
+          ],
+          [
+            "t_swater_sh",
+            1
+          ]
+        ],
+        "?": "t_dirt",
+        "1": "t_dirt",
+        "2": "t_dirt",
+        "t": "t_tree_dead",
+        "b": "t_dirt",
+        "c": "t_dirt"
+      },
+      "furniture": {
+        "A": "f_noosphere_anom_thermal",
+        "D": "f_noosphere_anom_chemical",
+        "1": "f_noosphere_node_electro",
+        "2": "f_noosphere_node_grav",
+        "b": "f_boulder_small"
+      },
+      "traps": {
+        "A": "tr_noosphere_thermal",
+        "D": "tr_noosphere_chemical"
+      },
+      "nested": {
+        "e": {
+          "chunks": [
+            [
+              "noosphere_edge_deadgrass",
+              45
+            ],
+            [
+              "noosphere_edge_dirt",
+              20
+            ],
+            [
+              "noosphere_anom_tile_none",
+              35
+            ]
+          ]
+        },
+        "?": {
+          "chunks": [
+            [
+              "noosphere_anom_tile_thermal",
+              2
+            ],
+            [
+              "noosphere_anom_tile_thermal_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_thermal_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical",
+              2
+            ],
+            [
+              "noosphere_anom_tile_chemical_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_chemical_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro",
+              2
+            ],
+            [
+              "noosphere_anom_tile_electro_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_electro_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad",
+              2
+            ],
+            [
+              "noosphere_anom_tile_rad_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_rad_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav",
+              2
+            ],
+            [
+              "noosphere_anom_tile_grav_r1",
+              4
+            ],
+            [
+              "noosphere_anom_tile_grav_r2",
+              4
+            ],
+            [
+              "noosphere_anom_tile_none",
+              50
+            ]
+          ]
+        }
+      },
+      "place_item": [
+        {
+          "item": "noosphere_throwing_bolt",
+          "x": 10,
+          "y": 5,
+          "chance": 90,
+          "repeat": [
+            1,
+            3
+          ]
+        },
+        {
+          "item": "noosphere_bolt_pouch",
+          "x": 10,
+          "y": 5,
+          "chance": 45
+        }
+      ]
+    }
+  }
+]

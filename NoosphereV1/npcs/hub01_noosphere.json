@@ -1,0 +1,231 @@
+[
+  {
+    "type": "item_group",
+    "id": "robofac_basic_trade",
+    "copy-from": "robofac_basic_trade",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "noosphere_skat9_suit", "prob": 100 },
+        { "item": "noosphere_skat9_basic_vambraces", "prob": 80 },
+        { "item": "noosphere_skat9_basic_greaves", "prob": 80 },
+        { "item": "noosphere_skat9_kevlar_vambraces", "prob": 60 },
+        { "item": "noosphere_skat9_kevlar_greaves", "prob": 60 },
+        { "item": "noosphere_internal_air_tank", "prob": 100, "count": [ 1, 2 ] },
+        { "item": "noosphere_bolt_pouch", "prob": 100 },
+        { "item": "noosphere_throwing_bolt", "prob": 100, "charges": [ 10, 20 ] }
+      ]
+    }
+  },
+  {
+    "id": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT",
+    "type": "effect_on_condition",
+    "effect": [
+      {
+        "u_run_inv_eocs": "random",
+        "search_data": [ { "flags": [ "NOOSPHERE_ARTIFACT" ] } ],
+        "true_eocs": [ { "id": "EOC_NOOSPHERE_DESTROY_ARTIFACT", "effect": [ "npc_die" ] } ]
+      }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1",
+    "type": "mission_definition",
+    "name": { "str": "Anomalous Field Sampling" },
+    "goal": "MGOAL_NULL",
+    "description": "Use the Hub 01 artifact detector to locate and materialize an anomalous artifact inside a post-Storm anomaly field, then return it to the Hub 01 intercom.  Probe suspicious ground with conductive throwing bolts before stepping forward.",
+    "difficulty": 5,
+    "value": 0,
+    "start": {
+      "assign_mission_target": { "om_terrain": "noosphere_field_thermal", "reveal_radius": 2, "random": true, "search_range": 120 }
+    },
+    "end": {
+      "effect": [
+        { "u_add_var": "dialogue_intercom_completed_noosphere_1", "value": "yes" },
+        { "math": [ "u_hub01_completed_missions++" ] }
+      ]
+    },
+    "origins": [ "ORIGIN_SECONDARY" ],
+    "has_generic_rewards": false,
+    "dialogue": {
+      "describe": "…",
+      "offer": "…",
+      "accepted": "…",
+      "rejected": "…",
+      "advice": "…",
+      "inquire": "…",
+      "success": "…",
+      "success_lie": "…",
+      "failure": "…"
+    }
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_CONTRACTS",
+    "type": "talk_topic",
+    "responses": [
+      {
+        "text": "I recovered an artifact from an anomaly field.  [Hand over an artifact.]",
+        "condition": { "and": [ { "u_has_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" }, { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" } ] },
+        "effect": [
+          { "run_eocs": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT" },
+          { "u_spawn_item": "RobofacCoin", "count": 4 },
+          { "finish_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1", "success": true }
+        ],
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_COMPLETE"
+      },
+      {
+        "text": "[Contract: Anomalous Field Sampling]",
+        "condition": {
+          "and": [
+            { "math": [ "u_hub01_completed_missions >= 1" ] },
+            { "not": { "u_has_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" } },
+            { "not": { "compare_string": [ "yes", { "u_val": "dialogue_intercom_completed_noosphere_1" } ] } }
+          ]
+        },
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_OFFER"
+      },
+      {
+        "text": "I need a replacement artifact detector.",
+        "condition": {
+          "and": [
+            { "not": { "u_has_item": "noosphere_artifact_detector" } },
+            { "not": { "u_has_item": "noosphere_artifact_detector_on" } },
+            {
+              "or": [
+                { "u_has_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" },
+                { "compare_string": [ "yes", { "u_val": "dialogue_intercom_completed_noosphere_1" } ] }
+              ]
+            }
+          ]
+        },
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_DETECTOR_REPLACEMENT"
+      }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_DETECTOR_REPLACEMENT",
+    "type": "talk_topic",
+    "dynamic_line": "Unfortunate.  We can issue a replacement phase-resonance detector for 2 HGC to cover the sensor array.",
+    "responses": [
+      {
+        "text": "[2 HGC] Issue me a replacement detector.",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 2 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 2, "popup": true },
+          { "u_spawn_item": "noosphere_artifact_detector", "count": 1 },
+          { "u_spawn_item": "medium_battery_cell", "count": 1 }
+        ],
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_DETECTOR_REPLACEMENT_DONE"
+      },
+      { "text": "Maybe later.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_DETECTOR_REPLACEMENT_DONE",
+    "type": "talk_topic",
+    "dynamic_line": "The drawer clicks open with a fresh olive-cased artifact detector and a medium battery cell.  \"Try to keep this one out of gravitational wells.\"",
+    "responses": [
+      { "text": "Will do.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_OFFER",
+    "type": "talk_topic",
+    "dynamic_line": "Surface drones have flagged localized spatial scars left by recent portal storms.  Thermal, caustic, electrical, radiological, and gravitational pockets are active inside them, and stable anomalous objects are condensing out of phase with normal sight.\"\n\n\"We will issue a phase-resonance detector and a pouch of conductive bolts.  Test suspect ground with metal before advancing, follow the detector's bearing, and return one materialized artifact.  Payment is four Hubcoin, and you retain the scanner.",
+    "responses": [
+      {
+        "text": "I'll take the detector.  Mark the field on my map.",
+        "effect": [
+          { "assign_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" },
+          { "u_spawn_item": "noosphere_artifact_detector", "count": 1 },
+          { "u_spawn_item": "medium_battery_cell", "count": 1 },
+          { "u_spawn_item": "noosphere_bolt_pouch", "count": 1 },
+          { "u_spawn_item": "noosphere_throwing_bolt", "count": 10 }
+        ],
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_ACCEPTED"
+      },
+      { "text": "What else do you have available?", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_ACCEPTED",
+    "type": "talk_topic",
+    "dynamic_line": "The drawer clicks open with an olive-cased scanner and a pouch of steel bolts tied with bright cord.  \"Activate the detector inside the marked field.  Once you are close enough to a node, it will pull the artifact into phase.  Consider requisitioning an excursion suit before entering heavy hazards.\"",
+    "responses": [
+      { "text": "Understood.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
+    ]
+  },
+  {
+    "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_COMPLETE",
+    "type": "talk_topic",
+    "dynamic_line": "The tray locks shut with a heavy clunk, then opens again holding four Hubcoin.  \"Sample secured.  Retain the detector.  Subsequent portal storms re-seed these fields; we will purchase additional specimens at three Hubcoin apiece.\"",
+    "responses": [
+      { "text": "Good to know.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_SERVICES",
+    "type": "talk_topic",
+    "responses": [
+      {
+        "text": "[10 HGC] Purchase a Hub 01 Hazardous Excursion Suit (SKAT-9 pattern).",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 10 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 10, "popup": true },
+          { "u_spawn_item": "noosphere_skat9_suit", "count": 1 },
+          { "u_spawn_item": "noosphere_internal_air_tank", "count": 1 },
+          { "u_spawn_item": "gasfilter_med", "count": 1 },
+          { "u_spawn_item": "heavy_battery_cell", "count": 1 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT"
+      },
+      {
+        "text": "I have anomalous artifacts to turn in.",
+        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+        "topic": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS"
+      }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS",
+    "type": "talk_topic",
+    "dynamic_line": "Place the specimen in the containment tray.  Standard bounty is three Hubcoin per stabilized artifact.",
+    "responses": [
+      {
+        "text": "[3 HGC] Turn in an anomalous artifact.",
+        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+        "effect": [
+          { "run_eocs": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT" },
+          { "u_spawn_item": "RobofacCoin", "count": 3 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"
+      },
+      { "text": "Never mind.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT",
+    "type": "talk_topic",
+    "dynamic_line": "A heavy crate slides out of the bulk transfer hatch: an olive-camo SKAT-9 excursion chassis, a charged tool battery, a CBRN canister, and an internal compressed air cylinder.  \"Environmental chassis first.  Slot modular plating, vambraces, and greaves before taking gunfire or testing grav pockets.\"",
+    "responses": [
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD",
+    "type": "talk_topic",
+    "dynamic_line": "The containment tray seals and dispenses three Hubcoin.  \"Logged and paid.  Check the fields again after the next storm.\"",
+    "responses": [
+      {
+        "text": "[3 HGC] Turn in another anomalous artifact.",
+        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+        "effect": [
+          { "run_eocs": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT" },
+          { "u_spawn_item": "RobofacCoin", "count": 3 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"
+      },
+      { "text": "That's all for now.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+    ]
+  }
+]

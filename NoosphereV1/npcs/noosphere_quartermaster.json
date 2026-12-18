@@ -1,0 +1,311 @@
+[
+  {
+    "type": "item_group",
+    "id": "noosphere_kowalski_rifles",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "modular_m4a1", "prob": 25 },
+      { "item": "modular_m16a4", "prob": 15 },
+      { "group": "modular_ar15", "prob": 25 },
+      { "item": "hk_mp5", "prob": 15 },
+      { "item": "mossberg_590", "prob": 20 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_kowalski_surplus_rifles",
+    "subtype": "distribution",
+    "entries": [
+      { "item": "remington_700_308", "prob": 35 },
+      { "item": "steyr_scout", "prob": 20 },
+      { "item": "m1a", "prob": 20 },
+      { "item": "remington_700", "prob": 25 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_kowalski_pistols",
+    "subtype": "distribution",
+    "entries": [
+      { "item": "m9", "prob": 55 },
+      { "item": "glock_19", "prob": 45 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_bandage_box",
+    "subtype": "collection",
+    "container-item": "box_small",
+    "entries": [
+      { "item": "bandages", "count": [ 4, 8 ] }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_kowalski_stock",
+    "subtype": "collection",
+    "entries": [
+      { "item": "RobofacCoin", "count": [ 8, 20 ], "prob": 100 },
+      { "item": "FMCNote", "count": [ 15, 40 ], "prob": 85 },
+      { "group": "noosphere_kowalski_rifles", "count": [ 1, 2 ], "prob": 90 },
+      { "group": "noosphere_kowalski_surplus_rifles", "prob": 80 },
+      { "group": "noosphere_kowalski_pistols", "prob": 80 },
+      { "item": "stanag30", "count": [ 1, 2 ], "prob": 65 },
+      { "item": "stanag20", "count": [ 1, 2 ], "prob": 45 },
+      { "item": "m14mag", "count": [ 1, 2 ], "prob": 40 },
+      { "item": "mp5mag", "count": [ 1, 2 ], "prob": 40 },
+      { "item": "m9mag", "count": [ 1, 2 ], "prob": 60 },
+      { "item": "glockmag", "count": [ 1, 2 ], "prob": 55 },
+      { "item": "556", "charges": [ 15, 35 ], "prob": 70 },
+      { "item": "223", "charges": [ 15, 30 ], "prob": 55 },
+      { "item": "308", "charges": [ 15, 30 ], "prob": 75 },
+      { "item": "3006", "charges": [ 10, 20 ], "prob": 55 },
+      { "item": "762_51", "charges": [ 10, 25 ], "prob": 45 },
+      { "item": "9mm", "charges": [ 20, 45 ], "prob": 75 },
+      { "item": "shot_00", "charges": [ 10, 20 ], "prob": 65 },
+      { "item": "shot_slug", "charges": [ 5, 15 ], "prob": 45 },
+      { "item": "red_dot_sight", "prob": 55 },
+      { "item": "holo_sight", "prob": 45 },
+      { "item": "acog_scope", "prob": 30 },
+      { "item": "rifle_scope", "prob": 50 },
+      { "item": "grip", "prob": 60 },
+      { "item": "suppressor", "prob": 35 },
+      { "item": "mounted_flashlight", "prob": 65 },
+      { "item": "rail_laser_sight", "prob": 35 },
+      { "item": "shoulder_strap", "prob": 75 },
+      { "group": "noosphere_bandage_box", "prob": 80 },
+      { "group": "adhesive_bandages_box_full", "prob": 75 },
+      { "group": "quikclot_bag_plastic_1_6", "prob": 70 },
+      { "item": "tourniquet_upper", "prob": 75 },
+      { "item": "disinfectant", "charges": [ 6, 10 ], "prob": 80 },
+      { "group": "codeine_bottle_plastic_pill_painkiller_1_10", "prob": 70 },
+      { "group": "ibuprofen_bottle_full", "prob": 80 },
+      { "group": "prussian_blue_bottle_plastic_pill_supplement_1_10", "prob": 85 },
+      { "group": "iodine_bottle_plastic_pill_supplement_1_10", "prob": 75 },
+      { "item": "rad_monitor", "prob": 50 },
+      { "item": "geiger_off", "prob": 50 },
+      { "group": "full_ifak", "prob": 60 },
+      { "group": "used_ifak", "prob": 50 },
+      { "item": "noosphere_throwing_bolt", "charges": [ 10, 20 ], "prob": 95 },
+      { "item": "noosphere_bolt_pouch", "prob": 75 },
+      { "item": "heavy_battery_cell", "ammo-item": "battery", "charges": 259, "count": [ 1, 2 ], "prob": 85 },
+      { "item": "heavy_plus_battery_cell", "ammo-item": "battery", "charges": 389, "prob": 50 },
+      { "item": "gasfilter_med", "ammo-item": "gasfilter_m", "charges": 100, "count": [ 1, 2 ], "prob": 85 },
+      { "item": "noosphere_internal_air_tank", "ammo-item": "noosphere_compressed_air", "charges": 40, "prob": 65 },
+      { "item": "hand_pump", "prob": 80 },
+      { "item": "flashlight", "prob": 80 },
+      { "item": "heavy_flashlight", "prob": 60 },
+      { "item": "military_nvg", "prob": 45 },
+      { "item": "noosphere_cloak_camonet", "prob": 70 }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_NOOSPHERE_QUARTERMASTER",
+    "name": { "str": "Surplus Quartermaster" },
+    "job_description": "I keep the Hub's perimeter contractors supplied with real brass, optics, and field gear.",
+    "common": false,
+    "traits": [ { "group": "NPC_starting_traits" }, { "group": "Appearance_demographics" }, { "trait": "RETURN_TO_START_POS" } ],
+    "bonus_int": { "one_in": 3 },
+    "bonus_per": { "one_in": 3 },
+    "shopkeeper_item_group": [ { "group": "noosphere_kowalski_stock", "rigid": true } ],
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 2, 2 ] }, { "constant": -1 } ] } },
+      { "skill": "gun", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "mechanics", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "speech", "bonus": { "rng": [ 3, 5 ] } }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "noosphere_quartermaster_kowalski",
+    "name_unique": "Arthur 'Artie' Kowalski",
+    "name_suffix": "Quartermaster",
+    "class": "NC_NOOSPHERE_QUARTERMASTER",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_NOOSPHERE_KOWALSKI",
+    "faction": "robofac_auxiliaries"
+  },
+  {
+    "id": "TALK_NOOSPHERE_KOWALSKI",
+    "type": "talk_topic",
+    "dynamic_line": [
+      "Muzzle down, boots off the crates.  You buying or browsing?",
+      "Got ammo, glass, filters, and a couple clean bolt guns out back.  What're you after?",
+      "*taps the counter.  Hub loves printing weird plastic, sure.  Try getting a box of .308 or a real tourniquet out of that slot, though."
+    ],
+    "responses": [
+      { "text": "Let's trade.", "effect": "start_trade", "topic": "TALK_NOOSPHERE_KOWALSKI" },
+      { "text": "What's a supply sergeant doing set up outside Hub 01?", "topic": "TALK_NOOSPHERE_KOWALSKI_WHY" },
+      { "text": "When is your next shipment?", "topic": "TALK_NOOSPHERE_KOWALSKI_RESTOCK" },
+      { "text": "Hear anything useful about the anomaly fields?", "topic": "TALK_NOOSPHERE_KOWALSKI_TIPS" },
+      { "text": "<end_talking_bye>", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_KOWALSKI_WHY",
+    "type": "talk_topic",
+    "dynamic_line": "Twenty-two years running Guard armory supply in Massachusetts.  When <the_cataclysm> hit, I hauled what I could out of a couple depots before the looters showed up and followed the road traffic here.  Hub pays contractors in Hubcoin and leaves them to scrounge their own brass and trauma kits.  I fill the gap and take their coin because everybody out here honors it.  Don't wave any glowing rocks at me, though… take that to the window next door.",
+    "responses": [
+      { "text": "Fair enough.  Let's see your stock.", "effect": "start_trade", "topic": "TALK_NOOSPHERE_KOWALSKI" },
+      { "text": "Good to know.", "topic": "TALK_NOOSPHERE_KOWALSKI" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_KOWALSKI_RESTOCK",
+    "type": "talk_topic",
+    "dynamic_line": "Around <restock_time_point>, assuming my runners don't get bogged down on the highway.",
+    "responses": [
+      { "text": "Thanks for the info, bye.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_NOOSPHERE_KOWALSKI_TIPS",
+    "type": "talk_topic",
+    "dynamic_line": "Enough to stay right behind this counter.  The contractors who keep coming back all buy steel bolts by the handful, keep Prussian blue in their kits, and pack a hand pump for their air tanks.  I figure they know something I don't.",
+    "responses": [
+      { "text": "I'll keep that in mind.", "topic": "TALK_NOOSPHERE_KOWALSKI" }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_kowalski_stall_roof",
+    "object": {
+      "faction_owner": [ { "id": "robofac_auxiliaries", "x": [ 0, 11 ], "y": [ 0, 11 ] } ],
+      "mapgensize": [ 12, 12 ],
+      "rows": [
+        "            ",
+        "            ",
+        "            ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        " rrrrrrrrrr ",
+        "            ",
+        "            "
+      ],
+      "terrain": { "r": "t_metal_flat_roof" }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_kowalski_stall",
+    "object": {
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
+      "faction_owner": [ { "id": "robofac_auxiliaries", "x": [ 0, 11 ], "y": [ 0, 11 ] } ],
+      "mapgensize": [ 12, 12 ],
+      "rows": [
+        "  ..Z..R..  ",
+        " ,SS....SS, ",
+        "  .b....,.  ",
+        " #ttttt#### ",
+        " #fffffffw# ",
+        " #rfhffffl# ",
+        " #rffffffW# ",
+        " #rffffffW# ",
+        " #rrWWWWWW# ",
+        " ########## ",
+        "  .,....,.  ",
+        "            "
+      ],
+      "terrain": {
+        "#": "t_wall_metal",
+        "f": "t_metal_floor",
+        "r": "t_metal_floor",
+        "l": "t_metal_floor",
+        "w": "t_metal_floor",
+        "h": "t_metal_floor",
+        "W": "t_metal_floor",
+        "t": "t_metal_floor",
+        "S": "t_dirt",
+        "b": "t_dirt",
+        "Z": "t_dirt",
+        "R": "t_dirt",
+        ".": "t_dirt",
+        ",": "t_grass_dead"
+      },
+      "furniture": {
+        "r": "f_rack",
+        "l": "f_locker",
+        "w": "f_workbench",
+        "h": "f_stool",
+        "W": "f_warehouse_shelf",
+        "t": "f_table",
+        "S": "f_sandbag_half",
+        "b": "f_brazier",
+        "Z": "f_camp_chair",
+        "R": "f_rubble"
+      },
+      "place_npcs": [
+        { "class": "noosphere_quartermaster_kowalski", "x": 4, "y": 5 }
+      ],
+      "place_zones": [
+        { "type": "LOOT_UNSORTED", "faction": "robofac_auxiliaries", "x": [ 3, 9 ], "y": 8 },
+        { "type": "LOOT_ITEM_GROUP", "filter": "noosphere_kowalski_stock", "faction": "robofac_auxiliaries", "x": [ 3, 9 ], "y": 8 },
+        { "type": "LOOT_ITEM_GROUP", "filter": "noosphere_kowalski_stock", "faction": "robofac_auxiliaries", "x": 2, "y": [ 5, 8 ] },
+        { "type": "LOOT_ITEM_GROUP", "filter": "noosphere_kowalski_stock", "faction": "robofac_auxiliaries", "x": 9, "y": [ 6, 7 ] },
+        { "type": "LOOT_CURRENCY", "faction": "robofac_auxiliaries", "x": 9, "y": 5 }
+      ],
+      "place_nested": [ { "chunks": [ "noosphere_kowalski_stall_roof" ], "x": 0, "y": 0, "z": 1 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "noosphere_place_kowalski_stall",
+    "object": {
+      "place_nested": [ { "chunks": [ "noosphere_kowalski_stall" ], "x": 6, "y": 5 } ]
+    }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_KOWALSKI_SHOP_SPAWN",
+    "recurrence": "6 hours",
+    "global": true,
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_kowalski_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        {
+          "or": [
+            { "math": [ "time_since('cataclysm', 'unit':'days') >= 20" ] },
+            { "math": [ "u_hub01_completed_missions >= 1" ] }
+          ]
+        },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_a3" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_kowalski_stall", "om_terrain": "robofachq_surface_a3" },
+      { "math": [ "noosphere_kowalski_placed = 1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_KOWALSKI_ON_APPROACH",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_enters_omt",
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_kowalski_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        {
+          "or": [
+            { "math": [ "time_since('cataclysm', 'unit':'days') >= 20" ] },
+            { "math": [ "u_hub01_completed_missions >= 1" ] }
+          ]
+        },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_a3" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_kowalski_stall", "om_terrain": "robofachq_surface_a3" },
+      { "math": [ "noosphere_kowalski_placed = 1" ] }
+    ]
+  }
+]

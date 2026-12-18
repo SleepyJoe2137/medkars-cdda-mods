@@ -1,0 +1,954 @@
+[
+  {
+    "id": "noosphere_artifact_thermal",
+    "copy-from": "art_lamp",
+    "type": "ITEM",
+    "category": "artifacts",
+    "name": {
+      "str": "amber cinder prism"
+    },
+    "description": "A warm, glassy polyhedron formed inside a thermal anomaly field.  Heat shimmers faintly along its facets.  It may have unknown powers; try activating them.",
+    "color": "red",
+    "flags": [
+      "NOOSPHERE_ARTIFACT"
+    ],
+    "price": "1500 USD",
+    "price_postapoc": "150 USD"
+  },
+  {
+    "id": "noosphere_artifact_chemical",
+    "copy-from": "art_jelly",
+    "type": "ITEM",
+    "category": "artifacts",
+    "name": {
+      "str": "vitreous caustic globule"
+    },
+    "description": "A translucent, emerald-tinted gel nodule crystallized inside a chemical anomaly field.  It feels weirdly buoyant in your hand.  It may have unknown powers; try activating them.",
+    "color": "light_green",
+    "flags": [
+      "NOOSPHERE_ARTIFACT"
+    ],
+    "price": "1500 USD",
+    "price_postapoc": "150 USD"
+  },
+  {
+    "id": "noosphere_artifact_electro",
+    "copy-from": "art_spiral",
+    "type": "ITEM",
+    "category": "artifacts",
+    "name": {
+      "str": "arc-filament helix",
+      "str_pl": "arc-filament helices"
+    },
+    "description": "A delicate metallic-blue spiral recovered from an electrical anomaly field.  Static hair-raises around it.  It may have unknown powers; try activating them.",
+    "color": "light_cyan",
+    "flags": [
+      "NOOSPHERE_ARTIFACT"
+    ],
+    "price": "1500 USD",
+    "price_postapoc": "150 USD"
+  },
+  {
+    "id": "noosphere_artifact_rad",
+    "copy-from": "art_urchin",
+    "type": "ITEM",
+    "category": "artifacts",
+    "name": {
+      "str": "spined isotopeshell"
+    },
+    "description": "A bristling, needle-studded mineral knot formed inside an irradiated deadzone.  It ticks softly against metal.  It may have unknown powers; try activating them.",
+    "color": "yellow",
+    "flags": [
+      "NOOSPHERE_ARTIFACT"
+    ],
+    "price": "1500 USD",
+    "price_postapoc": "150 USD"
+  },
+  {
+    "id": "noosphere_artifact_grav",
+    "copy-from": "art_disc",
+    "type": "ITEM",
+    "category": "artifacts",
+    "name": {
+      "str": "lensingstone disc"
+    },
+    "description": "An impossibly dense, matte-gray stone disc from a gravitational distortion field that bends light slightly at its rim.  It may have unknown powers; try activating them.",
+    "color": "dark_gray",
+    "flags": [
+      "NOOSPHERE_ARTIFACT"
+    ],
+    "price": "1500 USD",
+    "price_postapoc": "150 USD"
+  },
+  {
+    "type": "relic_procgen_data",
+    "id": "noosphere_relic_thermal",
+    "charge_types": [
+      {
+        "weight": 100,
+        "charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "charges_per_use": {
+          "range": [
+            1,
+            1
+          ],
+          "power": 25
+        },
+        "max_charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "recharge_type": "periodic",
+        "time": [
+          "3 h",
+          "6 h"
+        ]
+      }
+    ],
+    "active_procgen_values": [
+      {
+        "weight": 250,
+        "spell_id": "AEA_FIRESTORM",
+        "base_power": -200,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AEA_LIGHT",
+        "base_power": 25,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "spell_id": "AEA_ADRENALINE",
+        "base_power": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_FLASH",
+        "base_power": 150,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 80,
+        "spell_id": "AEA_PAIN",
+        "base_power": -150,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_mult_procgen_values": [
+      {
+        "weight": 150,
+        "min_value": -0.3,
+        "max_value": 0.8,
+        "type": "METABOLISM",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -0.3,
+        "max_value": 0.8,
+        "type": "THIRST",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "min_value": -0.4,
+        "max_value": 1.2,
+        "type": "REGEN_STAMINA",
+        "increment": 0.1,
+        "power_per_increment": 100,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -0.25,
+        "max_value": 0.2,
+        "type": "MOVE_COST",
+        "increment": 0.05,
+        "power_per_increment": -125,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_add_procgen_values": [
+      {
+        "weight": 150,
+        "min_value": -2,
+        "max_value": 3,
+        "type": "STRENGTH",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -10,
+        "max_value": 15,
+        "type": "SPEED",
+        "increment": 5,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 80,
+        "min_value": -2,
+        "max_value": 2,
+        "type": "PERCEPTION",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      }
+    ],
+    "type_weights": [
+      {
+        "weight": 100,
+        "value": "passive_enchantment_add"
+      },
+      {
+        "weight": 100,
+        "value": "active_enchantment"
+      },
+      {
+        "weight": 100,
+        "value": "passive_enchantment_mult"
+      }
+    ],
+    "items": [
+      {
+        "weight": 100,
+        "item": "noosphere_artifact_thermal"
+      }
+    ]
+  },
+  {
+    "type": "relic_procgen_data",
+    "id": "noosphere_relic_chemical",
+    "charge_types": [
+      {
+        "weight": 100,
+        "charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "charges_per_use": {
+          "range": [
+            1,
+            1
+          ],
+          "power": 25
+        },
+        "max_charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "recharge_type": "periodic",
+        "time": [
+          "3 h",
+          "6 h"
+        ]
+      }
+    ],
+    "active_procgen_values": [
+      {
+        "weight": 220,
+        "spell_id": "AEA_HEAL_WOUND",
+        "base_power": 500,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 180,
+        "spell_id": "AEA_HEAL",
+        "base_power": 500,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AEA_ACIDBALL",
+        "base_power": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_VOMIT",
+        "base_power": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 80,
+        "spell_id": "AEA_BLOOD",
+        "base_power": 0,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_mult_procgen_values": [
+      {
+        "weight": 220,
+        "min_value": -0.4,
+        "max_value": 1.5,
+        "type": "REGEN_HP",
+        "increment": 0.1,
+        "power_per_increment": 50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -0.4,
+        "max_value": 1.0,
+        "type": "MAX_HP",
+        "increment": 0.1,
+        "power_per_increment": 100,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -0.3,
+        "max_value": 0.8,
+        "type": "HUNGER",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "min_value": -0.3,
+        "max_value": 0.6,
+        "type": "THIRST",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_add_procgen_values": [
+      {
+        "weight": 120,
+        "min_value": -2,
+        "max_value": 3,
+        "type": "STRENGTH",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -2,
+        "max_value": 3,
+        "type": "DEXTERITY",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      }
+    ],
+    "type_weights": [
+      {
+        "weight": 100,
+        "value": "passive_enchantment_add"
+      },
+      {
+        "weight": 100,
+        "value": "active_enchantment"
+      },
+      {
+        "weight": 100,
+        "value": "passive_enchantment_mult"
+      }
+    ],
+    "items": [
+      {
+        "weight": 100,
+        "item": "noosphere_artifact_chemical"
+      }
+    ]
+  },
+  {
+    "type": "relic_procgen_data",
+    "id": "noosphere_relic_electro",
+    "charge_types": [
+      {
+        "weight": 100,
+        "charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "charges_per_use": {
+          "range": [
+            1,
+            1
+          ],
+          "power": 25
+        },
+        "max_charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "recharge_type": "periodic",
+        "time": [
+          "3 h",
+          "6 h"
+        ]
+      }
+    ],
+    "active_procgen_values": [
+      {
+        "weight": 200,
+        "spell_id": "AEA_STORM",
+        "base_power": -100,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 180,
+        "spell_id": "AEA_PULSE",
+        "base_power": 75,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AEA_FLASH",
+        "base_power": 150,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "spell_id": "AEA_STAMINA_EMPTY",
+        "base_power": -250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_PARALYZE",
+        "base_power": -250,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_mult_procgen_values": [
+      {
+        "weight": 220,
+        "min_value": -0.3,
+        "max_value": 1.2,
+        "type": "REGEN_STAMINA",
+        "increment": 0.1,
+        "power_per_increment": 100,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 180,
+        "min_value": -0.4,
+        "max_value": 0.4,
+        "type": "ATTACK_SPEED",
+        "increment": 0.1,
+        "power_per_increment": -200,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -0.3,
+        "max_value": 0.2,
+        "type": "MOVE_COST",
+        "increment": 0.1,
+        "power_per_increment": -250,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_add_procgen_values": [
+      {
+        "weight": 200,
+        "min_value": -10,
+        "max_value": 20,
+        "type": "SPEED",
+        "increment": 5,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -2,
+        "max_value": 4,
+        "type": "DEXTERITY",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -2,
+        "max_value": 3,
+        "type": "PERCEPTION",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      }
+    ],
+    "type_weights": [
+      {
+        "weight": 100,
+        "value": "passive_enchantment_add"
+      },
+      {
+        "weight": 100,
+        "value": "active_enchantment"
+      },
+      {
+        "weight": 100,
+        "value": "passive_enchantment_mult"
+      }
+    ],
+    "items": [
+      {
+        "weight": 100,
+        "item": "noosphere_artifact_electro"
+      }
+    ]
+  },
+  {
+    "type": "relic_procgen_data",
+    "id": "noosphere_relic_rad",
+    "charge_types": [
+      {
+        "weight": 100,
+        "charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "charges_per_use": {
+          "range": [
+            1,
+            1
+          ],
+          "power": 25
+        },
+        "max_charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "recharge_type": "periodic",
+        "time": [
+          "3 h",
+          "6 h"
+        ]
+      }
+    ],
+    "active_procgen_values": [
+      {
+        "weight": 200,
+        "spell_id": "AEA_RADIATION",
+        "base_power": -250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AO_TRUESIGHT_EFFECT",
+        "base_power": 100,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AEA_MUTATE",
+        "base_power": -150,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "spell_id": "AEA_LIGHT",
+        "base_power": -25,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_MAP",
+        "base_power": 500,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_mult_procgen_values": [
+      {
+        "weight": 150,
+        "min_value": -0.5,
+        "max_value": 1.0,
+        "type": "REGEN_HP",
+        "increment": 0.1,
+        "power_per_increment": 50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -0.4,
+        "max_value": 0.8,
+        "type": "SLEEPINESS",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "min_value": -0.5,
+        "max_value": 1.0,
+        "type": "FOOTSTEP_NOISE",
+        "increment": 0.25,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_add_procgen_values": [
+      {
+        "weight": 180,
+        "min_value": -2,
+        "max_value": 4,
+        "type": "PERCEPTION",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -2,
+        "max_value": 4,
+        "type": "INTELLIGENCE",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      }
+    ],
+    "type_weights": [
+      {
+        "weight": 100,
+        "value": "passive_enchantment_add"
+      },
+      {
+        "weight": 100,
+        "value": "active_enchantment"
+      },
+      {
+        "weight": 100,
+        "value": "passive_enchantment_mult"
+      }
+    ],
+    "items": [
+      {
+        "weight": 100,
+        "item": "noosphere_artifact_rad"
+      }
+    ]
+  },
+  {
+    "type": "relic_procgen_data",
+    "id": "noosphere_relic_grav",
+    "charge_types": [
+      {
+        "weight": 100,
+        "charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "charges_per_use": {
+          "range": [
+            1,
+            1
+          ],
+          "power": 25
+        },
+        "max_charges": {
+          "range": [
+            1,
+            3
+          ],
+          "power": 25
+        },
+        "recharge_type": "periodic",
+        "time": [
+          "3 h",
+          "6 h"
+        ]
+      }
+    ],
+    "active_procgen_values": [
+      {
+        "weight": 200,
+        "spell_id": "AEA_PULSE",
+        "base_power": 75,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "spell_id": "AEA_TELEPORT",
+        "base_power": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "spell_id": "AEA_HURTALL",
+        "base_power": -50,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_ADRENALINE",
+        "base_power": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "spell_id": "AEA_ATTENTION",
+        "base_power": -100,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_mult_procgen_values": [
+      {
+        "weight": 250,
+        "min_value": -0.3,
+        "max_value": 1.2,
+        "type": "CARRY_WEIGHT",
+        "increment": 0.1,
+        "power_per_increment": 75,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 150,
+        "min_value": -0.3,
+        "max_value": 0.2,
+        "type": "MOVE_COST",
+        "increment": 0.1,
+        "power_per_increment": -250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 120,
+        "min_value": -0.4,
+        "max_value": 0.5,
+        "type": "RECOIL_MODIFIER",
+        "increment": 0.1,
+        "power_per_increment": -50,
+        "ench_has": "HELD"
+      }
+    ],
+    "passive_add_procgen_values": [
+      {
+        "weight": 220,
+        "min_value": -2,
+        "max_value": 4,
+        "type": "STRENGTH",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      },
+      {
+        "weight": 100,
+        "min_value": -2,
+        "max_value": 3,
+        "type": "DEXTERITY",
+        "increment": 1,
+        "power_per_increment": 250,
+        "ench_has": "HELD"
+      }
+    ],
+    "type_weights": [
+      {
+        "weight": 100,
+        "value": "passive_enchantment_add"
+      },
+      {
+        "weight": 100,
+        "value": "active_enchantment"
+      },
+      {
+        "weight": 100,
+        "value": "passive_enchantment_mult"
+      }
+    ],
+    "items": [
+      {
+        "weight": 100,
+        "item": "noosphere_artifact_grav"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_item_thermal",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "noosphere_artifact_thermal",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_artifact_drop_thermal",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "noosphere_item_thermal",
+        "artifact": {
+          "procgen_id": "noosphere_relic_thermal",
+          "rules": {
+            "power_level": 900,
+            "max_attributes": 4,
+            "max_negative_power": -1000,
+            "resonant": true
+          }
+        },
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_item_chemical",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "noosphere_artifact_chemical",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_artifact_drop_chemical",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "noosphere_item_chemical",
+        "artifact": {
+          "procgen_id": "noosphere_relic_chemical",
+          "rules": {
+            "power_level": 900,
+            "max_attributes": 4,
+            "max_negative_power": -1000,
+            "resonant": true
+          }
+        },
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_item_electro",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "noosphere_artifact_electro",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_artifact_drop_electro",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "noosphere_item_electro",
+        "artifact": {
+          "procgen_id": "noosphere_relic_electro",
+          "rules": {
+            "power_level": 900,
+            "max_attributes": 4,
+            "max_negative_power": -1000,
+            "resonant": true
+          }
+        },
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_item_rad",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "noosphere_artifact_rad",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_artifact_drop_rad",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "noosphere_item_rad",
+        "artifact": {
+          "procgen_id": "noosphere_relic_rad",
+          "rules": {
+            "power_level": 900,
+            "max_attributes": 4,
+            "max_negative_power": -1000,
+            "resonant": true
+          }
+        },
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_item_grav",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "noosphere_artifact_grav",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "noosphere_artifact_drop_grav",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "noosphere_item_grav",
+        "artifact": {
+          "procgen_id": "noosphere_relic_grav",
+          "rules": {
+            "power_level": 900,
+            "max_attributes": 4,
+            "max_negative_power": -1000,
+            "resonant": true
+          }
+        },
+        "prob": 100
+      }
+    ]
+  }
+]

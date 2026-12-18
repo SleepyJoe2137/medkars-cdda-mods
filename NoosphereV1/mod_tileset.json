@@ -1,0 +1,144 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [ "UltimateCataclysm" ],
+    "tiles-new": [
+      {
+        "file": "gfx/noosphere_items_32x32.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          { "id": "noosphere_skat9_suit", "fg": 0 },
+          { "id": [ "noosphere_skat9_suit_papr", "noosphere_skat9_suit_scba" ], "fg": 1 },
+          {
+            "id": [
+              "f_noosphere_node_thermal",
+              "f_noosphere_node_thermal_spent",
+              "f_noosphere_node_chemical",
+              "f_noosphere_node_chemical_spent",
+              "f_noosphere_node_electro",
+              "f_noosphere_node_electro_spent",
+              "f_noosphere_node_rad",
+              "f_noosphere_node_rad_spent",
+              "f_noosphere_node_grav",
+              "f_noosphere_node_grav_spent"
+            ],
+            "fg": 2
+          },
+          { "id": "noosphere_internal_air_tank", "fg": 3 },
+          { "id": "noosphere_artifact_detector", "fg": 4 },
+          { "id": "noosphere_artifact_detector_on", "fg": 5 },
+          { "id": "noosphere_throwing_bolt", "fg": 6 },
+          { "id": "noosphere_bolt_pouch", "fg": 7 },
+          {
+            "id": [
+              "f_noosphere_anom_thermal",
+              "f_noosphere_anom_thermal_r1",
+              "f_noosphere_anom_thermal_r2",
+              "tr_noosphere_thermal",
+              "tr_noosphere_thermal_r1",
+              "tr_noosphere_thermal_r2"
+            ],
+            "fg": 8
+          },
+          { "id": [ "f_noosphere_anom_thermal_cd", "f_noosphere_anom_thermal_r1_cd", "f_noosphere_anom_thermal_r2_cd" ], "fg": 9 },
+          {
+            "id": [
+              "f_noosphere_anom_chemical",
+              "f_noosphere_anom_chemical_r1",
+              "f_noosphere_anom_chemical_r2",
+              "tr_noosphere_chemical",
+              "tr_noosphere_chemical_r1",
+              "tr_noosphere_chemical_r2"
+            ],
+            "fg": 10
+          },
+          { "id": [ "f_noosphere_anom_chemical_cd", "f_noosphere_anom_chemical_r1_cd", "f_noosphere_anom_chemical_r2_cd" ], "fg": 11 },
+          {
+            "id": [
+              "f_noosphere_anom_electro",
+              "f_noosphere_anom_electro_r1",
+              "f_noosphere_anom_electro_r2",
+              "tr_noosphere_electro",
+              "tr_noosphere_electro_r1",
+              "tr_noosphere_electro_r2"
+            ],
+            "fg": 12
+          },
+          { "id": [ "f_noosphere_anom_electro_cd", "f_noosphere_anom_electro_r1_cd", "f_noosphere_anom_electro_r2_cd" ], "fg": 13 },
+          {
+            "id": [
+              "f_noosphere_anom_rad",
+              "f_noosphere_anom_rad_r1",
+              "f_noosphere_anom_rad_r2",
+              "tr_noosphere_rad",
+              "tr_noosphere_rad_r1",
+              "tr_noosphere_rad_r2"
+            ],
+            "fg": 14
+          },
+          { "id": [ "f_noosphere_anom_rad_cd", "f_noosphere_anom_rad_r1_cd", "f_noosphere_anom_rad_r2_cd" ], "fg": 15 },
+          {
+            "id": [
+              "f_noosphere_anom_grav",
+              "f_noosphere_anom_grav_r1",
+              "f_noosphere_anom_grav_r2",
+              "tr_noosphere_grav",
+              "tr_noosphere_grav_r1",
+              "tr_noosphere_grav_r2"
+            ],
+            "fg": 16
+          },
+          { "id": [ "f_noosphere_anom_grav_cd", "f_noosphere_anom_grav_r1_cd", "f_noosphere_anom_grav_r2_cd" ], "fg": 17 },
+          { "id": "noosphere_artifact_thermal", "fg": 18 },
+          { "id": "noosphere_artifact_chemical", "fg": 19 },
+          { "id": "noosphere_artifact_electro", "fg": 20 },
+          { "id": "noosphere_artifact_rad", "fg": 21 },
+          { "id": "noosphere_artifact_grav", "fg": 22 }
+        ]
+      },
+      {
+        "file": "gfx/noosphere_worn_32x36.png",
+        "sprite_width": 32,
+        "sprite_height": 36,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -8,
+        "tiles": [
+          { "id": [ "overlay_male_worn_noosphere_skat9_suit", "overlay_worn_noosphere_skat9_suit" ], "fg": 24 },
+          { "id": "overlay_female_worn_noosphere_skat9_suit", "fg": 25 },
+          {
+            "id": [
+              "overlay_male_worn_noosphere_skat9_suit_papr",
+              "overlay_worn_noosphere_skat9_suit_papr",
+              "overlay_male_worn_noosphere_skat9_suit_scba",
+              "overlay_worn_noosphere_skat9_suit_scba"
+            ],
+            "fg": 26
+          },
+          { "id": [ "overlay_female_worn_noosphere_skat9_suit_papr", "overlay_female_worn_noosphere_skat9_suit_scba" ], "fg": 27 }
+        ]
+      },
+      {
+        "file": "gfx/cloak_camonet_item.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "noosphere_cloak_camonet", "fg": 28 }
+        ]
+      },
+      {
+        "file": "gfx/cloak_camonet_worn.png",
+        "sprite_width": 32,
+        "sprite_height": 36,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -8,
+        "tiles": [
+          { "id": [ "overlay_male_worn_noosphere_cloak_camonet", "overlay_worn_noosphere_cloak_camonet" ], "fg": 29 },
+          { "id": "overlay_female_worn_noosphere_cloak_camonet", "fg": 30 }
+        ]
+      }
+    ]
+  }
+]

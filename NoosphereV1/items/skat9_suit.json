@@ -1,0 +1,540 @@
+[
+  {
+    "type": "enchantment",
+    "id": "ench_noosphere_skat9_climate",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "values": [
+      { "value": "CLIMATE_CONTROL_HEAT", "add": 30 },
+      { "value": "CLIMATE_CONTROL_CHILL", "add": 30 }
+    ]
+  },
+  {
+    "id": "noosphere_cloak_camonet",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "camouflage netting", "str_pl": "camouflage nettings" },
+    "description": "A loose camouflage net worn over regular clothing and equipment, designed to hold local foliage and break up the wearer's silhouette in wooded and grassy terrain.",
+    "looks_like": "cloak",
+    "weight": "1175 g",
+    "volume": "3 L",
+    "price": "100 USD",
+    "symbol": "w",
+    "color": "green",
+    "material": [ "cotton", "veggy" ],
+    "armor": [
+      { "encumbrance": 2, "coverage": 65, "covers": [ "arm_l", "arm_r" ] },
+      {
+        "covers": [ "leg_l", "leg_r" ],
+        "coverage": 65,
+        "encumbrance": 2,
+        "specifically_covers": [ "leg_draped_l", "leg_draped_r" ],
+        "layers": [ "BELTED" ]
+      }
+    ],
+    "warmth": 5,
+    "material_thickness": 0.4,
+    "environmental_protection": 1,
+    "flags": [ "BELTED", "OVERSIZE", "NONCONDUCTIVE", "WATER_FRIENDLY", "HOOD" ],
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": {
+          "or": [
+            { "u_is_on_terrain_with_flag": "SHRUB" },
+            { "u_is_on_terrain": "t_grass" },
+            { "u_is_on_terrain": "t_grass_dead" },
+            { "u_is_on_terrain": "t_dirt" },
+            { "u_is_on_terrain": "t_forestfloor" },
+            { "u_is_on_terrain": "t_tree_young" },
+            { "u_is_on_terrain": "t_bamboo_tall" },
+            { "u_is_on_terrain": "t_grass_long" },
+            { "u_at_om_location": "forest" },
+            { "u_at_om_location": "forest_thick" }
+          ]
+        },
+        "values": [ { "value": "STEALTH_MODIFIER", "add": 30 } ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_compressed_air",
+    "type": "ammunition_type",
+    "name": "compressed air",
+    "default": "noosphere_compressed_air"
+  },
+  {
+    "id": "noosphere_compressed_air",
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "category": "chems",
+    "price": "1 USD",
+    "price_postapoc": "50 cent",
+    "name": { "str_sp": "compressed air" },
+    "material": [ { "type": "nitrogen", "portion": 78 }, { "type": "oxygen", "portion": 22 } ],
+    "symbol": "=",
+    "color": "white",
+    "sealed": false,
+    "description": "Filtered ambient air compressed to high pressure for closed-cycle breathing cylinders.",
+    "volume": "250 ml",
+    "weight": "1 g",
+    "phase": "gas",
+    "ammo_type": "noosphere_compressed_air"
+  },
+  {
+    "id": "noosphere_internal_air_tank",
+    "type": "ITEM",
+    "subtypes": [ "MAGAZINE" ],
+    "category": "tool_magazine",
+    "name": { "str": "Hub 01 compact internal air cylinder" },
+    "looks_like": "smoxygen_tank",
+    "description": "A slim, high-pressure carbon-wrapped aluminum cylinder holding filtered compressed air, contoured to slot into the dorsal SCBA bay of a Hub 01 Hazardous Excursion Suit.  It can be repressurized with a hand pump or air compressor.",
+    "weight": "1850 g",
+    "volume": "1500 ml",
+    "longest_side": "28 cm",
+    "price": "120 USD",
+    "price_postapoc": "15 USD",
+    "material": [ "aluminum", "carbonfiber" ],
+    "symbol": "=",
+    "color": "green",
+    "ammo_type": [ "noosphere_compressed_air" ],
+    "capacity": 40,
+    "count": 40,
+    "flags": [ "NO_SALVAGE", "NO_UNLOAD", "WATER_FRIENDLY" ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "airtight": true,
+        "watertight": true,
+        "rigid": true,
+        "ammo_restriction": { "noosphere_compressed_air": 40 }
+      }
+    ]
+  },
+  {
+    "id": "noosphere_skat9_basic_vambraces",
+    "copy-from": "robofac_basic_vambraces",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated prototype vambraces (pair)" },
+    "description": "Hub 01 prototype forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_VAMBRACES" ] }
+  },
+  {
+    "id": "noosphere_skat9_rubber_vambraces",
+    "copy-from": "robofac_rubber_vambraces",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated kinetic vambraces (pair)" },
+    "description": "Hub 01 kinetic forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_VAMBRACES" ] }
+  },
+  {
+    "id": "noosphere_skat9_nomex_vambraces",
+    "copy-from": "robofac_nomex_vambraces",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated turnout vambraces (pair)" },
+    "description": "Hub 01 turnout forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_VAMBRACES" ] }
+  },
+  {
+    "id": "noosphere_skat9_kevlar_vambraces",
+    "copy-from": "robofac_kevlar_vambraces",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated ballistic vambraces (pair)" },
+    "description": "Hub 01 ballistic forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_VAMBRACES" ] }
+  },
+  {
+    "id": "noosphere_skat9_military_vambraces",
+    "copy-from": "robofac_military_vambraces",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated soldier vambraces (pair)" },
+    "description": "Hub 01 soldier forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_VAMBRACES" ] }
+  },
+  {
+    "id": "noosphere_skat9_basic_greaves",
+    "copy-from": "robofac_basic_greaves",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated prototype greaves (pair)" },
+    "description": "Hub 01 prototype shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_GREAVES" ] }
+  },
+  {
+    "id": "noosphere_skat9_rubber_greaves",
+    "copy-from": "robofac_rubber_greaves",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated kinetic greaves (pair)" },
+    "description": "Hub 01 kinetic shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_GREAVES" ] }
+  },
+  {
+    "id": "noosphere_skat9_nomex_greaves",
+    "copy-from": "robofac_nomex_greaves",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated turnout greaves (pair)" },
+    "description": "Hub 01 turnout shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_GREAVES" ] }
+  },
+  {
+    "id": "noosphere_skat9_kevlar_greaves",
+    "copy-from": "robofac_kevlar_greaves",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated ballistic greaves (pair)" },
+    "description": "Hub 01 ballistic shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_GREAVES" ] }
+  },
+  {
+    "id": "noosphere_skat9_military_greaves",
+    "copy-from": "robofac_military_greaves",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "name": { "str_sp": "SKAT-9 integrated soldier greaves (pair)" },
+    "description": "Hub 01 soldier shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a SKAT-9 Hazardous Excursion Suit.",
+    "looks_like": "robofac_basic_mantle",
+    "extend": { "flags": [ "CANT_WEAR", "ABLATIVE_GREAVES" ] }
+  },
+  {
+    "id": "heavy_flashlight",
+    "copy-from": "heavy_flashlight",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "TOOL" ],
+    "extend": { "flags": [ "HELMET_HEAD_ATTACHMENT" ] }
+  },
+  {
+    "id": "heavy_flashlight_on",
+    "copy-from": "heavy_flashlight_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "extend": { "flags": [ "HELMET_HEAD_ATTACHMENT" ] }
+  },
+  {
+    "id": "noosphere_skat9_suit",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "category": "armor",
+    "symbol": "[",
+    "color": "green",
+    "name": { "str": "Hub 01 hazardous excursion suit (unsealed)", "str_pl": "Hub 01 hazardous excursion suits (unsealed)" },
+    "looks_like": "robofac_enviro_suit",
+    "description": "A full-body military-pattern environmental excursion chassis (designated SKAT-9 by Hub 01 field teams), built from layered Nomex, Kevlar, and butyl rubber with insulated boots, gloves, and an armored panoramic helmet.  It features modular attachment hooks for Hub 01 ablative armor plating, a dual-mode positive-pressure PAPR and closed-cycle internal SCBA breathing system, and quick-access utility pouches.  Its visor is currently raised and unsealed; activate it to engage PAPR or SCBA mode.",
+    "price": "8 kUSD",
+    "price_postapoc": "500 USD",
+    "material": [ "nomex", "kevlar", "butyl_rubber", "rubber", "hard_plastic_transp" ],
+    "weight": "5400 g",
+    "volume": "7500 ml",
+    "warmth": 20,
+    "environmental_protection": 6,
+    "material_thickness": 2.5,
+    "flags": [ "STURDY", "WATERPROOF", "RAINPROOF", "PADDED", "VARSIZE", "OUTER", "COMBAT_TOGGLEABLE", "MODULE_HOLDER" ],
+    "pocket_data": [
+      {
+        "id": "battery",
+        "pocket_type": "MAGAZINE_WELL",
+        "rigid": true,
+        "flag_restriction": [ "BATTERY_HEAVY" ],
+        "default_magazine": "heavy_battery_cell"
+      },
+      {
+        "id": "filter",
+        "pocket_type": "MAGAZINE_WELL",
+        "rigid": true,
+        "flag_restriction": [ "GASFILTER_MED" ],
+        "default_magazine": "gasfilter_med"
+      },
+      {
+        "id": "air_tank",
+        "pocket_type": "MAGAZINE_WELL",
+        "rigid": true,
+        "item_restriction": [ "noosphere_internal_air_tank" ],
+        "default_magazine": "noosphere_internal_air_tank"
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "7000 ml",
+        "max_contains_weight": "11 kg",
+        "moves": 200,
+        "description": "Modular attachment hooks for an armored mantle.",
+        "flag_restriction": [ "ABLATIVE_MANTLE" ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "4000 ml",
+        "max_contains_weight": "4 kg",
+        "moves": 200,
+        "description": "Modular attachment hooks for an armored skirt.",
+        "flag_restriction": [ "ABLATIVE_SKIRT" ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "5000 ml",
+        "max_contains_weight": "5 kg",
+        "moves": 200,
+        "description": "Modular attachment hooks for an armored helm plate.",
+        "flag_restriction": [ "ABLATIVE_HELMET" ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "4000 ml",
+        "max_contains_weight": "6 kg",
+        "moves": 200,
+        "description": "Modular attachment straps for armored vambraces.",
+        "flag_restriction": [ "ABLATIVE_VAMBRACES" ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "5000 ml",
+        "max_contains_weight": "7 kg",
+        "moves": 200,
+        "description": "Modular attachment straps for armored greaves.",
+        "flag_restriction": [ "ABLATIVE_GREAVES" ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "2000 ml",
+        "max_contains_weight": "2 kg",
+        "moves": 200,
+        "description": "Helmet front shroud for night vision goggles.",
+        "flag_restriction": [ "HELMET_FRONT_ATTACHMENT" ],
+        "inherits_flags": false
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "1500 ml",
+        "max_contains_weight": "1500 g",
+        "moves": 150,
+        "description": "Helmet side rail for headlamps and tactical flashlights.",
+        "flag_restriction": [ "HELMET_HEAD_ATTACHMENT" ],
+        "transparent": true,
+        "inherits_flags": false
+      },
+      {
+        "description": "Chest utility pouch.",
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "1000 ml",
+        "max_contains_weight": "3 kg",
+        "max_item_length": "25 cm",
+        "moves": 80
+      },
+      {
+        "description": "Quick-draw thigh utility pouch.",
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "800 ml",
+        "max_contains_weight": "2500 g",
+        "max_item_length": "22 cm",
+        "moves": 60
+      },
+      {
+        "description": "Bolt-pouch clip.",
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "1500 g",
+        "max_item_length": "15 cm",
+        "moves": 40,
+        "item_restriction": [ "noosphere_bolt_pouch", "noosphere_throwing_bolt" ]
+      }
+    ],
+    "tool_ammo": [ "battery", "gasfilter_m", "noosphere_compressed_air" ],
+    "use_action": [
+      {
+        "type": "transform",
+        "menu_text": "Seal suit & engage PAPR (battery + CBRN filter)",
+        "msg": "You snap the armored visor shut and engage the positive-pressure PAPR blower.",
+        "target": "noosphere_skat9_suit_papr",
+        "need_charges": 1,
+        "need_charges_msg": "The suit needs a charged battery and a CBRN filter canister to run PAPR mode."
+      },
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Seal suit & engage internal SCBA (battery + air cylinder)",
+        "effect_on_conditions": [
+          {
+            "id": "EOC_NOOSPHERE_SKAT9_TO_SCBA",
+            "effect": [
+              { "transform_item": "noosphere_skat9_suit_scba", "active": true },
+              { "u_message": "You snap the armored visor shut and open the internal compressed air cylinder valve." }
+            ]
+          }
+        ]
+      }
+    ],
+    "armor": [
+      {
+        "material": [
+          { "type": "hard_plastic_transp", "covered_by_mat": 100, "thickness": 2.5 },
+          { "type": "kevlar", "covered_by_mat": 40, "thickness": 1.0 }
+        ],
+        "encumbrance": 10,
+        "coverage": 100,
+        "covers": [ "eyes" ],
+        "volume_encumber_modifier": 0.2
+      },
+      {
+        "material": [
+          { "type": "nomex", "covered_by_mat": 100, "thickness": 1.5 },
+          { "type": "kevlar", "covered_by_mat": 100, "thickness": 1.5 },
+          { "type": "butyl_rubber", "covered_by_mat": 100, "thickness": 1.0 }
+        ],
+        "encumbrance": 16,
+        "coverage": 100,
+        "covers": [ "mouth", "head", "torso", "arm_l", "arm_r", "leg_l", "leg_r" ],
+        "volume_encumber_modifier": 0.25
+      },
+      {
+        "material": [
+          { "type": "nomex", "covered_by_mat": 100, "thickness": 1.0 },
+          { "type": "kevlar", "covered_by_mat": 100, "thickness": 1.0 },
+          { "type": "rubber", "covered_by_mat": 100, "thickness": 1.5 }
+        ],
+        "encumbrance": 14,
+        "coverage": 100,
+        "covers": [ "hand_l", "hand_r" ],
+        "volume_encumber_modifier": 0.2
+      },
+      {
+        "material": [
+          { "type": "kevlar", "covered_by_mat": 100, "thickness": 1.5 },
+          { "type": "rubber", "covered_by_mat": 100, "thickness": 4.0 }
+        ],
+        "encumbrance": 16,
+        "coverage": 100,
+        "covers": [ "foot_l", "foot_r" ],
+        "layers": [ "NORMAL", "OUTER" ],
+        "volume_encumber_modifier": 0.2
+      }
+    ]
+  },
+  {
+    "id": "noosphere_skat9_suit_papr",
+    "copy-from": "noosphere_skat9_suit",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "name": { "str": "Hub 01 hazardous excursion suit (PAPR)", "str_pl": "Hub 01 hazardous excursion suits (PAPR)" },
+    "description": "The Hub 01 Hazardous Excursion Suit is sealed, with its positive-pressure PAPR blower humming steadily through the CBRN filter canister.  Visor polarized, electrical grounding active, and radiological/gas seals engaged.",
+    "environmental_protection": 20,
+    "consumption_per_use": [ { "pocket": "battery", "qty": 4 }, { "pocket": "filter", "qty": 1 } ],
+    "turns_per_charge": 60,
+    "revert_to": "noosphere_skat9_suit",
+    "passive_effects": [ { "id": "ench_noosphere_skat9_climate" } ],
+    "flags": [
+      "STURDY",
+      "WATERPROOF",
+      "RAINPROOF",
+      "PADDED",
+      "VARSIZE",
+      "OUTER",
+      "COMBAT_TOGGLEABLE",
+      "MODULE_HOLDER",
+      "GAS_PROOF",
+      "ELECTRIC_IMMUNE",
+      "RAD_PROOF",
+      "SUN_GLASSES",
+      "SWIM_GOGGLES",
+      "SPAWN_ACTIVE"
+    ],
+    "use_action": [
+      {
+        "type": "transform",
+        "ammo_scale": 0,
+        "menu_text": "Unseal suit (raise visor)",
+        "msg": "You power down the PAPR blower and raise the visor.",
+        "target": "noosphere_skat9_suit"
+      },
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Switch to internal SCBA",
+        "effect_on_conditions": [
+          {
+            "id": "EOC_NOOSPHERE_SKAT9_PAPR_TO_SCBA",
+            "effect": [
+              { "transform_item": "noosphere_skat9_suit_scba", "active": true },
+              { "u_message": "You close the PAPR intake and open the internal compressed air cylinder." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_skat9_suit_scba",
+    "copy-from": "noosphere_skat9_suit",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "name": { "str": "Hub 01 hazardous excursion suit (SCBA)", "str_pl": "Hub 01 hazardous excursion suits (SCBA)" },
+    "description": "The Hub 01 Hazardous Excursion Suit is completely isolated from the outside atmosphere, feeding breathable air from its internal compressed air cylinder.  Visor polarized, electrical grounding active, and radiological/gas seals engaged.",
+    "environmental_protection": 25,
+    "consumption_per_use": [ { "pocket": "battery", "qty": 3 }, { "pocket": "air_tank", "qty": 1 } ],
+    "turns_per_charge": 60,
+    "revert_to": "noosphere_skat9_suit",
+    "passive_effects": [ { "id": "ench_noosphere_skat9_climate" } ],
+    "flags": [
+      "STURDY",
+      "WATERPROOF",
+      "RAINPROOF",
+      "PADDED",
+      "VARSIZE",
+      "OUTER",
+      "COMBAT_TOGGLEABLE",
+      "MODULE_HOLDER",
+      "GAS_PROOF",
+      "SCBA",
+      "ELECTRIC_IMMUNE",
+      "RAD_PROOF",
+      "SUN_GLASSES",
+      "SWIM_GOGGLES",
+      "SPAWN_ACTIVE"
+    ],
+    "use_action": [
+      {
+        "type": "transform",
+        "ammo_scale": 0,
+        "menu_text": "Unseal suit (raise visor)",
+        "msg": "You close the air cylinder valve and raise the visor.",
+        "target": "noosphere_skat9_suit"
+      },
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Switch to PAPR mode",
+        "effect_on_conditions": [
+          {
+            "id": "EOC_NOOSPHERE_SKAT9_SCBA_TO_PAPR",
+            "effect": [
+              { "transform_item": "noosphere_skat9_suit_papr", "active": true },
+              { "u_message": "You close the air cylinder valve and engage the PAPR blower." }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

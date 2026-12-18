@@ -1,0 +1,59 @@
+[
+  {
+    "type": "profession",
+    "id": "noosphere_artifact_hunter",
+    "name": "Artifact Hunter",
+    "description": "Most survivors give the strange patches of ground left behind by the portal storms a wide berth.  You realized early on that the people behind the Hub 01 intercom will pay well for whatever turns up inside them, and you've put together the gear to walk in and walk back out.  So far, your luck has held.",
+    "npc_background": "BG_survival_story_SOLDIER",
+    "points": 8,
+    "skills": [
+      { "level": 3, "name": "gun" },
+      { "level": 3, "name": "rifle" },
+      { "level": 3, "name": "throw" },
+      { "level": 3, "name": "survival" },
+      { "level": 2, "name": "firstaid" },
+      { "level": 2, "name": "traps" }
+    ],
+    "proficiencies": [
+      "prof_spotting",
+      "prof_wound_care",
+      "prof_gun_cleaning"
+    ],
+    "items": {
+      "both": {
+        "entries": [
+          { "item": "under_armor" },
+          { "item": "under_armor_shorts" },
+          { "item": "socks" },
+          { "group": "noosphere_skat9_ballistic_loaded" },
+          { "group": "noosphere_bolt_pouch_loaded" },
+          { "item": "molle_pack" },
+          { "item": "knife_combat", "container-item": "bootsheath" },
+          { "item": "noosphere_artifact_detector", "ammo-item": "battery", "charges": 56 },
+          { "group": "modular_ar15", "ammo-item": "223", "charges": 30, "contents-item": [ "shoulder_strap" ] },
+          { "item": "stanag30", "ammo-item": "223", "charges": 30 },
+          { "group": "full_ifak" },
+          { "group": "prussian_blue_bottle_plastic_pill_supplement_10" },
+          { "item": "water_clean", "container-item": "canteen" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "start_location",
+    "id": "sloc_noosphere_hub01",
+    "name": "Hub 01 Perimeter",
+    "terrain": [ "robofachq_surface_road1" ],
+    "flags": [ "ALLOW_OUTSIDE" ]
+  },
+  {
+    "type": "scenario",
+    "id": "noosphere_hub01_start",
+    "name": "Hub 01 Perimeter",
+    "points": 0,
+    "description": "You have survived the initial wave of panic, and have made your way to a fortified research complex tucked off a quiet country road.  An automated intercom sits bolted beside the sealed entrance, and a few armed contractors are camped out near the parking lot.",
+    "allowed_locs": [ "sloc_noosphere_hub01" ],
+    "start_name": "Hub 01 Perimeter",
+    "flags": [ "LONE_START", "STANDARD" ]
+  }
+]

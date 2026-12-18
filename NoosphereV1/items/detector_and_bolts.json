@@ -1,0 +1,104 @@
+[
+  {
+    "id": "noosphere_throwing_bolt",
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "category": "weapons",
+    "name": { "str": "throwing bolt" },
+    "description": "A heavy steel hex bolt with a short strip of bright nylon cord tied to its head so it's easier to spot on the ground.  Conductive enough to safely trigger and discharge spatial anomalies when thrown into them.",
+    "weight": "45 g",
+    "volume": "15 ml",
+    "price": "50 cent",
+    "price_postapoc": "25 cent",
+    "material": [ "steel" ],
+    "symbol": ";",
+    "color": "light_gray",
+    "ammo_type": "rock",
+    "stack_size": 10,
+    "count": 10,
+    "damage": { "damage_type": "bash", "amount": 2 },
+    "range": 12,
+    "flags": [ "CONDUCTIVE", "ZERO_WEIGHT" ]
+  },
+  {
+    "id": "noosphere_bolt_pouch",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR" ],
+    "category": "clothing",
+    "name": { "str": "anomaly bolt pouch", "str_pl": "anomaly bolt pouches" },
+    "description": "A compact canvas and nylon belt pouch fitted with a magnetic retention lip, sized to hold throwing bolts for rapid probing of anomaly fields.",
+    "weight": "120 g",
+    "volume": "250 ml",
+    "price": "15 USD",
+    "price_postapoc": "2 USD",
+    "material": [ "nylon", "cotton" ],
+    "symbol": "[",
+    "color": "brown",
+    "flags": [ "BELTED", "STURDY", "WATER_FRIENDLY" ],
+    "armor": [ { "encumbrance": 1, "coverage": 10, "covers": [ "torso" ], "specifically_covers": [ "torso_waist" ] } ],
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "12 cm",
+        "moves": 30,
+        "item_restriction": [ "noosphere_throwing_bolt" ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_artifact_detector",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "tools",
+    "name": { "str": "Hub 01 artifact detector" },
+    "looks_like": "nre_recorder",
+    "description": "A ruggedized Hub 01 phase-resonance scanner housed in olive polycarbonate, featuring a small directional LED arc and an audio piezo buzzer.  When turned on inside an anomaly field, it pings faster as you approach unmaterialized artifacts, indicates their rough bearing, and forces them into local phase at close range.",
+    "weight": "380 g",
+    "volume": "650 ml",
+    "longest_side": "16 cm",
+    "price": "350 USD",
+    "price_postapoc": "35 USD",
+    "material": [ "plastic", "aluminum" ],
+    "symbol": ";",
+    "color": "green",
+    "flags": [ "WATER_BREAK", "USE_UPS", "NO_UNLOAD" ],
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "rigid": true,
+        "flag_restriction": [ "BATTERY_MEDIUM" ],
+        "default_magazine": "medium_battery_cell"
+      }
+    ],
+    "tool_ammo": [ "battery" ],
+    "use_action": {
+      "type": "transform",
+      "menu_text": "Turn on detector",
+      "msg": "You switch on the Hub 01 artifact detector; its LED arc sweeps once and settles into a steady hum.",
+      "target": "noosphere_artifact_detector_on",
+      "need_charges": 1,
+      "need_charges_msg": "The artifact detector's battery is dead."
+    },
+    "melee_damage": { "bash": 2 }
+  },
+  {
+    "id": "noosphere_artifact_detector_on",
+    "copy-from": "noosphere_artifact_detector",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str": "Hub 01 artifact detector (on)", "str_pl": "Hub 01 artifact detectors (on)" },
+    "description": "The Hub 01 artifact detector is powered on and actively sweeping for out-of-phase anomalous objects nearby.  Activate it to turn it off.",
+    "turns_per_charge": 10,
+    "revert_to": "noosphere_artifact_detector",
+    "flags": [ "WATER_BREAK", "USE_UPS", "NO_UNLOAD", "SPAWN_ACTIVE" ],
+    "use_action": {
+      "type": "transform",
+      "ammo_scale": 0,
+      "menu_text": "Turn off detector",
+      "msg": "You switch off the Hub 01 artifact detector.",
+      "target": "noosphere_artifact_detector"
+    }
+  }
+]

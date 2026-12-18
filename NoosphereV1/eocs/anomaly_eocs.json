@@ -1,0 +1,441 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_TRIG_THERMAL",
+    "effect": [
+      { "u_location_variable": { "context_val": "u_loc" } },
+      {
+        "if": {
+          "or": [
+            { "map_furniture_id": "f_noosphere_anom_thermal", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_thermal_r1", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_thermal_r2", "loc": { "context_val": "trap_location" } }
+          ]
+        },
+        "then": [
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "trap_location" } },
+          { "u_cast_spell": { "id": "spell_noosphere_thermal_burst" }, "loc": { "context_val": "u_loc" } },
+          { "sound_effect": "ignition", "id": "fire", "volume": 80 },
+          { "if": "u_is_avatar", "then": { "u_message": "A thermal anomaly erupts in a blinding gout of superheated flame!", "type": "bad" } },
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "tft_noosphere_rearm_all",
+            "target_var": { "context_val": "trap_location" },
+            "time_in_future": [ "6 seconds", "9 seconds" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_TRIG_CHEMICAL",
+    "effect": [
+      { "u_location_variable": { "context_val": "u_loc" } },
+      {
+        "if": {
+          "or": [
+            { "map_furniture_id": "f_noosphere_anom_chemical", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_chemical_r1", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_chemical_r2", "loc": { "context_val": "trap_location" } }
+          ]
+        },
+        "then": [
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "trap_location" } },
+          { "u_cast_spell": { "id": "spell_noosphere_chemical_burst" }, "loc": { "context_val": "u_loc" } },
+          { "if": "u_is_avatar", "then": { "u_message": "The caustic anomaly ruptures, spraying boiling acid mist!", "type": "bad" } },
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "tft_noosphere_rearm_all",
+            "target_var": { "context_val": "trap_location" },
+            "time_in_future": [ "6 seconds", "9 seconds" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_TRIG_ELECTRO",
+    "effect": [
+      { "u_location_variable": { "context_val": "u_loc" } },
+      {
+        "if": {
+          "or": [
+            { "map_furniture_id": "f_noosphere_anom_electro", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_electro_r1", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_electro_r2", "loc": { "context_val": "trap_location" } }
+          ]
+        },
+        "then": [
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "trap_location" } },
+          { "u_cast_spell": { "id": "spell_noosphere_electro_burst" }, "loc": { "context_val": "u_loc" } },
+          { "sound_effect": "elec_blast", "id": "bionics", "volume": 90 },
+          {
+            "if": { "not": { "or": [ { "u_has_flag": "ELECTRIC_IMMUNE" }, { "u_has_worn_with_flag": "ELECTRIC_IMMUNE" } ] } },
+            "then": { "u_add_effect": "stunned", "duration": "2 seconds" }
+          },
+          { "if": "u_is_avatar", "then": { "u_message": "A blinding arc of static discharges right through you!", "type": "bad" } },
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "tft_noosphere_rearm_all",
+            "target_var": { "context_val": "trap_location" },
+            "time_in_future": [ "6 seconds", "9 seconds" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_TRIG_RAD",
+    "effect": [
+      { "u_location_variable": { "context_val": "u_loc" } },
+      {
+        "if": {
+          "or": [
+            { "map_furniture_id": "f_noosphere_anom_rad", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_rad_r1", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_rad_r2", "loc": { "context_val": "trap_location" } }
+          ]
+        },
+        "then": [
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "trap_location" } },
+          { "u_cast_spell": { "id": "spell_noosphere_rad_burst" }, "loc": { "context_val": "u_loc" } },
+          {
+            "if": {
+              "and": [
+                "u_is_avatar",
+                { "not": { "or": [ { "u_has_flag": "RAD_PROOF" }, { "u_has_worn_with_flag": "RAD_PROOF" } ] } }
+              ]
+            },
+            "then": { "math": [ "u_val('rad') += rng(45, 90)" ] }
+          },
+          { "if": "u_is_avatar", "then": { "u_message": "An invisible wave of Cherenkov heat and ionizing radiation washes over you!", "type": "bad" } },
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "tft_noosphere_rearm_all",
+            "target_var": { "context_val": "trap_location" },
+            "time_in_future": [ "6 seconds", "9 seconds" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_TRIG_GRAV",
+    "effect": [
+      { "u_location_variable": { "context_val": "u_loc" } },
+      {
+        "if": {
+          "or": [
+            { "map_furniture_id": "f_noosphere_anom_grav", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_grav_r1", "loc": { "context_val": "trap_location" } },
+            { "map_furniture_id": "f_noosphere_anom_grav_r2", "loc": { "context_val": "trap_location" } }
+          ]
+        },
+        "then": [
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "trap_location" } },
+          { "u_cast_spell": { "id": "spell_noosphere_grav_fling" }, "loc": { "context_val": "u_loc" } },
+          { "u_add_effect": "downed", "duration": "3 seconds" },
+          { "if": "u_is_avatar", "then": { "u_message": "Space compresses violently and hurls you off your feet!", "type": "bad" } },
+          {
+            "u_transform_radius": 0,
+            "ter_furn_transform": "tft_noosphere_rearm_all",
+            "target_var": { "context_val": "trap_location" },
+            "time_in_future": [ "6 seconds", "9 seconds" ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_SCAN",
+    "recurrence": "1 seconds",
+    "global": true,
+    "condition": {
+      "or": [
+        { "u_near_om_location": "noosphere_field_thermal", "range": 1 },
+        { "u_near_om_location": "noosphere_field_chemical", "range": 1 },
+        { "u_near_om_location": "noosphere_field_electro", "range": 1 },
+        { "u_near_om_location": "noosphere_field_rad", "range": 1 },
+        { "u_near_om_location": "noosphere_field_grav", "range": 1 },
+        { "u_near_om_location": "noosphere_field_mixed", "range": 1 }
+      ]
+    },
+    "effect": [
+      {
+        "u_map_run_item_eocs": "all",
+        "min_radius": 1,
+        "max_radius": 14,
+        "search_data": [ { "flags": [ "CONDUCTIVE" ] } ],
+        "true_eocs": [ "EOC_NOOSPHERE_BOLT_DISCHARGE" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_POP",
+    "effect": [
+      { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
+      { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 75 },
+      { "u_message": "A conductive object snaps an anomaly into a brief discharge!", "type": "good" },
+      {
+        "u_transform_radius": 0,
+        "ter_furn_transform": "tft_noosphere_rearm_all",
+        "target_var": { "context_val": "pop_loc" },
+        "time_in_future": [ "6 seconds", "9 seconds" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_DISCHARGE",
+    "effect": [
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_DETECTOR_TICK",
+    "recurrence": "2 seconds",
+    "global": true,
+    "condition": { "u_has_item": "noosphere_artifact_detector_on" },
+    "effect": [
+      {
+        "u_location_variable": { "context_val": "node_loc" },
+        "furniture": "f_noosphere_node_thermal",
+        "target_max_radius": 15,
+        "true_eocs": [
+          {
+            "id": "EOC_NOOSPHERE_FOUND_THERMAL",
+            "effect": [
+              { "set_string_var": "noosphere_artifact_drop_thermal", "target_var": { "context_val": "drop_group" } },
+              { "run_eocs": "EOC_NOOSPHERE_DETECTOR_PROCESS" }
+            ]
+          }
+        ],
+        "false_eocs": [
+          {
+            "id": "EOC_NOOSPHERE_TRY_CHEMICAL",
+            "effect": [
+              {
+                "u_location_variable": { "context_val": "node_loc" },
+                "furniture": "f_noosphere_node_chemical",
+                "target_max_radius": 15,
+                "true_eocs": [
+                  {
+                    "id": "EOC_NOOSPHERE_FOUND_CHEMICAL",
+                    "effect": [
+                      { "set_string_var": "noosphere_artifact_drop_chemical", "target_var": { "context_val": "drop_group" } },
+                      { "run_eocs": "EOC_NOOSPHERE_DETECTOR_PROCESS" }
+                    ]
+                  }
+                ],
+                "false_eocs": [
+                  {
+                    "id": "EOC_NOOSPHERE_TRY_ELECTRO",
+                    "effect": [
+                      {
+                        "u_location_variable": { "context_val": "node_loc" },
+                        "furniture": "f_noosphere_node_electro",
+                        "target_max_radius": 15,
+                        "true_eocs": [
+                          {
+                            "id": "EOC_NOOSPHERE_FOUND_ELECTRO",
+                            "effect": [
+                              { "set_string_var": "noosphere_artifact_drop_electro", "target_var": { "context_val": "drop_group" } },
+                              { "run_eocs": "EOC_NOOSPHERE_DETECTOR_PROCESS" }
+                            ]
+                          }
+                        ],
+                        "false_eocs": [
+                          {
+                            "id": "EOC_NOOSPHERE_TRY_RAD",
+                            "effect": [
+                              {
+                                "u_location_variable": { "context_val": "node_loc" },
+                                "furniture": "f_noosphere_node_rad",
+                                "target_max_radius": 15,
+                                "true_eocs": [
+                                  {
+                                    "id": "EOC_NOOSPHERE_FOUND_RAD",
+                                    "effect": [
+                                      { "set_string_var": "noosphere_artifact_drop_rad", "target_var": { "context_val": "drop_group" } },
+                                      { "run_eocs": "EOC_NOOSPHERE_DETECTOR_PROCESS" }
+                                    ]
+                                  }
+                                ],
+                                "false_eocs": [
+                                  {
+                                    "id": "EOC_NOOSPHERE_TRY_GRAV",
+                                    "effect": [
+                                      {
+                                        "u_location_variable": { "context_val": "node_loc" },
+                                        "furniture": "f_noosphere_node_grav",
+                                        "target_max_radius": 15,
+                                        "true_eocs": [
+                                          {
+                                            "id": "EOC_NOOSPHERE_FOUND_GRAV",
+                                            "effect": [
+                                              { "set_string_var": "noosphere_artifact_drop_grav", "target_var": { "context_val": "drop_group" } },
+                                              { "run_eocs": "EOC_NOOSPHERE_DETECTOR_PROCESS" }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_DETECTOR_PROCESS",
+    "effect": [
+      { "math": [ "_dist = distance('u', _node_loc)" ] },
+      {
+        "if": { "math": [ "_dist <= 3" ] },
+        "then": [
+          { "map_spawn_item": { "context_val": "drop_group" }, "use_item_group": true, "loc": { "context_val": "node_loc" } },
+          { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_spend_nodes", "target_var": { "context_val": "node_loc" } },
+          { "math": [ "u_noosphere_harvest_storm = u_counter_portal_storm_counter" ] },
+          { "sound_effect": "pixelated", "id": "bionics", "volume": 90 },
+          { "u_message": "Your detector emits a sharp chime — an anomalous artifact snaps into phase nearby!", "type": "good" }
+        ],
+        "else": [
+          { "u_location_variable": { "context_val": "u_n" }, "y_adjust": -1 },
+          { "u_location_variable": { "context_val": "u_s" }, "y_adjust": 1 },
+          { "u_location_variable": { "context_val": "u_e" }, "x_adjust": 1 },
+          { "u_location_variable": { "context_val": "u_w" }, "x_adjust": -1 },
+          { "set_string_var": "", "target_var": { "context_val": "dir_ns" } },
+          { "set_string_var": "", "target_var": { "context_val": "dir_ew" } },
+          {
+            "if": { "math": [ "distance(_u_n, _node_loc) < distance(_u_s, _node_loc) - 0.5" ] },
+            "then": { "set_string_var": "N", "target_var": { "context_val": "dir_ns" } }
+          },
+          {
+            "if": { "math": [ "distance(_u_s, _node_loc) < distance(_u_n, _node_loc) - 0.5" ] },
+            "then": { "set_string_var": "S", "target_var": { "context_val": "dir_ns" } }
+          },
+          {
+            "if": { "math": [ "distance(_u_e, _node_loc) < distance(_u_w, _node_loc) - 0.5" ] },
+            "then": { "set_string_var": "E", "target_var": { "context_val": "dir_ew" } }
+          },
+          {
+            "if": { "math": [ "distance(_u_w, _node_loc) < distance(_u_e, _node_loc) - 0.5" ] },
+            "then": { "set_string_var": "W", "target_var": { "context_val": "dir_ew" } }
+          },
+          {
+            "if": { "math": [ "_dist <= 7" ] },
+            "then": {
+              "u_message": "Detector: rapid beeping [<context_val:dir_ns><context_val:dir_ew> — strong resonance]",
+              "type": "info"
+            },
+            "else": {
+              "u_message": "Detector: steady ping [<context_val:dir_ns><context_val:dir_ew> — weak resonance]",
+              "type": "info"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_PORTAL_STORM_RESPAWN",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_enters_omt",
+    "condition": {
+      "and": [
+        { "math": [ "u_counter_portal_storm_counter > u_noosphere_harvest_storm" ] },
+        {
+          "or": [
+            { "u_near_om_location": "noosphere_field_thermal", "range": 0 },
+            { "u_near_om_location": "noosphere_field_chemical", "range": 0 },
+            { "u_near_om_location": "noosphere_field_electro", "range": 0 },
+            { "u_near_om_location": "noosphere_field_rad", "range": 0 },
+            { "u_near_om_location": "noosphere_field_grav", "range": 0 },
+            { "u_near_om_location": "noosphere_field_mixed", "range": 0 }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      { "u_transform_radius": 24, "ter_furn_transform": "tft_noosphere_respawn_nodes" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_AMBIENT_HAZARDS",
+    "recurrence": "6 seconds",
+    "global": true,
+    "condition": {
+      "or": [
+        { "u_near_om_location": "noosphere_field_rad", "range": 0 },
+        { "u_near_om_location": "noosphere_field_grav", "range": 0 },
+        { "u_near_om_location": "noosphere_field_mixed", "range": 0 }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "and": [
+            {
+              "or": [
+                { "u_near_om_location": "noosphere_field_rad", "range": 0 },
+                { "u_near_om_location": "noosphere_field_mixed", "range": 0 }
+              ]
+            },
+            { "not": { "or": [ { "u_has_flag": "RAD_PROOF" }, { "u_has_worn_with_flag": "RAD_PROOF" } ] } }
+          ]
+        },
+        "then": { "math": [ "u_val('rad') += rng(2, 5)" ] }
+      },
+      {
+        "if": {
+          "or": [
+            { "u_near_om_location": "noosphere_field_grav", "range": 0 },
+            { "u_near_om_location": "noosphere_field_mixed", "range": 0 }
+          ]
+        },
+        "then": [
+          { "math": [ "u_val('stamina') = max(0, u_val('stamina') - rng(120, 260))" ] },
+          {
+            "if": { "one_in_chance": 4 },
+            "then": { "u_message": "A heavy gravimetric pull drags at your boots.", "type": "warning" }
+          }
+        ]
+      }
+    ]
+  }
+]
