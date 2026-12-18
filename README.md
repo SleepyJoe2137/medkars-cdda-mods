@@ -29,7 +29,7 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 ## 1. Noosphere: Anomaly Fields & Artifacts
 
 
-Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA without breaking away from C:DDA worldbuilding or vanilla balance. Out in the wilderness you'll run into rotating, organic anomaly scars with hidden trigger radii, ambient hazards (heat, toxic gas, radiation, static sparks, heavy gravity), and out-of-phase nether artifacts that only materialize when you get close with a Hub 01 detector.
+Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA without breaking away from vanilla C:DDA worldbuilding or balance. Out in the wilderness you'll run into rotating, organic anomaly scars with hidden trigger radii, ambient hazards (heat, toxic gas, radiation, static sparks, heavy gravity), and out-of-phase nether artifacts that only materialize when you get close with a Hub 01 detector.
 
 - **Anomaly Fields & Bolt Probing**: Thermal, Chemical/Caustic, Electrical, Radioactive, Gravitational, and rare mixed scars. Each pocket rolls a hidden `0–2` tile trigger radius with identical tells; conductive metal objects (`CONDUCTIVE`, like steel throwing bolts) discharge the exact same radius for a brief crossing window.
 - **Artifacts & Portal Storm Respawns**: Tied into CDDA's procedural `relic_procgen_data` system with themed pools, and vanilla resonance. Turn them in to the Hub 01 intercom for **3 Hubcoin**. Portal storms re-seed cleared fields.
