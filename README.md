@@ -43,6 +43,9 @@ Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA witho
 ![Starter Artifact Hunter campfire camp](docs/noosphere/hunter_camp.jpg)
 ![Off-duty Artifact Hunter in the Ancilla Bar](docs/noosphere/ancilla_bar_hunter.png)
 
+<img width="256" height="96" alt="noosphere_items_32x32" src="https://github.com/user-attachments/assets/7dd9f6a9-9a96-4cec-8633-9f7af561949e" />
+
+
 ---
 
 ## 2. Visible Items
