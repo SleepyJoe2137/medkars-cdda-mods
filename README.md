@@ -34,9 +34,8 @@ Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA witho
 - **Anomaly Fields & Bolt Probing**: Thermal, Chemical/Caustic, Electrical, Radioactive, Gravitational, and rare mixed scars. Each pocket rolls a hidden `0–2` tile trigger radius with identical tells; conductive metal objects (`CONDUCTIVE`, like steel throwing bolts) discharge the exact same radius for a brief crossing window.
 - **Artifacts & Portal Storm Respawns**: Tied into CDDA's procedural `relic_procgen_data` system with themed pools, and vanilla resonance. Turn them in to the Hub 01 intercom for **3 Hubcoin**. Portal storms re-seed cleared fields.
 - **Hub 01 Hazardous Excursion Suit**: Modular environmental suit (`10 Hubcoin`) with a 3-well multimag (heavy tool battery, `gasfilter_med` PAPR canister, and hand-pump-refillable compressed air tank), climate control, `GAS_PROOF` / `ELECTRIC_IMMUNE` / `RAD_PROOF` when sealed, Hub 01 modular armor slots plus refit limb plates, a flashlight rail, and `VisibleItems` NVG support.
-- **Hub 01 Cast & Starting Options**: Includes the *Anomalous Field Sampling* contract, a pitched campfire camp of Artifact Hunters outside Hub 01, rotating off-duty hunters in the Ancilla Bar, Quartermaster **Arthur "Artie" Kowalski**'s Western surplus vendor outside Hub 01, the 8-point **Artifact Hunter** profession, and the **Hub 01 Perimeter** starting scenario.
+- **Hub 01 Cast & Starting Options**: Includes the *Anomalous Field Sampling* contract, a pitched campfire camp of Artifact Hunters outside Hub 01, rotating off-duty hunters in the Ancilla Bar, Quartermaster **Arthur "Artie" Kowalski**'s Western surplus vendor outside Hub 01, the 8-point **Artifact Hunter** profession, and the **Hub 01 Perimeter** starting scenario. Includes an in-game tutorial when speaking with the various artifact hunters around Hub 01.
 
-Read the full breakdown in [NoosphereV1/README.md](NoosphereV1/README.md).
 
 ![Caustic anomaly mire](docs/noosphere/caustic_mire.jpg)
 ![Poly-anomalous scar](docs/noosphere/poly_anomalous_scar.jpg)
