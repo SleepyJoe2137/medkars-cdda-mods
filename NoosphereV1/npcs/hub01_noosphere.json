@@ -168,7 +168,7 @@
     "type": "talk_topic",
     "responses": [
       {
-        "text": "[10 HGC] Purchase a Hub 01 Hazardous Excursion Suit (SKAT-9 pattern).",
+        "text": "[10 HGC] Purchase a Hub 01 Hazardous Excursion Suit.",
         "condition": { "u_has_items": { "item": "RobofacCoin", "count": 10 } },
         "effect": [
           { "u_consume_item": "RobofacCoin", "count": 10, "popup": true },
@@ -180,10 +180,27 @@
         "topic": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT"
       },
       {
+        "text": "I'd like to request a set of armor.",
+        "condition": { "math": [ "!has_var(u_dialogue_hub_rnd_u_project_ongoing)" ] },
+        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST"
+      },
+      {
+        "text": "How is my ordered armor going?",
+        "condition": { "math": [ "has_var(u_dialogue_hub_rnd_u_armor_type)" ] },
+        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_FINISHED"
+      },
+      {
         "text": "I have anomalous artifacts to turn in.",
         "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
         "topic": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS"
       }
+    ]
+  },
+  {
+    "id": [ "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST", "TALK_ROBOFAC_INTERCOM_ARMOR_FINISHED" ],
+    "type": "talk_topic",
+    "responses": [
+      { "text": "Never mind, back to services.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
     ]
   },
   {
@@ -206,7 +223,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "A heavy crate slides out of the bulk transfer hatch: an olive-camo SKAT-9 excursion chassis, a charged tool battery, a CBRN canister, and an internal compressed air cylinder.  \"Environmental chassis first.  Slot modular plating, vambraces, and greaves before taking gunfire or testing grav pockets.\"",
+    "dynamic_line": "A heavy crate slides out of the bulk transfer hatch: an olive-camo hazardous excursion suit, a charged heavy battery, a CBRN filter canister, and an internal compressed air cylinder.  \"Environmental chassis first.  Slot modular plating, vambraces, and greaves before taking gunfire or testing grav pockets.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
     ]
