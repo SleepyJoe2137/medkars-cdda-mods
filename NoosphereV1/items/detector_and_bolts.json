@@ -5,7 +5,7 @@
     "subtypes": [ "AMMO" ],
     "category": "weapons",
     "name": { "str": "throwing bolt" },
-    "description": "A heavy steel hex bolt with a short strip of bright nylon cord tied to its head so it's easier to spot on the ground.  Conductive enough to safely trigger and discharge spatial anomalies when thrown into them.",
+    "description": "A heavy steel hex bolt with a short strip of bright nylon cord tied to its head so it's easier to spot on the ground.  Conductive enough to safely trigger and discharge spatial anomalies when thrown into them; the discharge consumes the bolt.",
     "weight": "45 g",
     "volume": "15 ml",
     "price": "50 cent",
@@ -18,7 +18,7 @@
     "count": 10,
     "damage": { "damage_type": "bash", "amount": 2 },
     "range": 12,
-    "flags": [ "CONDUCTIVE", "ZERO_WEIGHT" ]
+    "flags": [ "CONDUCTIVE", "ZERO_WEIGHT", "NOOSPHERE_CONSUMABLE_BOLT" ]
   },
   {
     "id": "noosphere_bolt_pouch",

@@ -167,10 +167,20 @@
     },
     "effect": [
       {
+        "if": { "u_has_item_with_flag": "NOOSPHERE_SPENT_CONDUCTOR" },
+        "then": [
+          {
+            "u_run_inv_eocs": "all",
+            "search_data": [ { "flags": [ "NOOSPHERE_SPENT_CONDUCTOR" ] } ],
+            "true_eocs": [ "EOC_NOOSPHERE_UNSET_SPENT" ]
+          }
+        ]
+      },
+      {
         "u_map_run_item_eocs": "all",
-        "min_radius": 1,
+        "min_radius": 0,
         "max_radius": 14,
-        "search_data": [ { "flags": [ "CONDUCTIVE" ] } ],
+        "search_data": [ { "flags": [ "CONDUCTIVE" ], "excluded_flags": [ "NOOSPHERE_SPENT_CONDUCTOR" ] } ],
         "true_eocs": [ "EOC_NOOSPHERE_BOLT_DISCHARGE" ]
       }
     ]
@@ -179,6 +189,7 @@
     "type": "effect_on_condition",
     "id": "EOC_NOOSPHERE_BOLT_POP",
     "effect": [
+      { "math": [ "_bolt_triggered = 1" ] },
       { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
       { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 75 },
       { "u_message": "A conductive object snaps an anomaly into a brief discharge!", "type": "good" },
@@ -194,6 +205,7 @@
     "type": "effect_on_condition",
     "id": "EOC_NOOSPHERE_BOLT_DISCHARGE",
     "effect": [
+      { "math": [ "_bolt_triggered = 0" ] },
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
@@ -208,7 +220,49 @@
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
       { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] }
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      {
+        "if": {
+          "and": [
+            { "math": [ "_bolt_triggered == 1" ] },
+            { "npc_has_flag": "NOOSPHERE_CONSUMABLE_BOLT" }
+          ]
+        },
+        "then": [
+          "npc_die",
+          { "u_message": "The throwing bolt is destroyed by the discharge.", "type": "info" }
+        ],
+        "else": [
+          { "npc_set_flag": "NOOSPHERE_SPENT_CONDUCTOR" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_UNSET_SPENT",
+    "effect": [ { "npc_unset_flag": "NOOSPHERE_SPENT_CONDUCTOR" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_WIELD_RESET_SPENT",
+    "eoc_type": "EVENT",
+    "required_event": "character_wields_item",
+    "condition": { "and": [ "has_beta", { "npc_has_flag": "NOOSPHERE_SPENT_CONDUCTOR" } ] },
+    "effect": [ { "npc_unset_flag": "NOOSPHERE_SPENT_CONDUCTOR" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_RESET_SPENT_FALLBACK",
+    "recurrence": "5 seconds",
+    "global": true,
+    "condition": { "u_has_item_with_flag": "NOOSPHERE_SPENT_CONDUCTOR" },
+    "effect": [
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [ { "flags": [ "NOOSPHERE_SPENT_CONDUCTOR" ] } ],
+        "true_eocs": [ "EOC_NOOSPHERE_UNSET_SPENT" ]
+      }
     ]
   },
   {

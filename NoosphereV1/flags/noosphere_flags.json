@@ -13,5 +13,13 @@
     "id": "ABLATIVE_GREAVES",
     "type": "json_flag",
     "info": "This Hub 01 shin armor can be clipped onto the modular limb mounts of a Hub 01 hazardous excursion suit."
+  },
+  {
+    "id": "NOOSPHERE_CONSUMABLE_BOLT",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_SPENT_CONDUCTOR",
+    "type": "json_flag"
   }
 ]
