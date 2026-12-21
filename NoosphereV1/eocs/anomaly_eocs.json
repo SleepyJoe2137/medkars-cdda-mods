@@ -248,8 +248,20 @@
     "id": "EOC_NOOSPHERE_WIELD_RESET_SPENT",
     "eoc_type": "EVENT",
     "required_event": "character_wields_item",
-    "condition": { "and": [ "has_beta", { "npc_has_flag": "NOOSPHERE_SPENT_CONDUCTOR" } ] },
-    "effect": [ { "npc_unset_flag": "NOOSPHERE_SPENT_CONDUCTOR" } ]
+    "condition": {
+      "and": [
+        { "not": { "compare_string": [ "null", { "context_val": "itype" } ] } },
+        { "not": { "compare_string": [ "", { "context_val": "itype" } ] } },
+        { "u_has_item_with_flag": "NOOSPHERE_SPENT_CONDUCTOR" }
+      ]
+    },
+    "effect": [
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [ { "flags": [ "NOOSPHERE_SPENT_CONDUCTOR" ] } ],
+        "true_eocs": [ "EOC_NOOSPHERE_UNSET_SPENT" ]
+      }
+    ]
   },
   {
     "type": "effect_on_condition",

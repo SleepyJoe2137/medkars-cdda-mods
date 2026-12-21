@@ -5735,35 +5735,508 @@
       "not": {
         "or": [
           {
-            "npc_has_flag": "VIS_WORN_GUN_BACK"
+            "compare_string": [
+              "vis_overlay_military_nvg_off",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_GUN_FRONT"
+            "compare_string": [
+              "vis_overlay_military_nvg_on",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_MIL_OFF"
+            "compare_string": [
+              "vis_overlay_advanced_gpnvg_off",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_MIL_ON"
+            "compare_string": [
+              "vis_overlay_advanced_gpnvg_on",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_GPNVG_OFF"
+            "compare_string": [
+              "vis_overlay_enhanced_nvg_off",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_GPNVG_ON"
+            "compare_string": [
+              "vis_overlay_enhanced_nvg_on",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_ENH_OFF"
+            "compare_string": [
+              "vis_gun_back_ar_black",
+              {
+                "context_val": "itype"
+              }
+            ]
           },
           {
-            "npc_has_flag": "VIS_WORN_ENH_ON"
+            "compare_string": [
+              "vis_gun_back_ar_fde",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_battle_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_ak_wood",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_ak_modern",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_wood_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_synth_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_bullpup_mil",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_scifi_energy",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_sniper",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_lmg",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_wood_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_double_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_tac_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_smg_tac",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_smg_classic",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_gl_launcher",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_rocket_tube",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_flamethrower",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_back_compact",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_ar_black",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_ar_fde",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_battle_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_ak_wood",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_ak_modern",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_wood_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_synth_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_bullpup_mil",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_scifi_energy",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_sniper",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_lmg",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_wood_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_double_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_tac_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_smg_tac",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_smg_classic",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_gl_launcher",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_front_compact",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_ar_black",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_ar_fde",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_battle_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_ak_wood",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_ak_modern",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_wood_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_synth_rifle",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_bullpup_mil",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_scifi_energy",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_sniper",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_lmg",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_wood_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_double_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_tac_shotgun",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_smg_tac",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_smg_classic",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_gl_launcher",
+              {
+                "context_val": "itype"
+              }
+            ]
+          },
+          {
+            "compare_string": [
+              "vis_gun_vest_compact",
+              {
+                "context_val": "itype"
+              }
+            ]
           }
         ]
       }
     },
     "effect": [
       {
-        "run_eocs": "EOC_VIS_GUN_SYNC"
+        "run_eocs": "EOC_VIS_GUN_SYNC",
+        "time_in_future": 1
       }
     ]
   },
