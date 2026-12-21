@@ -123,7 +123,7 @@
   {
     "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_DETECTOR_REPLACEMENT_DONE",
     "type": "talk_topic",
-    "dynamic_line": "The drawer clicks open with a fresh olive-cased artifact detector and a medium battery cell.  \"Try to keep this one out of gravitational wells.\"",
+    "dynamic_line": "&The drawer clicks open with a fresh olive-cased artifact detector and a medium battery cell.  \"Try to keep this one out of gravitational wells.\"",
     "responses": [
       { "text": "Will do.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]
@@ -131,7 +131,7 @@
   {
     "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_OFFER",
     "type": "talk_topic",
-    "dynamic_line": "Surface drones have flagged localized spatial scars left by recent portal storms.  Thermal, caustic, electrical, radiological, and gravitational pockets are active inside them, and stable anomalous objects are condensing out of phase with normal sight.\"\n\n\"We will issue a phase-resonance detector and a pouch of conductive bolts.  Test suspect ground with metal before advancing, follow the detector's bearing, and return one materialized artifact.  Payment is four Hubcoin, and you retain the scanner.",
+    "dynamic_line": "Surface drones have flagged localized spatial scars left by recent portal storms.  Thermal, caustic, electrical, radiological, and gravitational pockets are active inside them, and stable anomalous objects are condensing out of phase with normal sight.\"\n\n\"We will issue a phase-resonance detector and a pouch of conductive bolts.  Test suspect ground with metal before advancing, follow the detector's bearing, and return one materialized artifact.  Payment is four Hub 01 Gold Coins, and you retain the scanner.",
     "responses": [
       {
         "text": "I'll take the detector.  Mark the field on my map.",
@@ -150,7 +150,7 @@
   {
     "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_ACCEPTED",
     "type": "talk_topic",
-    "dynamic_line": "The drawer clicks open with an olive-cased scanner and a pouch of steel bolts tied with bright cord.  \"Activate the detector inside the marked field.  Once you are close enough to a node, it will pull the artifact into phase.  Consider requisitioning an excursion suit before entering heavy hazards.\"",
+    "dynamic_line": "&The drawer clicks open with an olive-cased scanner and a pouch of steel bolts tied with bright cord.  \"Activate the detector inside the marked field.  Once you are close enough to a node, it will pull the artifact into phase.  Consider requisitioning an excursion suit before entering heavy hazards.\"",
     "responses": [
       { "text": "Understood.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]
@@ -158,13 +158,34 @@
   {
     "id": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_COMPLETE",
     "type": "talk_topic",
-    "dynamic_line": "The tray locks shut with a heavy clunk, then opens again holding four Hubcoin.  \"Sample secured.  Retain the detector.  Subsequent portal storms re-seed these fields; we will purchase additional specimens at three Hubcoin apiece.\"",
+    "dynamic_line": "&The tray locks shut with a heavy clunk, then opens again holding four Hub 01 Gold Coins.  \"Sample secured.  Retain the detector.  Subsequent portal storms re-seed these fields; we will purchase additional specimens at three HGC apiece.\"",
     "responses": [
       { "text": "Good to know.", "topic": "TALK_ROBOFAC_INTERCOM_CONTRACTS" }
     ]
   },
   {
     "id": "TALK_ROBOFAC_INTERCOM_SERVICES",
+    "type": "talk_topic",
+    "responses": [
+      {
+        "text": "I'd like to request a set of armor.",
+        "condition": { "math": [ "!has_var(u_dialogue_hub_rnd_u_project_ongoing)" ] },
+        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST"
+      },
+      {
+        "text": "How is my ordered armor going?",
+        "condition": { "math": [ "has_var(u_dialogue_hub_rnd_u_armor_type)" ] },
+        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_FINISHED"
+      },
+      {
+        "text": "I have anomalous artifacts to turn in.",
+        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+        "topic": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS"
+      }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST",
     "type": "talk_topic",
     "responses": [
       {
@@ -203,21 +224,6 @@
           { "u_spawn_item": "noosphere_hub01_side_plate_uhmwpe", "count": 2 }
         ],
         "topic": "TALK_ROBOFAC_INTERCOM_PLATES_UHMWPE_BOUGHT"
-      },
-      {
-        "text": "I'd like to request a set of armor.",
-        "condition": { "math": [ "!has_var(u_dialogue_hub_rnd_u_project_ongoing)" ] },
-        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST"
-      },
-      {
-        "text": "How is my ordered armor going?",
-        "condition": { "math": [ "has_var(u_dialogue_hub_rnd_u_armor_type)" ] },
-        "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_FINISHED"
-      },
-      {
-        "text": "I have anomalous artifacts to turn in.",
-        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
-        "topic": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS"
       }
     ]
   },
@@ -231,7 +237,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS",
     "type": "talk_topic",
-    "dynamic_line": "Place the specimen in the containment tray.  Standard bounty is three Hubcoin per stabilized artifact.",
+    "dynamic_line": "Place the specimen in the containment tray.  Standard bounty is three HGC per stabilized artifact.",
     "responses": [
       {
         "text": "[3 HGC] Turn in an anomalous artifact.",
@@ -248,31 +254,31 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "A heavy crate slides out of the bulk transfer hatch: an olive-camo hazardous excursion suit, a charged heavy battery, a CBRN filter canister, and an internal compressed air cylinder.  \"Environmental and frag chassis first.  Slot front, back, and side ballistic plates into the carrier before taking rifle fire.\"",
+    "dynamic_line": "&A heavy crate slides out of the bulk transfer hatch: an olive-camo hazardous excursion suit, a charged heavy battery, a CBRN filter canister, and an internal compressed air cylinder.  \"Environmental and frag chassis first.  Slot front, back, and side ballistic plates into the carrier before taking rifle fire.\"",
     "responses": [
-      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
   },
   {
     "id": "TALK_ROBOFAC_INTERCOM_PLATES_BASIC_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 polymer-steel ballistic plates.  \"Good against fragments, pistol rounds, and rough handling.  Easy to patch up in the field.\"",
+    "dynamic_line": "&A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 polymer-steel ballistic plates.  \"Good against fragments, pistol rounds, and rough handling.  Easy to patch up in the field.\"",
     "responses": [
-      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
   },
   {
     "id": "TALK_ROBOFAC_INTERCOM_PLATES_UHMWPE_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 UHMWPE-steel ballistic plates.  \"Same mold weight as the standard set, upgraded polyethylene backer.  Built to shrug off rifle ball without shattering.\"",
+    "dynamic_line": "&A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 UHMWPE-steel ballistic plates.  \"Same mold weight as the standard set, upgraded polyethylene backer.  Built to shrug off rifle ball without shattering.\"",
     "responses": [
-      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
   },
   {
     "id": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD",
     "type": "talk_topic",
-    "dynamic_line": "The containment tray seals and dispenses three Hubcoin.  \"Logged and paid.  Check the fields again after the next storm.\"",
+    "dynamic_line": "&The containment tray seals and dispenses three Hub 01 Gold Coins.  \"Logged and paid.  Check the fields again after the next storm.\"",
     "responses": [
       {
         "text": "[3 HGC] Turn in another anomalous artifact.",

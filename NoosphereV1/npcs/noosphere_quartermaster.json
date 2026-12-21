@@ -140,7 +140,7 @@
     "dynamic_line": [
       "Muzzle down, boots off the crates.  You buying or browsing?",
       "Got ammo, glass, filters, and a couple clean bolt guns out back.  What're you after?",
-      "*taps the counter.  Hub loves printing weird plastic, sure.  Try getting a box of .308 or a real tourniquet out of that slot, though."
+      "&Artie taps the counter.  \"Hub loves printing weird plastic, sure.  Try getting a box of .308 or a real tourniquet out of that slot, though.\""
     ],
     "responses": [
       { "text": "Let's trade.", "effect": "start_trade", "topic": "TALK_NOOSPHERE_KOWALSKI" },
@@ -153,7 +153,7 @@
   {
     "id": "TALK_NOOSPHERE_KOWALSKI_WHY",
     "type": "talk_topic",
-    "dynamic_line": "Twenty-two years running Guard armory supply in Massachusetts.  When <the_cataclysm> hit, I hauled what I could out of a couple depots before the looters showed up and followed the road traffic here.  Hub pays contractors in Hubcoin and leaves them to scrounge their own brass and trauma kits.  I fill the gap and take their coin because everybody out here honors it.  Don't wave any glowing rocks at me, though… take that to the window next door.",
+    "dynamic_line": "Twenty-two years running Guard armory supply in Massachusetts.  When <the_cataclysm> hit, I hauled what I could out of a couple depots before the looters showed up and followed the road traffic here.  Hub pays contractors in HGC and leaves them to scrounge their own brass and trauma kits.  I fill the gap and take their coin because everybody out here honors it.  Don't wave any glowing rocks at me, though… take that to the window next door.",
     "responses": [
       { "text": "Fair enough.  Let's see your stock.", "effect": "start_trade", "topic": "TALK_NOOSPHERE_KOWALSKI" },
       { "text": "Good to know.", "topic": "TALK_NOOSPHERE_KOWALSKI" }

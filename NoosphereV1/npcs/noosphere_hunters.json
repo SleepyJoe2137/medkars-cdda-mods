@@ -767,7 +767,7 @@
     "type": "talk_topic",
     "dynamic_line": [
       "What's up?  Just trying to thaw my boots out before the next run.",
-      "*glances toward the treeline.  Heading out into the scars?  Keep your eyes open, the ground out there lies.",
+      "&The hunter glances toward the treeline.  \"Heading out into the scars?  Keep your eyes open, the ground out there lies.\"",
       "Rough out there, isn't it?"
     ],
     "responses": [
@@ -856,12 +856,7 @@
   {
     "id": "TALK_NOOSPHERE_HUNTER_HIREABLE_RATE",
     "type": "talk_topic",
-    "dynamic_line": {
-      "gendered_line": "The hunter shifts on <npc_pronoun> stool and checks the bolt pouch at <npc_pronoun> belt.  \"Fourteen Hubcoin.  Covers my ammo, filters, and the odds of getting cooked out there.\"",
-      "relevant_genders": [
-        "npc"
-      ]
-    },
+    "dynamic_line": "&The hunter shifts on their stool and checks the bolt pouch at their belt.  \"Fourteen HGC.  Covers my ammo, filters, and the odds of getting cooked out there.\"",
     "responses": [
       {
         "text": "[14 HGC] You have a deal.",

@@ -2,34 +2,34 @@
   {
     "id": "emit_noosphere_hot_air",
     "type": "emit",
-    "field": "fd_hot_air2",
+    "field": "fd_hot_air_sauna",
     "intensity": 3,
-    "qty": 6,
-    "chance": 35
+    "qty": 45,
+    "chance": 65
   },
   {
     "id": "emit_noosphere_caustic_gas",
     "type": "emit",
     "field": "fd_toxic_gas",
     "intensity": 2,
-    "qty": 4,
-    "chance": 20
+    "qty": 20,
+    "chance": 50
   },
   {
     "id": "emit_noosphere_static_flicker",
     "type": "emit",
     "field": "fd_electricity",
-    "intensity": 1,
-    "qty": 2,
-    "chance": 10
+    "intensity": 2,
+    "qty": 8,
+    "chance": 35
   },
   {
     "id": "emit_noosphere_rad_ambient",
     "type": "emit",
     "field": "fd_nuke_gas",
-    "intensity": 1,
-    "qty": 2,
-    "chance": 15
+    "intensity": 2,
+    "qty": 12,
+    "chance": 35
   },
   {
     "type": "furniture",

@@ -176,8 +176,10 @@
           }
         ]
       },
+      { "u_location_variable": { "context_val": "u_scan_loc" } },
       {
         "u_map_run_item_eocs": "all",
+        "loc": { "context_val": "u_scan_loc" },
         "min_radius": 0,
         "max_radius": 14,
         "search_data": [ { "flags": [ "CONDUCTIVE" ], "excluded_flags": [ "NOOSPHERE_SPENT_CONDUCTOR" ] } ],
@@ -187,12 +189,80 @@
   },
   {
     "type": "effect_on_condition",
-    "id": "EOC_NOOSPHERE_BOLT_POP",
+    "id": "EOC_NOOSPHERE_BOLT_POP_THERMAL",
     "effect": [
-      { "math": [ "_bolt_triggered = 1" ] },
+      { "math": [ "u_noosphere_bolt_hit = 1" ] },
+      { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
+      { "u_set_field": "fd_fire", "radius": 0, "intensity": 1, "target_var": { "context_val": "pop_loc" } },
+      { "sound_effect": "ignition", "id": "fire", "volume": 75 },
+      { "u_message": "A conductive object triggers a brief gout of flame from a thermal anomaly!", "type": "good" },
+      {
+        "u_transform_radius": 0,
+        "ter_furn_transform": "tft_noosphere_rearm_all",
+        "target_var": { "context_val": "pop_loc" },
+        "time_in_future": [ "6 seconds", "9 seconds" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_POP_CHEMICAL",
+    "effect": [
+      { "math": [ "u_noosphere_bolt_hit = 1" ] },
+      { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
+      { "u_set_field": "fd_acid", "radius": 0, "intensity": 1, "target_var": { "context_val": "pop_loc" } },
+      { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 65 },
+      { "u_message": "A conductive object ruptures a caustic anomaly in a brief hiss of acid!", "type": "good" },
+      {
+        "u_transform_radius": 0,
+        "ter_furn_transform": "tft_noosphere_rearm_all",
+        "target_var": { "context_val": "pop_loc" },
+        "time_in_future": [ "6 seconds", "9 seconds" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_POP_ELECTRO",
+    "effect": [
+      { "math": [ "u_noosphere_bolt_hit = 1" ] },
+      { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
+      { "u_set_field": "fd_electricity", "radius": 1, "intensity": 2, "target_var": { "context_val": "pop_loc" } },
+      { "sound_effect": "elec_blast", "id": "bionics", "volume": 80 },
+      { "u_message": "A conductive object snaps a static anomaly into a sharp blue arc!", "type": "good" },
+      {
+        "u_transform_radius": 0,
+        "ter_furn_transform": "tft_noosphere_rearm_all",
+        "target_var": { "context_val": "pop_loc" },
+        "time_in_future": [ "6 seconds", "9 seconds" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_POP_RAD",
+    "effect": [
+      { "math": [ "u_noosphere_bolt_hit = 1" ] },
+      { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
+      { "u_set_field": "fd_nuke_gas", "radius": 0, "intensity": 1, "target_var": { "context_val": "pop_loc" } },
+      { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 65 },
+      { "u_message": "A conductive object discharges an irradiated pocket in a brief flash!", "type": "good" },
+      {
+        "u_transform_radius": 0,
+        "ter_furn_transform": "tft_noosphere_rearm_all",
+        "target_var": { "context_val": "pop_loc" },
+        "time_in_future": [ "6 seconds", "9 seconds" ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_BOLT_POP_GRAV",
+    "effect": [
+      { "math": [ "u_noosphere_bolt_hit = 1" ] },
       { "u_transform_radius": 0, "ter_furn_transform": "tft_noosphere_discharge_all", "target_var": { "context_val": "pop_loc" } },
       { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 75 },
-      { "u_message": "A conductive object snaps an anomaly into a brief discharge!", "type": "good" },
+      { "u_message": "A conductive object snaps a gravitational distortion with a heavy thump!", "type": "good" },
       {
         "u_transform_radius": 0,
         "ter_furn_transform": "tft_noosphere_rearm_all",
@@ -205,26 +275,42 @@
     "type": "effect_on_condition",
     "id": "EOC_NOOSPHERE_BOLT_DISCHARGE",
     "effect": [
-      { "math": [ "_bolt_triggered = 0" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav", "target_max_radius": 0, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r1", "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
-      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r2", "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP" ] },
+      { "math": [ "u_noosphere_bolt_hit = 0" ] },
+      { "npc_location_variable": { "context_val": "bolt_loc" } },
+      {
+        "if": { "map_furniture_id": "f_noosphere_anom_thermal", "loc": { "context_val": "bolt_loc" } },
+        "then": [ { "run_eocs": "EOC_NOOSPHERE_BOLT_POP_THERMAL", "variables": { "pop_loc": { "context_val": "bolt_loc" } } } ]
+      },
+      {
+        "if": { "map_furniture_id": "f_noosphere_anom_chemical", "loc": { "context_val": "bolt_loc" } },
+        "then": [ { "run_eocs": "EOC_NOOSPHERE_BOLT_POP_CHEMICAL", "variables": { "pop_loc": { "context_val": "bolt_loc" } } } ]
+      },
+      {
+        "if": { "map_furniture_id": "f_noosphere_anom_electro", "loc": { "context_val": "bolt_loc" } },
+        "then": [ { "run_eocs": "EOC_NOOSPHERE_BOLT_POP_ELECTRO", "variables": { "pop_loc": { "context_val": "bolt_loc" } } } ]
+      },
+      {
+        "if": { "map_furniture_id": "f_noosphere_anom_rad", "loc": { "context_val": "bolt_loc" } },
+        "then": [ { "run_eocs": "EOC_NOOSPHERE_BOLT_POP_RAD", "variables": { "pop_loc": { "context_val": "bolt_loc" } } } ]
+      },
+      {
+        "if": { "map_furniture_id": "f_noosphere_anom_grav", "loc": { "context_val": "bolt_loc" } },
+        "then": [ { "run_eocs": "EOC_NOOSPHERE_BOLT_POP_GRAV", "variables": { "pop_loc": { "context_val": "bolt_loc" } } } ]
+      },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r1", "target_min_radius": 0, "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_THERMAL" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_thermal_r2", "target_min_radius": 0, "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_THERMAL" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r1", "target_min_radius": 0, "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_CHEMICAL" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_chemical_r2", "target_min_radius": 0, "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_CHEMICAL" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r1", "target_min_radius": 0, "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_ELECTRO" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_electro_r2", "target_min_radius": 0, "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_ELECTRO" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r1", "target_min_radius": 0, "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_RAD" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_rad_r2", "target_min_radius": 0, "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_RAD" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r1", "target_min_radius": 0, "target_max_radius": 1, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_GRAV" ] },
+      { "npc_location_variable": { "context_val": "pop_loc" }, "furniture": "f_noosphere_anom_grav_r2", "target_min_radius": 0, "target_max_radius": 2, "true_eocs": [ "EOC_NOOSPHERE_BOLT_POP_GRAV" ] },
       {
         "if": {
           "and": [
-            { "math": [ "_bolt_triggered == 1" ] },
+            { "math": [ "u_noosphere_bolt_hit == 1" ] },
             { "npc_has_flag": "NOOSPHERE_CONSUMABLE_BOLT" }
           ]
         },
