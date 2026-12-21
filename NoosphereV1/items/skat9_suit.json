@@ -355,194 +355,270 @@
     ]
   },
   {
+    "id": "noosphere_hub01_plate_basic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "Hub 01 polymer-steel ballistic plate"
+    },
+    "description": "A concave ballistic insert printed by Hub 01, pairing a thin tempered steel strike face with a molded standard-polymer spall backer.  Lighter than heavy steel and field-repairable, it stops pistol rounds, fragments, and shrapnel without shattering like ceramic.  Designed to slot into a standard large plate pocket.",
+    "looks_like": "esapi_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "1650 g",
+    "volume": "1350 ml",
+    "longest_side": "30 cm",
+    "price": "750 USD",
+    "price_postapoc": "25 USD",
+    "material": [
+      {
+        "type": "qt_steel",
+        "portion": 1
+      },
+      {
+        "type": "plastic",
+        "portion": 3
+      }
+    ],
+    "flags": [
+      "ABLATIVE_LARGE",
+      "CANT_WEAR",
+      "STURDY",
+      "NO_SALVAGE"
+    ],
+    "armor": [
+      {
+        "material": [
+          {
+            "type": "qt_steel",
+            "covered_by_mat": 100,
+            "thickness": 2.0
+          },
+          {
+            "type": "plastic",
+            "covered_by_mat": 100,
+            "thickness": 6.0
+          }
+        ],
+        "encumbrance": 2,
+        "coverage": 45,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_side_plate_basic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "Hub 01 polymer-steel side plate"
+    },
+    "description": "A compact side ballistic insert printed by Hub 01, pairing a thin tempered steel strike face with a molded standard-polymer spall backer.  Designed to slot into a standard medium side plate pocket.",
+    "looks_like": "esbi_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "850 g",
+    "volume": "600 ml",
+    "longest_side": "18 cm",
+    "price": "450 USD",
+    "price_postapoc": "15 USD",
+    "material": [
+      {
+        "type": "qt_steel",
+        "portion": 1
+      },
+      {
+        "type": "plastic",
+        "portion": 3
+      }
+    ],
+    "flags": [
+      "ABLATIVE_MEDIUM",
+      "CANT_WEAR",
+      "STURDY",
+      "NO_SALVAGE"
+    ],
+    "armor": [
+      {
+        "material": [
+          {
+            "type": "qt_steel",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "plastic",
+            "covered_by_mat": 100,
+            "thickness": 4.5
+          }
+        ],
+        "encumbrance": 1,
+        "coverage": 35,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_lower"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_plate_uhmwpe",
+    "copy-from": "noosphere_hub01_plate_basic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str": "Hub 01 UHMWPE-steel ballistic plate"
+    },
+    "description": "A concave ballistic insert printed from Hub 01's upgraded UHMW polyethylene feedstock bonded behind a thin tempered steel strike face.  Built on the same mold as the standard polymer-steel plate, it handles standard rifle ball rounds at the same weight while retaining steel's multi-hit durability and field repairability.",
+    "price": "1200 USD",
+    "price_postapoc": "45 USD",
+    "material": [
+      {
+        "type": "qt_steel",
+        "portion": 1
+      },
+      {
+        "type": "thermo_resin",
+        "portion": 3
+      }
+    ],
+    "armor": [
+      {
+        "material": [
+          {
+            "type": "qt_steel",
+            "covered_by_mat": 100,
+            "thickness": 2.0
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 6.0
+          }
+        ],
+        "encumbrance": 2,
+        "coverage": 45,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_side_plate_uhmwpe",
+    "copy-from": "noosphere_hub01_side_plate_basic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "name": {
+      "str": "Hub 01 UHMWPE-steel side plate"
+    },
+    "description": "A compact side ballistic insert printed from Hub 01's upgraded UHMW polyethylene feedstock bonded behind a thin tempered steel strike face.  Provides lightweight, multi-hit flank protection without ceramic fragility.",
+    "price": "700 USD",
+    "price_postapoc": "25 USD",
+    "material": [
+      {
+        "type": "qt_steel",
+        "portion": 1
+      },
+      {
+        "type": "thermo_resin",
+        "portion": 3
+      }
+    ],
+    "armor": [
+      {
+        "material": [
+          {
+            "type": "qt_steel",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 4.5
+          }
+        ],
+        "encumbrance": 1,
+        "coverage": 35,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_lower"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_basic_vambraces",
-    "copy-from": "robofac_basic_vambraces",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion prototype vambraces (pair)"
-    },
-    "description": "Hub 01 prototype forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_VAMBRACES"
-      ]
-    }
+    "replace": "robofac_basic_vambraces"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_rubber_vambraces",
-    "copy-from": "robofac_rubber_vambraces",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion kinetic vambraces (pair)"
-    },
-    "description": "Hub 01 kinetic forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_VAMBRACES"
-      ]
-    }
+    "replace": "robofac_rubber_vambraces"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_nomex_vambraces",
-    "copy-from": "robofac_nomex_vambraces",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion turnout vambraces (pair)"
-    },
-    "description": "Hub 01 turnout forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_VAMBRACES"
-      ]
-    }
+    "replace": "robofac_nomex_vambraces"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_kevlar_vambraces",
-    "copy-from": "robofac_kevlar_vambraces",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion ballistic vambraces (pair)"
-    },
-    "description": "Hub 01 ballistic forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_VAMBRACES"
-      ]
-    }
+    "replace": "robofac_kevlar_vambraces"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_military_vambraces",
-    "copy-from": "robofac_military_vambraces",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion soldier vambraces (pair)"
-    },
-    "description": "Hub 01 soldier forearm plates stripped of their standalone webbing harness and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_VAMBRACES"
-      ]
-    }
+    "replace": "robofac_military_vambraces"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_basic_greaves",
-    "copy-from": "robofac_basic_greaves",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion prototype greaves (pair)"
-    },
-    "description": "Hub 01 prototype shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_GREAVES"
-      ]
-    }
+    "replace": "robofac_basic_greaves"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_rubber_greaves",
-    "copy-from": "robofac_rubber_greaves",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion kinetic greaves (pair)"
-    },
-    "description": "Hub 01 kinetic shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_GREAVES"
-      ]
-    }
+    "replace": "robofac_rubber_greaves"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_nomex_greaves",
-    "copy-from": "robofac_nomex_greaves",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion turnout greaves (pair)"
-    },
-    "description": "Hub 01 turnout shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_GREAVES"
-      ]
-    }
+    "replace": "robofac_nomex_greaves"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_kevlar_greaves",
-    "copy-from": "robofac_kevlar_greaves",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion ballistic greaves (pair)"
-    },
-    "description": "Hub 01 ballistic shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_GREAVES"
-      ]
-    }
+    "replace": "robofac_kevlar_greaves"
   },
   {
+    "type": "MIGRATION",
     "id": "noosphere_skat9_military_greaves",
-    "copy-from": "robofac_military_greaves",
-    "type": "ITEM",
-    "subtypes": [
-      "ARMOR"
-    ],
-    "name": {
-      "str_sp": "Hub 01 excursion soldier greaves (pair)"
-    },
-    "description": "Hub 01 soldier shin guards stripped of their standalone straps and fitted with flush dovetail clips to lock directly into a Hub 01 hazardous excursion suit.",
-    "looks_like": "robofac_basic_mantle",
-    "extend": {
-      "flags": [
-        "CANT_WEAR",
-        "ABLATIVE_GREAVES"
-      ]
-    }
+    "replace": "robofac_military_greaves"
   },
   {
     "id": "heavy_flashlight",
@@ -587,12 +663,13 @@
       "str_pl": "Hub 01 excursion suits (unsealed)"
     },
     "looks_like": "robofac_enviro_suit",
-    "description": "A full-body hazardous environment suit issued by Hub 01, built from layered Nomex, Kevlar, and butyl rubber with insulated boots, gloves, and an enclosed panoramic helmet with a tinted anti-glare faceplate.  It mounts Hub 01 modular armor plating over the chassis and integrates both a powered air-purifying respirator (PAPR) and an internal compressed-air SCBA bay.  Its environmental systems are powered down and the bypass vents are open for passive breathing; activate it to seal the suit and engage PAPR or SCBA mode.",
+    "description": "A full-body hazardous environment and fragmentation suit issued by Hub 01, built from layered Nomex, Kevlar, and butyl rubber with reinforced boots, knuckle-plated gloves, and an integrated ballistic helmet with a tinted anti-glare faceplate.  It features front, back, and side ballistic plate pockets alongside an integrated powered air-purifying respirator (PAPR) and internal compressed-air SCBA bay.  Its environmental systems are powered down and the bypass vents are open for passive breathing; activate it to seal the suit and engage PAPR or SCBA mode.",
     "price": "8 kUSD",
     "price_postapoc": "500 USD",
     "material": [
       "nomex",
       "kevlar_layered",
+      "kevlar_rigid",
       "kevlar",
       "butyl_rubber",
       "rubber",
@@ -601,8 +678,8 @@
       "lycra",
       "hard_plastic_transp"
     ],
-    "weight": "11500 g",
-    "volume": "16 L",
+    "weight": "7600 g",
+    "volume": "14 L",
     "warmth": 20,
     "environmental_protection": 6,
     "flags": [
@@ -650,60 +727,52 @@
         "pocket_type": "CONTAINER",
         "ablative": true,
         "volume_encumber_modifier": 0,
-        "max_contains_volume": "7000 ml",
-        "max_contains_weight": "11 kg",
-        "moves": 200,
-        "description": "Modular attachment hooks for an armored mantle.",
-        "flag_restriction": [
-          "ABLATIVE_MANTLE"
-        ]
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "ablative": true,
-        "volume_encumber_modifier": 0,
-        "max_contains_volume": "4000 ml",
-        "max_contains_weight": "4 kg",
-        "moves": 200,
-        "description": "Modular attachment hooks for an armored skirt.",
-        "flag_restriction": [
-          "ABLATIVE_SKIRT"
-        ]
-      },
-      {
-        "pocket_type": "CONTAINER",
-        "ablative": true,
-        "volume_encumber_modifier": 0,
-        "max_contains_volume": "5000 ml",
+        "max_contains_volume": "2000 ml",
         "max_contains_weight": "5 kg",
-        "moves": 200,
-        "description": "Modular attachment hooks for an armored helm plate.",
+        "max_item_length": "33 cm",
+        "moves": 800,
+        "description": "Front pocket for a large ballistic armor plate.",
         "flag_restriction": [
-          "ABLATIVE_HELMET"
+          "ABLATIVE_LARGE"
         ]
       },
       {
         "pocket_type": "CONTAINER",
         "ablative": true,
         "volume_encumber_modifier": 0,
-        "max_contains_volume": "4000 ml",
-        "max_contains_weight": "6 kg",
-        "moves": 200,
-        "description": "Modular attachment straps for armored vambraces.",
+        "max_contains_volume": "2000 ml",
+        "max_contains_weight": "5 kg",
+        "max_item_length": "33 cm",
+        "moves": 800,
+        "description": "Back pocket for a large ballistic armor plate.",
         "flag_restriction": [
-          "ABLATIVE_VAMBRACES"
+          "ABLATIVE_LARGE"
         ]
       },
       {
         "pocket_type": "CONTAINER",
         "ablative": true,
         "volume_encumber_modifier": 0,
-        "max_contains_volume": "5000 ml",
-        "max_contains_weight": "7 kg",
-        "moves": 200,
-        "description": "Modular attachment straps for armored greaves.",
+        "max_contains_volume": "800 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "21 cm",
+        "moves": 800,
+        "description": "Left side pocket for a medium ballistic armor plate.",
         "flag_restriction": [
-          "ABLATIVE_GREAVES"
+          "ABLATIVE_MEDIUM"
+        ]
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "ablative": true,
+        "volume_encumber_modifier": 0,
+        "max_contains_volume": "800 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "21 cm",
+        "moves": 800,
+        "description": "Right side pocket for a medium ballistic armor plate.",
+        "flag_restriction": [
+          "ABLATIVE_MEDIUM"
         ]
       },
       {
@@ -816,14 +885,44 @@
           },
           {
             "type": "thermo_resin",
-            "covered_by_mat": 85,
+            "covered_by_mat": 100,
             "thickness": 2.0
+          },
+          {
+            "type": "kevlar_rigid",
+            "covered_by_mat": 100,
+            "thickness": 3.0
           }
         ],
         "encumbrance": 14,
         "coverage": 100,
         "covers": [
-          "head",
+          "head"
+        ],
+        "breathability": "POOR",
+        "volume_encumber_modifier": 0.2
+      },
+      {
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 2.0
+          },
+          {
+            "type": "butyl_rubber",
+            "covered_by_mat": 100,
+            "thickness": 0.2
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
+            "thickness": 2.0
+          }
+        ],
+        "encumbrance": 10,
+        "coverage": 100,
+        "covers": [
           "mouth"
         ],
         "breathability": "POOR",
@@ -839,7 +938,8 @@
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.5,
+            "ignore_sheet_thickness": true
           },
           {
             "type": "butyl_rubber",
@@ -847,9 +947,9 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
+        "cover_vitals": 95,
         "covers": [
           "torso"
         ],
@@ -864,9 +964,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -874,9 +974,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "arm_l",
           "arm_r"
@@ -892,9 +991,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -902,9 +1001,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "leg_l",
           "leg_r"
@@ -1263,14 +1361,44 @@
           },
           {
             "type": "thermo_resin",
-            "covered_by_mat": 85,
+            "covered_by_mat": 100,
             "thickness": 2.0
+          },
+          {
+            "type": "kevlar_rigid",
+            "covered_by_mat": 100,
+            "thickness": 3.0
           }
         ],
         "encumbrance": 14,
         "coverage": 100,
         "covers": [
-          "head",
+          "head"
+        ],
+        "breathability": "IMPERMEABLE",
+        "volume_encumber_modifier": 0.2
+      },
+      {
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 2.0
+          },
+          {
+            "type": "butyl_rubber",
+            "covered_by_mat": 100,
+            "thickness": 0.2
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
+            "thickness": 2.0
+          }
+        ],
+        "encumbrance": 10,
+        "coverage": 100,
+        "covers": [
           "mouth"
         ],
         "breathability": "IMPERMEABLE",
@@ -1286,7 +1414,8 @@
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.5,
+            "ignore_sheet_thickness": true
           },
           {
             "type": "butyl_rubber",
@@ -1294,9 +1423,9 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
+        "cover_vitals": 95,
         "covers": [
           "torso"
         ],
@@ -1311,9 +1440,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -1321,9 +1450,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "arm_l",
           "arm_r"
@@ -1339,9 +1467,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -1349,9 +1477,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "leg_l",
           "leg_r"
@@ -1717,14 +1844,44 @@
           },
           {
             "type": "thermo_resin",
-            "covered_by_mat": 85,
+            "covered_by_mat": 100,
             "thickness": 2.0
+          },
+          {
+            "type": "kevlar_rigid",
+            "covered_by_mat": 100,
+            "thickness": 3.0
           }
         ],
         "encumbrance": 14,
         "coverage": 100,
         "covers": [
-          "head",
+          "head"
+        ],
+        "breathability": "IMPERMEABLE",
+        "volume_encumber_modifier": 0.2
+      },
+      {
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 2.0
+          },
+          {
+            "type": "butyl_rubber",
+            "covered_by_mat": 100,
+            "thickness": 0.2
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
+            "thickness": 2.0
+          }
+        ],
+        "encumbrance": 10,
+        "coverage": 100,
+        "covers": [
           "mouth"
         ],
         "breathability": "IMPERMEABLE",
@@ -1740,7 +1897,8 @@
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.5,
+            "ignore_sheet_thickness": true
           },
           {
             "type": "butyl_rubber",
@@ -1748,9 +1906,9 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
+        "cover_vitals": 95,
         "covers": [
           "torso"
         ],
@@ -1765,9 +1923,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -1775,9 +1933,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "arm_l",
           "arm_r"
@@ -1793,9 +1950,9 @@
             "thickness": 2.0
           },
           {
-            "type": "kevlar_layered",
+            "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 4.4
+            "thickness": 2.0
           },
           {
             "type": "butyl_rubber",
@@ -1803,9 +1960,8 @@
             "thickness": 0.2
           }
         ],
-        "encumbrance": 12,
+        "encumbrance": 10,
         "coverage": 100,
-        "cover_vitals": 90,
         "covers": [
           "leg_l",
           "leg_r"

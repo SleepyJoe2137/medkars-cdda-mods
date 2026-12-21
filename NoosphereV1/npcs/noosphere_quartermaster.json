@@ -96,7 +96,14 @@
       { "item": "flashlight", "prob": 80 },
       { "item": "heavy_flashlight", "prob": 60 },
       { "item": "military_nvg", "prob": 45 },
-      { "item": "noosphere_cloak_camonet", "prob": 70 }
+      { "item": "noosphere_cloak_camonet", "prob": 70 },
+      { "item": "steel_ballistic_plate", "count": [ 1, 2 ], "prob": 70 },
+      { "item": "qt_esbi_plate", "count": [ 1, 2 ], "prob": 65 },
+      { "item": "lc_esapi_plate", "count": [ 1, 2 ], "prob": 50 },
+      { "item": "lc_esbi_plate", "count": [ 1, 2 ], "prob": 45 },
+      { "item": "heavy_steel_ballistic_plate", "prob": 30 },
+      { "item": "esapi_plate", "prob": 30 },
+      { "item": "esbi_plate", "prob": 30 }
     ]
   },
   {
