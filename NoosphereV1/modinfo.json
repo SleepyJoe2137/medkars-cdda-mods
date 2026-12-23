@@ -4,7 +4,7 @@
     "id": "noosphere_v1",
     "name": "Noosphere: Anomaly Fields & Artifacts",
     "authors": [ "Medkar" ],
-    "description": "Adds S.T.A.L.K.E.R.-inspired anomaly fields (Thermal, Chemical, Electrical, Radioactive, Gravitational) where vanilla-balanced nether artifacts materialize when probed with a Hub 01 Artifact Detector, conductive bolt-throwing to discharge hazards, portal-storm artifact respawning, a new Hub 01 questline, and the modular Hub 01 Hazardous Excursion Suit.",
+    "description": "S.T.A.L.K.E.R.-inspired anomaly fields, artifact hunting, and Hub 01 field gear for Cataclysm.  The Readme covers how anomaly probing, containment canisters, and the Hub 01 analyzer work, so check it if you want the full breakdown.",
     "category": "content",
     "dependencies": [ "dda" ]
   }

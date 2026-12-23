@@ -589,5 +589,119 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_type",
+    "id": "eff_noosphere_canister_shield",
+    "max_duration": "1 seconds"
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_CANISTER_SHIELD_TICK",
+    "effect": []
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_SEAL_ARTIFACT_STASIS",
+    "effect": [
+      {
+        "if": { "not": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" } },
+        "then": [
+          { "u_message": "You don't have any anomaly field artifacts to seal in stasis.", "type": "info" }
+        ],
+        "else": [
+          { "math": [ "u_noosphere_seal_ok = 0" ] },
+          { "math": [ "u_noo_seal_perma = 0" ] },
+          { "math": [ "u_noo_seal_type = 5" ] },
+          {
+            "u_run_inv_eocs": "manual",
+            "title": "Select an artifact to seal in stasis:",
+            "search_data": [ { "flags": [ "NOOSPHERE_ARTIFACT" ] } ],
+            "true_eocs": [
+              {
+                "id": "EOC_NOOSPHERE_SEAL_CONSUME",
+                "effect": [
+                  { "if": { "npc_has_flag": "NOOSPHERE_TYPE_THERMAL" }, "then": { "math": [ "u_noo_seal_type = 1" ] } },
+                  { "if": { "npc_has_flag": "NOOSPHERE_TYPE_CHEMICAL" }, "then": { "math": [ "u_noo_seal_type = 2" ] } },
+                  { "if": { "npc_has_flag": "NOOSPHERE_TYPE_ELECTRO" }, "then": { "math": [ "u_noo_seal_type = 3" ] } },
+                  { "if": { "npc_has_flag": "NOOSPHERE_TYPE_RAD" }, "then": { "math": [ "u_noo_seal_type = 4" ] } },
+                  { "if": { "npc_has_flag": "NOOSPHERE_TYPE_GRAV" }, "then": { "math": [ "u_noo_seal_type = 5" ] } },
+                  { "if": { "npc_has_flag": "NOOSPHERE_UNSEALED_ONCE" }, "then": { "math": [ "u_noo_seal_perma = 1" ] } },
+                  "npc_die",
+                  { "math": [ "u_noosphere_seal_ok = 1" ] }
+                ]
+              }
+            ]
+          },
+          {
+            "if": { "math": [ "u_noosphere_seal_ok == 1" ] },
+            "then": [
+              { "transform_item": "noosphere_artifact_container_sealed" },
+              { "math": [ "n_noo_sealed_type = u_noo_seal_type" ] },
+              {
+                "if": { "math": [ "u_noo_seal_perma == 1" ] },
+                "then": [
+                  { "npc_set_flag": "NOOSPHERE_PERMA_SEALED" },
+                  { "u_message": "You drop the specimen into the stasis chamber and throw the latches.  Because it was already unsealed or analyzed, the stasis lock engages permanently for Hub 01 turn-in.", "type": "good" }
+                ],
+                "else": [
+                  { "u_message": "You drop the specimen into the stasis chamber and throw the latches.  The canister seals with a dull clunk, cutting off all resonance and anomalous effects.  You can still unseal it later at Hub 01 to test it.", "type": "good" }
+                ]
+              },
+              { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 50 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_UNSEAL_ARTIFACT_STASIS",
+    "effect": [
+      {
+        "if": { "npc_has_flag": "NOOSPHERE_PERMA_SEALED" },
+        "then": [
+          { "u_message": "This canister's stasis lock is permanently engaged.  Turn it in at the Hub 01 intercom to recover the empty canister.", "type": "warning" }
+        ],
+        "else": [
+          { "u_location_variable": { "context_val": "unseal_loc" } },
+          {
+            "if": { "math": [ "n_noo_sealed_type == 1" ] },
+            "then": { "map_spawn_item": "noosphere_artifact_drop_thermal", "use_item_group": true, "loc": { "context_val": "unseal_loc" } },
+            "else": {
+              "if": { "math": [ "n_noo_sealed_type == 2" ] },
+              "then": { "map_spawn_item": "noosphere_artifact_drop_chemical", "use_item_group": true, "loc": { "context_val": "unseal_loc" } },
+              "else": {
+                "if": { "math": [ "n_noo_sealed_type == 3" ] },
+                "then": { "map_spawn_item": "noosphere_artifact_drop_electro", "use_item_group": true, "loc": { "context_val": "unseal_loc" } },
+                "else": {
+                  "if": { "math": [ "n_noo_sealed_type == 4" ] },
+                  "then": { "map_spawn_item": "noosphere_artifact_drop_rad", "use_item_group": true, "loc": { "context_val": "unseal_loc" } },
+                  "else": { "map_spawn_item": "noosphere_artifact_drop_grav", "use_item_group": true, "loc": { "context_val": "unseal_loc" } }
+                }
+              }
+            }
+          },
+          {
+            "u_map_run_item_eocs": "all",
+            "loc": { "context_val": "unseal_loc" },
+            "min_radius": 0,
+            "max_radius": 0,
+            "search_data": [ { "flags": [ "NOOSPHERE_ARTIFACT" ] } ],
+            "true_eocs": [
+              {
+                "id": "EOC_NOOSPHERE_MARK_UNSEALED",
+                "effect": [ { "npc_set_flag": "NOOSPHERE_UNSEALED_ONCE" } ]
+              }
+            ]
+          },
+          { "transform_item": "noosphere_artifact_container" },
+          { "math": [ "n_noo_sealed_type = 0" ] },
+          { "sound_effect": "elec_crackle_med", "id": "bionics", "volume": 50 },
+          { "u_message": "The stasis latches hiss open and the artifact drops to your feet.  Re-sealing it now will lock the canister permanently for Hub 01 turn-in.", "type": "info" }
+        ]
+      }
+    ]
   }
 ]

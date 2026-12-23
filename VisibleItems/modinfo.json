@@ -6,7 +6,7 @@
     "authors": [
       "Medkar"
     ],
-    "description": "Makes helmet-mounted NVGs, standalone NVG/IR/AR headgear, and firearms carried on rifle slings, single-point slings, back holsters, and load-bearing vest slings visibly render on characters in the UltiCa tileset.",
+    "description": "Renders helmet-mounted night vision goggles, standalone optical headgear, and slung or holstered firearms directly on your character sprite in the UltiCa tileset.",
     "category": "graphical",
     "dependencies": [
       "dda"

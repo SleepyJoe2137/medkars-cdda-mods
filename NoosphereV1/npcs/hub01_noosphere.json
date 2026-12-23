@@ -12,6 +12,7 @@
         { "item": "esapi_plate", "prob": 35 },
         { "item": "esbi_plate", "prob": 35 },
         { "item": "noosphere_internal_air_tank", "prob": 100, "count": [ 1, 2 ] },
+        { "item": "noosphere_artifact_container", "prob": 100, "count": [ 1, 2 ] },
         { "item": "noosphere_bolt_pouch", "prob": 100 },
         { "item": "noosphere_throwing_bolt", "prob": 100, "charges": [ 10, 20 ] }
       ]
@@ -68,6 +69,17 @@
         "condition": { "and": [ { "u_has_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" }, { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" } ] },
         "effect": [
           { "run_eocs": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT" },
+          { "u_spawn_item": "RobofacCoin", "count": 4 },
+          { "finish_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1", "success": true }
+        ],
+        "topic": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1_COMPLETE"
+      },
+      {
+        "text": "I recovered an artifact in a sealed stasis canister.  [Hand over sealed canister.]",
+        "condition": { "and": [ { "u_has_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1" }, { "u_has_item": "noosphere_artifact_container_sealed" } ] },
+        "effect": [
+          { "u_consume_item": "noosphere_artifact_container_sealed", "count": 1, "popup": true },
+          { "u_spawn_item": "noosphere_artifact_container", "count": 1 },
           { "u_spawn_item": "RobofacCoin", "count": 4 },
           { "finish_mission": "MISSION_ROBOFAC_INTERCOM_NOOSPHERE_1", "success": true }
         ],
@@ -168,7 +180,7 @@
     "type": "talk_topic",
     "responses": [
       {
-        "text": "I'd like to request a set of armor.",
+        "text": "I'd like to requisition equipment.",
         "condition": { "math": [ "!has_var(u_dialogue_hub_rnd_u_project_ongoing)" ] },
         "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST"
       },
@@ -179,8 +191,30 @@
       },
       {
         "text": "I have anomalous artifacts to turn in.",
-        "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+        "condition": {
+          "or": [
+            { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+            { "u_has_item": "noosphere_artifact_container_sealed" }
+          ]
+        },
         "topic": "TALK_ROBOFAC_INTERCOM_SELL_NOOSPHERE_ARTIFACTS"
+      },
+      {
+        "text": "[2 HGC] Submit an artifact for telemetry analysis.",
+        "condition": {
+          "and": [
+            { "u_has_items": { "item": "RobofacCoin", "count": 2 } },
+            {
+              "or": [
+                { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
+                { "u_has_item_category": "artifacts" },
+                { "math": [ "u_artifact_resonance() > 0" ] }
+              ]
+            }
+          ]
+        },
+        "effect": [ { "run_eocs": "EOC_NOOSPHERE_ANALYZE_ARTIFACT_START" } ],
+        "topic": "TALK_DONE"
       }
     ]
   },
@@ -209,6 +243,15 @@
           { "u_spawn_item": "noosphere_hub01_side_plate_basic", "count": 2 }
         ],
         "topic": "TALK_ROBOFAC_INTERCOM_PLATES_BASIC_BOUGHT"
+      },
+      {
+        "text": "[2 HGC] Purchase a Hub 01 artifact containment canister.",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 2 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 2, "popup": true },
+          { "u_spawn_item": "noosphere_artifact_container", "count": 1 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_CANISTER_BOUGHT"
       },
       {
         "text": "[4 HGC] Purchase a set of Hub 01 UHMWPE-steel ballistic plates (front, back, sides).",
@@ -248,6 +291,16 @@
         ],
         "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"
       },
+      {
+        "text": "[3 HGC] Turn in a sealed stasis canister (empty canister returned).",
+        "condition": { "u_has_item": "noosphere_artifact_container_sealed" },
+        "effect": [
+          { "u_consume_item": "noosphere_artifact_container_sealed", "count": 1, "popup": true },
+          { "u_spawn_item": "noosphere_artifact_container", "count": 1 },
+          { "u_spawn_item": "RobofacCoin", "count": 3 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"
+      },
       { "text": "Never mind.", "topic": "TALK_ROBOFAC_INTERCOM_SERVICES" }
     ]
   },
@@ -276,6 +329,14 @@
     ]
   },
   {
+    "id": "TALK_ROBOFAC_INTERCOM_CANISTER_BOUGHT",
+    "type": "talk_topic",
+    "dynamic_line": "&A lead-lined olive cylinder rolls into the transfer tray, fitted with a steel belt clip and heavy locking latches.  \"Throw the stasis latches once a specimen is inside to kill its resonance and passive effects for transport back here.\"",
+    "responses": [
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
+    ]
+  },
+  {
     "id": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD",
     "type": "talk_topic",
     "dynamic_line": "&The containment tray seals and dispenses three Hub 01 Gold Coins.  \"Logged and paid.  Check the fields again after the next storm.\"",
@@ -285,6 +346,16 @@
         "condition": { "u_has_item_with_flag": "NOOSPHERE_ARTIFACT" },
         "effect": [
           { "run_eocs": "EOC_NOOSPHERE_CONSUME_ONE_ARTIFACT" },
+          { "u_spawn_item": "RobofacCoin", "count": 3 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"
+      },
+      {
+        "text": "[3 HGC] Turn in another sealed stasis canister (empty canister returned).",
+        "condition": { "u_has_item": "noosphere_artifact_container_sealed" },
+        "effect": [
+          { "u_consume_item": "noosphere_artifact_container_sealed", "count": 1, "popup": true },
+          { "u_spawn_item": "noosphere_artifact_container", "count": 1 },
           { "u_spawn_item": "RobofacCoin", "count": 3 }
         ],
         "topic": "TALK_ROBOFAC_INTERCOM_ARTIFACT_SOLD"

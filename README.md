@@ -10,7 +10,7 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 
 | Mod | Latest Release | Direct Download | Target | 
 | :--- | :--- | :--- | :--- | 
-| **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.0.0) | [`NoosphereV1-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.0.0/NoosphereV1-v1.0.0.zip) | C:DDA Experimental + UltiCa |
+| **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.2.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.2.0) | [`NoosphereV1-v1.2.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.2.0/NoosphereV1-v1.2.0.zip) | C:DDA Experimental + UltiCa |
 | **Visible Items** | [`visible-items-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/visible-items-v1.0.0) | [`VisibleItems-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/visible-items-v1.0.0/VisibleItems-v1.0.0.zip) | C:DDA Experimental + UltiCa |
 | **Hub 01 Hardshell** | [`hubhardshell-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/hubhardshell-v1.0.0) | [`hubhardshell-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/hubhardshell-v1.0.0/hubhardshell-v1.0.0.zip) | C:DDA Experimental + UltiCa |
 
@@ -28,18 +28,22 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 
 ## 1. Noosphere: Anomaly Fields & Artifacts
 
+Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA without breaking away from vanilla worldbuilding or balance. Out in the wilderness you will run into organic anomaly scars with hidden trigger radii, ambient hazards (heat, toxic gas, radiation, static sparks, heavy gravity), and out-of-phase nether artifacts that only materialize when you walk close with a Hub 01 detector.
 
-Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA without breaking away from vanilla C:DDA worldbuilding or balance. Out in the wilderness you'll run into rotating, organic anomaly scars with hidden trigger radii, ambient hazards (heat, toxic gas, radiation, static sparks, heavy gravity), and out-of-phase nether artifacts that only materialize when you get close with a Hub 01 detector.
+Tossing conductive metal objects (like Hub 01's steel throwing bolts) pops an anomaly and opens a 6 to 9 second crossing window. After completing one contract for Hub 01 you can take *Anomalous Field Sampling* to get the detector, and portal storms re-seed cleared fields. Artifacts turn in to Hub 01 for 3 HGC each, and you can buy belt-clippable containment canisters (2 HGC) to seal a specimen in stasis and shut off its resonance and passive effects on the walk back. Untested field specimens can be unsealed once so you can run them through the analyzer before deciding whether to keep them or re-seal them permanently for turn-in.
 
-- **Anomaly Fields & Bolt Probing**: Thermal, Chemical/Caustic, Electrical, Radioactive, Gravitational, and rare mixed scars. Each pocket rolls a hidden `0–2` tile trigger radius with identical tells; conductive metal objects (`CONDUCTIVE`, like steel throwing bolts) discharge the exact same radius for a brief crossing window.
-- **Artifacts & Portal Storm Respawns**: Tied into CDDA's procedural `relic_procgen_data` system with themed pools, and vanilla resonance. Turn them in to the Hub 01 intercom for **3 Hubcoin**. Portal storms re-seed cleared fields.
-- **Hub 01 Hazardous Excursion Suit**: Modular environmental suit (`10 Hubcoin`) with a 3-well multimag (heavy tool battery, `gasfilter_med` PAPR canister, and hand-pump-refillable compressed air tank), climate control, `GAS_PROOF` / `ELECTRIC_IMMUNE` / `RAD_PROOF` when sealed, Hub 01 modular armor slots plus refit limb plates, a flashlight rail, and `VisibleItems` NVG support.
-- **Hub 01 Cast & Starting Options**: Includes the *Anomalous Field Sampling* contract, a pitched campfire camp of Artifact Hunters outside Hub 01, rotating off-duty hunters in the Ancilla Bar, Quartermaster **Arthur "Artie" Kowalski**'s Western surplus vendor outside Hub 01, the 8-point **Artifact Hunter** profession, and the **Hub 01 Perimeter** starting scenario. Includes an in-game tutorial when speaking with the various artifact hunters around Hub 01.
+There is also a Hub 01 artifact analyzer in the reception room beside the intercom vestibule (also reachable through the intercom). For 2 HGC it runs a differential scan, logs exact resonance and every positive or negative stat change it causes, and prints a physical thermal telemetry slip you can keep and re-read.
+
+For gear, Hub 01 sells the Hazardous Excursion Suit (10 HGC) with a 4.4 mm layered Kevlar torso, 3.0 mm limbs, integrated ballistic helmet, front/back/side ballistic plate pockets, climate control, PAPR and refillable SCBA modes, a flashlight rail, and `VisibleItems` NVG support. Matching polymer-steel (2 HGC) and post-tower UHMWPE-steel (4 HGC) plate sets are sold under the same requisition menu. Outside Hub 01 you will find campfire artifact hunters, rotating off-duty and hireable hunters in the Ancilla Bar, and Quartermaster Arthur "Artie" Kowalski's Western surplus shack, along with the 8-point Artifact Hunter profession and Hub 01 Perimeter start.
+
+Read the full breakdown in [NoosphereV1/README.md](NoosphereV1/README.md).
 
 <img width="1258" height="939" alt="obraz" src="https://github.com/user-attachments/assets/37773afe-3915-4995-8056-a78417f6db27" />
 
 ![Caustic anomaly mire](docs/noosphere/caustic_mire.jpg)
 ![Poly-anomalous scar](docs/noosphere/poly_anomalous_scar.jpg)
+![Hub 01 artifact analyzer](docs/noosphere/artifact_analyzer.png)
+![Telemetry slip readout](docs/noosphere/telemetry_slip.png)
 ![Artie Kowalski's surplus shack](docs/noosphere/artie_shack.png)
 ![Starter Artifact Hunter campfire camp](docs/noosphere/hunter_camp.jpg)
 ![Off-duty Artifact Hunter in the Ancilla Bar](docs/noosphere/ancilla_bar_hunter.png)
@@ -51,30 +55,13 @@ Brings S.T.A.L.K.E.R.-style anomaly fields and artifact hunting into C:DDA witho
 
 ## 2. Visible Items
 
+In vanilla Cataclysm, helmet-mounted night vision goggles and slung rifles vanish into your inventory instead of showing up on your character. Visible Items adds zero-weight, zero-encumbrance UltiCa sprite overlays synced automatically via EOCs so your gear actually shows up on your character when equipped, stowed, or switched on.
 
-Makes night vision goggles, infrared/AR headgear, and slung firearms visibly render on your character in **UltiCa** via lightweight, zero-weight `AURA`-layer visual overlays synced automatically by Effect-On-Condition (`EOC`) rules.
+Helmet-mounted NVGs (`military_nvg`, `advanced_gpnvg`, and `enhanced_nvg`) render flipped up on the helmet when off and lowered over the eyes when active across vanilla helmets (`helmet_army`, `tac_helmet`, `tac_fullhelmet`, `flight_helmet`, `airsoft_helmet`, `helmet_motor_modified`), combat exoskeletons, the Hub 01 hardshell (`robofac_hardshell_armor`), and the Hub 01 excursion suit (`noosphere_skat9_suit`). Standalone optical and AR rigs (`goggles_nv`, `goggles_ir`, `military_vis_aug_system`, and the Hub 01 head rigs) also get item icons and separate off/active worn sprites.
 
-### NVGs & Optical Headgear
-- **Helmet-Mounted NVGs (Raised vs. Active)**:
-  - `military_nvg` (Night Vision Goggles)
-  - `advanced_gpnvg` (Panoramic NVGs)
-  - `enhanced_nvg` (Enhanced NVGs)
-  - Supported on vanilla `helmet_army`, `tac_helmet`, `tac_fullhelmet`, `flight_helmet`, `airsoft_helmet`, `helmet_motor_modified`, `combat_exoskeleton_light/medium/heavy`, and **`robofac_hardshell_armor`** (from *Hub 01 Hardshell*), plus **`noosphere_skat9_suit`** (from *Noosphere: Anomaly Fields & Artifacts*).
-- **Standalone Headgear (Off vs. Active + Item Icons)**:
-  - `goggles_nv` / `goggles_nv_on`
-  - `goggles_ir` / `goggles_ir_on`
-  - `military_vis_aug_system` / `military_vis_aug_system_on`
-  - `robofac_head_rig` / `robofac_head_rig_nv`
-  - `robofac_head_rig_ar` / `robofac_head_rig_ar_on`
 <img width="1152" height="1440" alt="obraz" src="https://github.com/user-attachments/assets/5248d2ab-652a-4cc3-a0f2-452155d664e4" />
 
-
-
-### Slung Firearms (327 Vanilla Weapons, 20 Archetypes)
-
-[Visible Items - Slung Firearms]
-
-Automatically renders weapons stowed in **back slings/holsters** (`shoulder_strap`, `back_holster`), **front/single-point slings** (`shoulder_strap_front`, `single_sling`), and **load-bearing vest slings** (`load_bearing_vest_sling`, `heavy_load_bearing_vest_sling`, `heavy_load_bearing_vest_breacher`, `survivor_vest`) across 20 visual archetypes (including Black/FDE ARs, AKs, battle rifles, sniper rifles, LMGs, shotguns, SMGs, grenade launchers, rocket launchers, flamethrowers, sci-fi energy weapons, and compact PDWs).
+Firearms carried on back slings/holsters (`shoulder_strap`, `back_holster`), front/single-point slings (`shoulder_strap_front`, `single_sling`), or vest slings (`load_bearing_vest_sling`, `heavy_load_bearing_vest_sling`, `heavy_load_bearing_vest_breacher`, `survivor_vest`) render across 327 vanilla weapons grouped into 20 visual archetypes (black and FDE ARs, AKs, battle rifles, sniper rifles, LMGs, shotguns, SMGs, PDWs, grenade launchers, rocket launchers, flamethrowers, and energy weapons).
 
 Read the full breakdown in [VisibleItems/README.md](VisibleItems/README.md).
 
@@ -104,7 +91,7 @@ Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
 - **Target Version**: Cataclysm: Dark Days Ahead **Experimental** (modern `ITEM` + `subtypes` and `effect_on_condition` schema).
 - **Tileset**: Requires **UltiCa (`UltimateCataclysm`)** (`mod_tileset` compatibility).
-- **Cross-Mod Integration**: Running **Visible Items** alongside **Noosphere** and/or **Hub 01 Hardshell** allows `military_nvg`, `advanced_gpnvg`, and `enhanced_nvg` mounted on both the **SKAT-9 excursion suit** and the **Hub 01 hardshell armor** to render in raised and lowered states. **Noosphere** includes its own standalone port of the camouflage netting cloak (`noosphere_cloak_camonet`), so `hubhardshell` is not required to run it.
+- **Cross-Mod Integration**: Running **Visible Items** alongside **Noosphere** and/or **Hub 01 Hardshell** allows `military_nvg`, `advanced_gpnvg`, and `enhanced_nvg` mounted on both the **Hub 01 excursion suit** and the **Hub 01 hardshell armor** to render in raised and lowered states. **Noosphere** includes its own standalone port of the camouflage netting cloak (`noosphere_cloak_camonet`), so `hubhardshell` is not required to run it.
 
 ---
 

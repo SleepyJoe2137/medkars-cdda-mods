@@ -1,0 +1,287 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_noosphere_artifact_analyzer",
+    "name": "Hub 01 artifact analyzer",
+    "description": "A squat, shielded Hub 01 telemetry rig bolted in the reception room beside the intercom vestibule, fitted with a lead-glass specimen chamber, magnetic coils, and a green CRT readout.  Insert 2 Hub 01 Gold Coins to run a differential biometric and resonance scan on a carried artifact.",
+    "symbol": "&",
+    "color": "light_green",
+    "move_cost_mod": -1,
+    "required_str": -1,
+    "looks_like": "f_console",
+    "flags": [ "NOITEM", "TRANSPARENT", "FREE_TO_EXAMINE" ],
+    "examine_action": {
+      "type": "effect_on_condition",
+      "effect_on_conditions": [ "EOC_NOOSPHERE_ANALYZER_CONSOLE" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "noosphere_artifact_analyzer_chunk",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "rows": [ "A" ],
+      "furniture": { "A": "f_noosphere_artifact_analyzer" }
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "noosphere_place_artifact_analyzer",
+    "object": {
+      "place_nested": [
+        { "chunks": [ "noosphere_artifact_analyzer_chunk" ], "x": 12, "y": 7 }
+      ]
+    }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZER_SPAWN",
+    "recurrence": "6 hours",
+    "global": true,
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_analyzer_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_entrance" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_artifact_analyzer", "om_terrain": "robofachq_surface_entrance" },
+      { "math": [ "noosphere_analyzer_placed = 1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZER_ON_APPROACH",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_enters_omt",
+    "condition": {
+      "and": [
+        { "math": [ "noosphere_analyzer_placed != 1" ] },
+        { "math": [ "robofac_destroyed != 1" ] },
+        { "u_near_om_location": "robofachq_surface_road1", "range": 180 },
+        { "not": { "u_at_om_location": "robofachq_surface_entrance" } }
+      ]
+    },
+    "effect": [
+      { "mapgen_update": "noosphere_place_artifact_analyzer", "om_terrain": "robofachq_surface_entrance" },
+      { "math": [ "noosphere_analyzer_placed = 1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZER_CONSOLE",
+    "effect": [
+      {
+        "run_eoc_selector": [ "EOC_NOOSPHERE_ANALYZE_ARTIFACT_START" ],
+        "allow_cancel": true,
+        "title": "Hub 01 Artifact Telemetry Rig",
+        "names": [ "[2 HGC] Run differential artifact scan" ],
+        "keys": [ "1" ],
+        "descriptions": [
+          "Measures exact resonance, active charge capacity, and all readable positive & negative stat deltas, and prints a physical report slip."
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZE_ARTIFACT_START",
+    "effect": [
+      {
+        "if": { "math": [ "u_noo_scan_busy == 1" ] },
+        "then": [ { "u_message": "A telemetry scan is already in progress.", "type": "warning" } ],
+        "else": [
+          {
+            "if": { "not": { "u_has_items": { "item": "RobofacCoin", "count": 2 } } },
+            "then": [ { "u_message": "Artifact analysis requires 2 Hub 01 Gold Coins.", "type": "warning" } ],
+            "else": [
+              {
+                "u_run_inv_eocs": "manual",
+                "title": "Select an artifact to analyze (2 HGC):",
+                "search_data": [
+                  { "flags": [ "NOOSPHERE_ARTIFACT" ] },
+                  { "category": "artifacts" },
+                  { "condition": { "math": [ "n_artifact_resonance() > 0" ] } }
+                ],
+                "true_eocs": [ "EOC_NOOSPHERE_ANALYZE_PICKED" ],
+                "false_eocs": [
+                  {
+                    "id": "EOC_NOOSPHERE_ANALYZE_NONE",
+                    "effect": [ { "u_message": "You have no artifacts in your inventory to analyze.", "type": "info" } ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZE_PICKED",
+    "effect": [
+      { "u_consume_item": "RobofacCoin", "count": 2, "popup": true },
+      { "npc_set_flag": "NOOSPHERE_UNSEALED_ONCE" },
+      { "math": [ "u_noo_scan_busy = 1" ] },
+      { "math": [ "u_noo_scan_res = n_artifact_resonance()" ] },
+      { "set_string_var": "<npc_name>", "parse_tags": true, "target_var": { "u_val": "noo_scan_name" } },
+      { "math": [ "u_noo_w_str = u_val('strength')" ] },
+      { "math": [ "u_noo_w_dex = u_val('dexterity')" ] },
+      { "math": [ "u_noo_w_int = u_val('intelligence')" ] },
+      { "math": [ "u_noo_w_per = u_val('perception')" ] },
+      { "math": [ "u_noo_w_spd = u_speed()" ] },
+      { "math": [ "u_noo_w_aspd = u_attack_speed()" ] },
+      { "math": [ "u_noo_w_hp = u_hp_max('torso')" ] },
+      { "math": [ "u_noo_w_stam = u_val('stamina_max')" ] },
+      { "math": [ "u_noo_w_dodge = u_val('dodge')" ] },
+      { "math": [ "u_noo_w_foc = u_val('focus_effective')" ] },
+      { "math": [ "u_noo_w_cch = u_climate_control_str_heat()" ] },
+      { "math": [ "u_noo_w_ccc = u_climate_control_str_chill()" ] },
+      { "math": [ "u_noo_w_bash = u_armor('bash', 'torso')" ] },
+      { "math": [ "u_noo_w_cut = u_armor('cut', 'torso')" ] },
+      { "math": [ "u_noo_w_heat = u_armor('heat', 'torso')" ] },
+      { "math": [ "u_noo_w_acid = u_armor('acid', 'torso')" ] },
+      { "math": [ "u_noo_w_elec = u_armor('electric', 'torso')" ] },
+      { "u_location_variable": { "u_val": "noo_scan_tray_loc" } },
+      { "npc_teleport": { "u_val": "noo_scan_tray_loc" }, "force": true },
+      { "u_message": "You place the specimen in the telemetry chamber.  Coils hum as baseline comparison runs...", "type": "info" },
+      { "run_eocs": "EOC_NOOSPHERE_ANALYZE_PHASE2", "time_in_future": "1 seconds" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_ANALYZE_PHASE2",
+    "effect": [
+      { "math": [ "u_noo_scan_busy = 0" ] },
+      { "math": [ "u_noo_d_str = u_noo_w_str - u_val('strength')" ] },
+      { "math": [ "u_noo_d_dex = u_noo_w_dex - u_val('dexterity')" ] },
+      { "math": [ "u_noo_d_int = u_noo_w_int - u_val('intelligence')" ] },
+      { "math": [ "u_noo_d_per = u_noo_w_per - u_val('perception')" ] },
+      { "math": [ "u_noo_d_spd = u_noo_w_spd - u_speed()" ] },
+      { "math": [ "u_noo_d_aspd = u_noo_w_aspd - u_attack_speed()" ] },
+      { "math": [ "u_noo_d_hp = u_noo_w_hp - u_hp_max('torso')" ] },
+      { "math": [ "u_noo_d_stam = u_noo_w_stam - u_val('stamina_max')" ] },
+      { "math": [ "u_noo_d_dodge = u_noo_w_dodge - u_val('dodge')" ] },
+      { "math": [ "u_noo_d_foc = u_noo_w_foc - u_val('focus_effective')" ] },
+      { "math": [ "u_noo_d_cch = u_noo_w_cch - u_climate_control_str_heat()" ] },
+      { "math": [ "u_noo_d_ccc = u_noo_w_ccc - u_climate_control_str_chill()" ] },
+      { "math": [ "u_noo_d_bash = u_noo_w_bash - u_armor('bash', 'torso')" ] },
+      { "math": [ "u_noo_d_cut = u_noo_w_cut - u_armor('cut', 'torso')" ] },
+      { "math": [ "u_noo_d_heat = u_noo_w_heat - u_armor('heat', 'torso')" ] },
+      { "math": [ "u_noo_d_acid = u_noo_w_acid - u_armor('acid', 'torso')" ] },
+      { "math": [ "u_noo_d_elec = u_noo_w_elec - u_armor('electric', 'torso')" ] },
+      { "set_string_var": "", "target_var": { "u_val": "noo_pos" } },
+      { "set_string_var": "", "target_var": { "u_val": "noo_neg" } },
+      { "math": [ "u_noo_pos_cnt = 0" ] },
+      { "math": [ "u_noo_neg_cnt = 0" ] },
+
+      { "if": { "math": [ "u_noo_d_str > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Strength: +<u_val:noo_d_str>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_str < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Strength: <u_val:noo_d_str>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_dex > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Dexterity: +<u_val:noo_d_dex>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_dex < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Dexterity: <u_val:noo_d_dex>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_int > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Intelligence: +<u_val:noo_d_int>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_int < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Intelligence: <u_val:noo_d_int>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_per > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Perception: +<u_val:noo_d_per>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_per < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Perception: <u_val:noo_d_per>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_spd > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Speed: +<u_val:noo_d_spd>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_spd < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Speed: <u_val:noo_d_spd>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_aspd < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Attack speed: <u_val:noo_d_aspd> moves (faster)", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_aspd > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Attack speed: +<u_val:noo_d_aspd> moves (slower)", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_hp > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Max HP (torso): +<u_val:noo_d_hp>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_hp < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Max HP (torso): <u_val:noo_d_hp>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_stam > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Max Stamina: +<u_val:noo_d_stam>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_stam < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Max Stamina: <u_val:noo_d_stam>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_dodge > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Dodge: +<u_val:noo_d_dodge>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_dodge < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Dodge: <u_val:noo_d_dodge>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_foc > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Focus: +<u_val:noo_d_foc>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_foc < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Focus: <u_val:noo_d_foc>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_cch > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Heat protection (CC): +<u_val:noo_d_cch>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_cch < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Heat protection (CC): <u_val:noo_d_cch>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_ccc > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Chill protection (CC): +<u_val:noo_d_ccc>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_ccc < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Chill protection (CC): <u_val:noo_d_ccc>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_bash > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Bash armor (torso): +<u_val:noo_d_bash>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_bash < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Bash armor (torso): <u_val:noo_d_bash>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_cut > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Cut armor (torso): +<u_val:noo_d_cut>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_cut < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Cut armor (torso): <u_val:noo_d_cut>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_heat > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Heat armor (torso): +<u_val:noo_d_heat>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_heat < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Heat armor (torso): <u_val:noo_d_heat>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_acid > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Acid armor (torso): +<u_val:noo_d_acid>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_acid < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Acid armor (torso): <u_val:noo_d_acid>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_elec > 0" ] }, "then": [ { "set_string_var": "<u_val:noo_pos>\n  + Electric armor (torso): +<u_val:noo_d_elec>", "parse_tags": true, "target_var": { "u_val": "noo_pos" } }, { "math": [ "u_noo_pos_cnt++" ] } ] },
+      { "if": { "math": [ "u_noo_d_elec < 0" ] }, "then": [ { "set_string_var": "<u_val:noo_neg>\n  - Electric armor (torso): <u_val:noo_d_elec>", "parse_tags": true, "target_var": { "u_val": "noo_neg" } }, { "math": [ "u_noo_neg_cnt++" ] } ] },
+
+      { "if": { "math": [ "u_noo_pos_cnt == 0" ] }, "then": { "set_string_var": "\n  None registered.", "target_var": { "u_val": "noo_pos" } } },
+      { "if": { "math": [ "u_noo_neg_cnt == 0" ] }, "then": { "set_string_var": "\n  None registered.", "target_var": { "u_val": "noo_neg" } } },
+
+      {
+        "if": { "math": [ "u_noo_scan_res == 0" ] },
+        "then": { "set_string_var": "Nominal / 0 — Inert or net-adverse emission signature", "target_var": { "u_val": "noo_res_tier" } },
+        "else": {
+          "if": { "math": [ "u_noo_scan_res < 2000" ] },
+          "then": { "set_string_var": "Low — Below acute threshold; cumulative with other carried specimens", "target_var": { "u_val": "noo_res_tier" } },
+          "else": {
+            "if": { "math": [ "u_noo_scan_res < 4500" ] },
+            "then": { "set_string_var": "Elevated (Class I) — Nausea, perceptual distortion, somatic pain", "target_var": { "u_val": "noo_res_tier" } },
+            "else": {
+              "if": { "math": [ "u_noo_scan_res < 7500" ] },
+              "then": { "set_string_var": "Hazardous (Class II) — Ionizing spikes, micro-displacements, acoustic snaps", "target_var": { "u_val": "noo_res_tier" } },
+              "else": {
+                "if": { "math": [ "u_noo_scan_res < 12500" ] },
+                "then": { "set_string_var": "Severe (Class III) — Acute pain, penetrating radiation, unstable translocation", "target_var": { "u_val": "noo_res_tier" } },
+                "else": { "set_string_var": "Critical (Class IV) — Severe dimensional breach risk; containment mandatory", "target_var": { "u_val": "noo_res_tier" } }
+              }
+            }
+          }
+        }
+      },
+
+      {
+        "set_string_var": "Biometric, kinetic, thermal, and armor-attenuation channels logged above.  Active discharge triggers and legacy/Nether metabolic drift cannot be read statically; field-test unknown activations outdoors.  Retrieve specimen from the lower return tray.",
+        "target_var": { "u_val": "noo_hidden_line" }
+      },
+
+      {
+        "set_string_var": "=== HUB 01 PARATRONICS TELEMETRY SLIP ===\nSPECIMEN: <u_val:noo_scan_name>\nRESONANCE INDEX: <u_val:noo_scan_res> (<u_val:noo_res_tier>)\n\nBENEFICIAL READINGS:<u_val:noo_pos>\n\nADVERSE READINGS:<u_val:noo_neg>\n\nLAB NOTES:\n  <u_val:noo_hidden_line>",
+        "parse_tags": true,
+        "target_var": { "u_val": "noo_full_report" }
+      },
+      { "u_spawn_item": "noosphere_telemetry_printout", "count": 1 },
+      {
+        "u_run_inv_eocs": "random",
+        "search_data": [ { "id": "noosphere_telemetry_printout", "excluded_flags": [ "NOOSPHERE_WRITTEN_PRINTOUT" ] } ],
+        "true_eocs": [ "EOC_NOOSPHERE_STAMP_PRINTOUT" ]
+      },
+      {
+        "u_message": "<u_val:noo_full_report>",
+        "popup": true,
+        "type": "info"
+      },
+      {
+        "u_message": "The analyzer feeds out a warm thermal telemetry slip and unlatches the return tray at your feet.",
+        "type": "good"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_STAMP_PRINTOUT",
+    "effect": [
+      { "set_string_var": "<u_val:noo_full_report>", "parse_tags": true, "target_var": { "npc_val": "noo_printout_text" } },
+      { "npc_set_flag": "NOOSPHERE_WRITTEN_PRINTOUT" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_READ_PRINTOUT",
+    "effect": [
+      {
+        "if": { "npc_has_flag": "NOOSPHERE_WRITTEN_PRINTOUT" },
+        "then": [ { "u_message": "<npc_val:noo_printout_text>", "popup": true, "type": "info" } ],
+        "else": [ { "u_message": "This telemetry printout is blank.", "type": "info" } ]
+      }
+    ]
+  }
+]

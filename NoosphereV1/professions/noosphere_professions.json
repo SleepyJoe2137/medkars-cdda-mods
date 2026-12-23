@@ -27,6 +27,7 @@
           { "item": "socks" },
           { "group": "noosphere_skat9_ballistic_loaded" },
           { "group": "noosphere_bolt_pouch_loaded" },
+          { "item": "noosphere_artifact_container" },
           { "item": "molle_pack" },
           { "item": "knife_combat", "container-item": "bootsheath" },
           { "item": "noosphere_artifact_detector", "ammo-item": "battery", "charges": 56 },

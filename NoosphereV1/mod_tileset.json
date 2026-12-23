@@ -138,6 +138,27 @@
           { "id": [ "overlay_male_worn_noosphere_cloak_camonet", "overlay_worn_noosphere_cloak_camonet" ], "fg": 29 },
           { "id": "overlay_female_worn_noosphere_cloak_camonet", "fg": 30 }
         ]
+      },
+      {
+        "file": "gfx/artifact_container_32x32.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "noosphere_artifact_container", "fg": 31 },
+          { "id": "noosphere_artifact_container_sealed", "fg": 32 }
+        ]
+      },
+      {
+        "file": "gfx/artifact_analyzer_32x32.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "f_noosphere_artifact_analyzer", "fg": 33 }
+        ]
       }
     ]
   }

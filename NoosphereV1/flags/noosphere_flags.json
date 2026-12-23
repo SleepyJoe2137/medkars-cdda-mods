@@ -11,5 +11,43 @@
   {
     "id": "NOOSPHERE_SPENT_CONDUCTOR",
     "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_SEALED_SAMPLE",
+    "type": "json_flag",
+    "info": "This containment canister is locked in stasis around a recovered anomaly field artifact and can be turned in at Hub 01."
+  },
+  {
+    "id": "NOOSPHERE_WRITTEN_PRINTOUT",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_UNSEALED_ONCE",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_PERMA_SEALED",
+    "type": "json_flag",
+    "info": "This stasis canister was re-sealed after its specimen was already analyzed or unsealed, locking it permanently until turned in at Hub 01."
+  },
+  {
+    "id": "NOOSPHERE_TYPE_THERMAL",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_TYPE_CHEMICAL",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_TYPE_ELECTRO",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_TYPE_RAD",
+    "type": "json_flag"
+  },
+  {
+    "id": "NOOSPHERE_TYPE_GRAV",
+    "type": "json_flag"
   }
 ]

@@ -100,5 +100,103 @@
       "msg": "You switch off the Hub 01 artifact detector.",
       "target": "noosphere_artifact_detector"
     }
+  },
+  {
+    "id": "noosphere_artifact_container",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "TOOL" ],
+    "category": "container",
+    "name": { "str": "Hub 01 artifact containment canister" },
+    "looks_like": "canteen",
+    "description": "A compact lead-and-mu-metal lined containment cylinder issued by Hub 01, fitted with heavy locking latches and a steel belt clip.  Activate it to seal a recovered anomaly field artifact in stasis, cutting off both its hazardous resonance and its passive effects for safe transport back to Hub 01.",
+    "weight": "900 g",
+    "volume": "1250 ml",
+    "longest_side": "22 cm",
+    "price": "250 USD",
+    "price_postapoc": "100 USD",
+    "material": [
+      { "type": "steel", "portion": 5 },
+      { "type": "lead", "portion": 4 },
+      { "type": "plastic", "portion": 1 }
+    ],
+    "symbol": ")",
+    "color": "green",
+    "flags": [ "BELT_CLIP", "BELTED", "PALS_MEDIUM", "STURDY", "WATER_FRIENDLY", "NO_SALVAGE" ],
+    "armor": [
+      {
+        "encumbrance": 2,
+        "coverage": 5,
+        "covers": [ "torso" ],
+        "specifically_covers": [ "torso_waist" ]
+      }
+    ],
+    "use_action": [
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Seal artifact in stasis",
+        "effect_on_conditions": [ "EOC_NOOSPHERE_SEAL_ARTIFACT_STASIS" ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_artifact_container_sealed",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "TOOL" ],
+    "category": "artifacts",
+    "name": { "str": "Hub 01 artifact canister (sealed sample)", "str_pl": "Hub 01 artifact canisters (sealed sample)" },
+    "looks_like": "noosphere_artifact_container",
+    "description": "A Hub 01 artifact containment canister holding a recovered anomaly field specimen in stasis, completely silencing its resonance and passive effects for safe transit.  Activate it to unseal a freshly collected specimen (once unsealed or analyzed, re-sealing locks it permanently for turn-in), or hand the sealed canister in at the Hub 01 intercom for your bounty and the empty canister back.",
+    "weight": "1500 g",
+    "volume": "1250 ml",
+    "longest_side": "22 cm",
+    "price": "1750 USD",
+    "price_postapoc": "250 USD",
+    "material": [
+      { "type": "steel", "portion": 5 },
+      { "type": "lead", "portion": 4 },
+      { "type": "plastic", "portion": 1 }
+    ],
+    "symbol": ")",
+    "color": "light_green",
+    "flags": [ "BELT_CLIP", "BELTED", "PALS_MEDIUM", "STURDY", "WATER_FRIENDLY", "NO_SALVAGE", "NOOSPHERE_SEALED_SAMPLE" ],
+    "armor": [
+      {
+        "encumbrance": 2,
+        "coverage": 5,
+        "covers": [ "torso" ],
+        "specifically_covers": [ "torso_waist" ]
+      }
+    ],
+    "use_action": [
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Unseal stasis canister",
+        "effect_on_conditions": [ "EOC_NOOSPHERE_UNSEAL_ARTIFACT_STASIS" ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_telemetry_printout",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "other",
+    "name": { "str": "Hub 01 artifact telemetry printout" },
+    "looks_like": "weather_report",
+    "description": "A narrow slip of thermal printer paper dispensed by a Hub 01 artifact analyzer, covered in columns of resonance figures and biometric deltas.  Activate it to read the saved report.",
+    "weight": "1 g",
+    "volume": "1 ml",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "material": [ "paper" ],
+    "symbol": ",",
+    "color": "white",
+    "flags": [ "TRADER_AVOID" ],
+    "use_action": [
+      {
+        "type": "effect_on_conditions",
+        "menu_text": "Read telemetry printout",
+        "effect_on_conditions": [ "EOC_NOOSPHERE_READ_PRINTOUT" ]
+      }
+    ]
   }
 ]

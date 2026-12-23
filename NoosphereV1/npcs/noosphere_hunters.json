@@ -372,6 +372,10 @@
         "prob": 60
       },
       {
+        "item": "noosphere_artifact_container",
+        "prob": 65
+      },
+      {
         "group": "used_ifak",
         "prob": 90
       },
@@ -544,6 +548,10 @@
         "ammo-item": "noosphere_compressed_air",
         "charges": 40,
         "prob": 50
+      },
+      {
+        "item": "noosphere_artifact_container",
+        "prob": 75
       },
       {
         "item": "hand_pump",
