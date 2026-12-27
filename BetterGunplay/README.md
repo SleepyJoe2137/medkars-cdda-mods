@@ -7,7 +7,7 @@ FIREARM STANCES AND OVERWATCH
 
 Every character automatically gets the innate Firearm Stance ability in the activation menu ([). Opening it gives you four options:
 
-1) CQB Point-Shooting - Faster snap aim and slightly better movement for clearing rooms and fighting up close, at the cost of wider dispersion at range.
+1) CQB Point-Shooting - Faster snap aim and tighter recoil for clearing rooms and fighting up close, at the cost of wider dispersion at range.
 2) Standard Ready - Balanced default readiness with no stance modifiers.
 3) Braced / Precision - Tighter dispersion and softer recoil for holding hallways or taking longer shots, at the cost of slower movement and slightly slower initial aim.
 4) Overwatch / Hold Angle - Hold your firing lane for 30 seconds. The first new hostile to step into your line of sight gets interrupted and gives you a brief snap-aim window to shoot first.

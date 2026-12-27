@@ -13,7 +13,7 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 | **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.3.2`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.3.2) | [`NoosphereV1-v1.3.2.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.3.2/NoosphereV1-v1.3.2.zip) | C:DDA Experimental + UltiCa |
 | **Visible Items** | [`visible-items-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/visible-items-v1.0.0) | [`VisibleItems-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/visible-items-v1.0.0/VisibleItems-v1.0.0.zip) | C:DDA Experimental + UltiCa |
 | **Hub 01 Hardshell** | [`hubhardshell-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/hubhardshell-v1.0.0) | [`hubhardshell-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/hubhardshell-v1.0.0/hubhardshell-v1.0.0.zip) | C:DDA Experimental + UltiCa |
-| **Better Gunplay** | [`better-gunplay-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/better-gunplay-v1.0.0) | [`BetterGunplay-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/better-gunplay-v1.0.0/BetterGunplay-v1.0.0.zip) | C:DDA Experimental |
+| **Better Gunplay** | [`better-gunplay-v1.0.1`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/better-gunplay-v1.0.1) | [`BetterGunplay-v1.0.1.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/better-gunplay-v1.0.1/BetterGunplay-v1.0.1.zip) | C:DDA Experimental |
 
 ---
 

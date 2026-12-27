@@ -106,7 +106,7 @@
         ],
         "keys": [ "c", "s", "b", "o" ],
         "descriptions": [
-          "Fast close-range snap aim and mobility (+55% aim speed, +5 speed, +25% dispersion, -8% recoil).",
+          "Fast close-range snap aim (+55% aim speed, +25% dispersion, -8% recoil).",
           "Balanced default firearm readiness with no stance modifiers.",
           "Steady long-range precision (-15% dispersion, -12% recoil, -15% aim speed, +25% move cost).",
           "Hold your current firing lane for 30s; interrupts the first new hostile entering sight and grants snap-aim."
