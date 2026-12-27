@@ -1,0 +1,106 @@
+[
+  {
+    "id": "modular_m4_carbine",
+    "copy-from": "modular_m4_carbine",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "modular_m16_auto_rifle",
+    "copy-from": "modular_m16_auto_rifle",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_m16a4",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "modular_m27_assault_rifle",
+    "copy-from": "modular_m27_assault_rifle",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "scar_l",
+    "copy-from": "scar_l",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "steyr_aug",
+    "copy-from": "steyr_aug",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "ak47",
+    "copy-from": "ak47",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "m14ebr",
+    "copy-from": "m14ebr",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "m1a",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "2 rd.", 2 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "colt_ro635",
+    "copy-from": "colt_ro635",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "bt_apc9k",
+    "copy-from": "bt_apc9k",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "modular_ar15",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "2 rd.", 2 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "uzi",
+    "copy-from": "uzi",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "hk_mp5",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "fn_p90",
+    "copy-from": "fn_p90",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "hk_mp5",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 5 ] ]
+  },
+  {
+    "id": "modular_ump",
+    "copy-from": "modular_ump",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "hk_mp5",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "2 rd.", 2 ], [ "AUTO", "auto", 4 ] ]
+  },
+  {
+    "id": "tommygun",
+    "copy-from": "tommygun",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "looks_like": "hk_mp5",
+    "modes": [ [ "DEFAULT", "semi-auto", 1 ], [ "BURST", "3 rd.", 3 ], [ "AUTO", "auto", 4 ] ]
+  }
+]

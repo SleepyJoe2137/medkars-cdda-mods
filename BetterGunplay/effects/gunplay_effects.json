@@ -1,0 +1,315 @@
+[
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_tier_trained",
+    "name": [ "Trained Shooter" ],
+    "desc": [ "Disciplined firearm training improves sight acquisition and shot placement." ],
+    "rating": "good",
+    "show_in_info": true,
+    "max_duration": "10 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "WEAPON_DISPERSION", "multiply": -0.15 },
+          { "value": "AIMING_SPEED", "multiply": 0.25 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_trained_grit",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "show_in_info": false,
+    "max_duration": "10 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_tier_desperate",
+    "name": [ "Desperate Shooter" ],
+    "desc": [ "Untrained or panicked handling causes hasty, erratic gunfire." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "10 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "WEAPON_DISPERSION", "multiply": 0.25 },
+          { "value": "RECOIL_MODIFIER", "multiply": 0.30 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_spotted_player",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "show_in_info": false,
+    "max_duration": "45 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_first_sight_delay",
+    "name": [ "Acquiring Target" ],
+    "desc": [ "Just spotted a target and still lining up the sights." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "2 seconds",
+    "resist_effects": [ "bg_eff_npc_trained_grit" ],
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          {
+            "value": "AIMING_SPEED",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? -0.15 : -0.25" ] }
+          },
+          {
+            "value": "WEAPON_DISPERSION",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? 0.25 : 0.60" ] }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_cadence_tax",
+    "name": [ "Recovering Recoil" ],
+    "desc": [ "Re-acquiring sight picture after firing." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_intensity": 3,
+    "max_effective_intensity": 3,
+    "int_add_val": 1,
+    "max_duration": "6 seconds",
+    "resist_effects": [ "bg_eff_npc_trained_grit" ],
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          {
+            "value": "AIMING_SPEED",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_cadence_tax') * ( u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? -0.04 : -0.06 )" ] }
+          },
+          {
+            "value": "WEAPON_DISPERSION",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_cadence_tax') * ( u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? 0.12 : 0.22 )" ] }
+          },
+          {
+            "value": "RECOIL_MODIFIER",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_cadence_tax') * ( u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? 0.12 : 0.20 )" ] }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_suppressed",
+    "name": [ "Suppressed" ],
+    "desc": [ "Pinned down by incoming gunfire; accuracy and reaction speed are degraded." ],
+    "reduced_desc": [ "Keeping low under incoming gunfire; training limits full panic." ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_intensity": 4,
+    "max_effective_intensity": 4,
+    "int_add_val": 1,
+    "int_decay_tick": 2,
+    "int_decay_step": -1,
+    "int_decay_remove": true,
+    "max_duration": "12 seconds",
+    "resist_effects": [ "bg_eff_npc_trained_grit" ],
+    "base_mods": {
+      "speed_mod": [ -8, -4 ]
+    },
+    "scaling_mods": {
+      "speed_mod": [ -4, -2 ]
+    },
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          {
+            "value": "WEAPON_DISPERSION",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_suppressed') * ( u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? 0.15 : 0.30 )" ] }
+          },
+          {
+            "value": "AIMING_SPEED",
+            "multiply": { "math": [ "u_effect_intensity('bg_eff_npc_suppressed') * ( u_effect_intensity('bg_eff_npc_trained_grit') > 0 ? -0.03 : -0.05 )" ] }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_cover_braced",
+    "name": [ "In Cover & Braced" ],
+    "desc": [ "Using nearby cover for bullet mitigation and steadier firearm recoil." ],
+    "rating": "good",
+    "max_duration": "60 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "RANGE_DODGE", "add": 0.25 },
+          { "value": "BONUS_DODGE", "add": 1 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.08 },
+          { "value": "WEAPON_DISPERSION", "multiply": -0.05 }
+        ],
+        "incoming_damage_mod": [
+          { "type": "bullet", "multiply": -0.20 }
+        ]
+      },
+      {
+        "condition": { "or": [ { "u_has_move_mode": "crouch" }, { "u_has_move_mode": "prone" } ] },
+        "values": [
+          { "value": "RANGE_DODGE", "add": 0.10 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_open_crouch_prone",
+    "name": [ "Low Profile (Open)" ],
+    "desc": [ "Crouching or prone in the open steadies recoil slightly, but provides no hard bullet cover." ],
+    "rating": "good",
+    "max_duration": "60 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "RANGE_DODGE", "add": 0.08 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.05 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_stance_cqb",
+    "name": [ "Stance: CQB Point-Shooting" ],
+    "desc": [ "Close-quarters point-shooting stance: fast snap aim and mobility, wider dispersion at range." ],
+    "rating": "mixed",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "AIMING_SPEED", "multiply": 0.55 },
+          { "value": "WEAPON_DISPERSION", "multiply": 0.25 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.08 },
+          { "value": "SPEED", "add": 5 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_stance_braced",
+    "name": [ "Stance: Braced / Precision" ],
+    "desc": [ "Steady precision stance: reduced dispersion and recoil, slower movement and initial aim." ],
+    "rating": "mixed",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "AIMING_SPEED", "multiply": -0.15 },
+          { "value": "WEAPON_DISPERSION", "multiply": -0.15 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.12 },
+          { "value": "MOVE_COST", "multiply": 0.25 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_overwatch",
+    "name": [ "Overwatch / Hold Angle" ],
+    "desc": [ "Watching your firing lane; triggers snap-aim advantage when a hostile enters sight." ],
+    "rating": "good",
+    "max_duration": "30 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_overwatch_snap",
+    "name": [ "Overwatch Snap-Aim" ],
+    "desc": [ "Threat stepped into your held lane: heightened aim speed and recoil control." ],
+    "rating": "good",
+    "max_duration": "3 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "AIMING_SPEED", "multiply": 1.0 },
+          { "value": "WEAPON_DISPERSION", "multiply": -0.10 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.05 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_player_suppressed",
+    "name": [ "Suppressed" ],
+    "desc": [ "Incoming gunfire in the open rattles your aim and slows your movement." ],
+    "rating": "bad",
+    "max_intensity": 3,
+    "max_effective_intensity": 3,
+    "int_add_val": 1,
+    "int_decay_tick": 2,
+    "int_decay_step": -1,
+    "int_decay_remove": true,
+    "max_duration": "6 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "WEAPON_DISPERSION", "multiply": { "math": [ "u_effect_intensity('bg_eff_player_suppressed') * 0.15" ] } },
+          { "value": "AIMING_SPEED", "multiply": { "math": [ "u_effect_intensity('bg_eff_player_suppressed') * -0.05" ] } },
+          { "value": "SPEED", "add": { "math": [ "u_effect_intensity('bg_eff_player_suppressed') * -4" ] } }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_scatter",
+    "name": [ "Evading Hazard" ],
+    "desc": [ "Scrambling away from an active explosive or battlefield hazard." ],
+    "rating": "mixed",
+    "show_in_info": true,
+    "max_duration": "4 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "SPEED", "add": 15 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_type",
+    "id": "bg_eff_npc_counter_peek",
+    "name": [ "Pre-Aiming Corner" ],
+    "desc": [ "Locked onto a contested corner or doorway, ready to snap-shoot." ],
+    "rating": "good",
+    "show_in_info": true,
+    "max_duration": "6 seconds",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [
+          { "value": "AIMING_SPEED", "multiply": 0.30 },
+          { "value": "RECOIL_MODIFIER", "multiply": -0.10 }
+        ]
+      }
+    ]
+  }
+]

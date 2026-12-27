@@ -1,0 +1,413 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_CHECK_RECURRING",
+    "eoc_type": "RECURRING",
+    "global": true,
+    "recurrence": 1,
+    "condition": "u_is_avatar",
+    "effect": [ { "run_eocs": "EOC_BG_COVER_CHECK" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_CHECK_ON_MOVE",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_moves",
+    "effect": [ { "run_eocs": "EOC_BG_COVER_CHECK" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_CHECK_ON_BEGIN",
+    "eoc_type": "EVENT",
+    "required_event": "game_begin",
+    "effect": [ { "run_eocs": "EOC_BG_COVER_CHECK" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_CHECK_ON_WIELD",
+    "eoc_type": "EVENT",
+    "required_event": "character_wields_item",
+    "condition": "u_is_avatar",
+    "effect": [
+      { "run_eocs": "EOC_BG_COVER_CHECK" },
+      { "run_eocs": "EOC_BG_COVER_CHECK", "time_in_future": 0 }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_TILE_MATCHED",
+    "effect": [ { "math": [ "u_bg_cover_detected = 1" ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_CHECK",
+    "condition": "u_is_avatar",
+    "effect": [
+      {
+        "if": { "not": { "test_eoc": "EOC_BG_IS_WIELDING_GUN" } },
+        "then": [
+          { "u_lose_effect": [ "bg_eff_cover_braced", "bg_eff_open_crouch_prone" ] }
+        ],
+        "else": [
+          { "math": [ "u_bg_cover_detected = 0" ] },
+          {
+            "if": "u_is_in_vehicle",
+            "then": [ { "math": [ "u_bg_cover_detected = 1" ] } ],
+            "else": [
+              {
+                "u_map_run_eocs": [ "EOC_BG_COVER_TILE_MATCHED" ],
+                "range": 1,
+                "store_coordinates_in": { "context_val": "loc" },
+                "stop_at_first": true,
+                "condition": {
+                  "or": [
+                    {
+                      "and": [
+                        { "not": { "map_is_passable": { "context_val": "loc" } } },
+                        { "not": { "map_terrain_id": "t_open_air", "loc": { "context_val": "loc" } } },
+                        { "not": { "map_terrain_with_flag": "LIQUID", "loc": { "context_val": "loc" } } },
+                        { "not": { "map_terrain_with_flag": "SWIMMABLE", "loc": { "context_val": "loc" } } },
+                        { "not": { "map_terrain_with_flag": "DEEP_WATER", "loc": { "context_val": "loc" } } },
+                        { "not": { "map_terrain_with_flag": "TRANSPARENT", "loc": { "context_val": "loc" } } }
+                      ]
+                    },
+                    { "map_terrain_with_flag": "WALL", "loc": { "context_val": "loc" } },
+                    { "map_terrain_with_flag": "TREE", "loc": { "context_val": "loc" } },
+                    { "map_furniture_with_flag": "SHORT", "loc": { "context_val": "loc" } },
+                    { "map_furniture_with_flag": "MOUNTABLE", "loc": { "context_val": "loc" } },
+                    { "map_furniture_with_flag": "BLOCKSDOOR", "loc": { "context_val": "loc" } }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "if": { "math": [ "u_bg_cover_detected == 1" ] },
+            "then": [
+              { "u_lose_effect": "bg_eff_open_crouch_prone" },
+              {
+                "if": {
+                  "or": [
+                    { "not": { "u_has_effect": "bg_eff_cover_braced" } },
+                    { "math": [ "u_bg_is_aiming != 1" ] }
+                  ]
+                },
+                "then": [ { "u_add_effect": "bg_eff_cover_braced", "duration": "60 seconds" } ]
+              }
+            ],
+            "else": [
+              { "u_lose_effect": "bg_eff_cover_braced" },
+              {
+                "if": { "or": [ { "u_has_move_mode": "crouch" }, { "u_has_move_mode": "prone" } ] },
+                "then": [
+                  {
+                    "if": {
+                      "or": [
+                        { "not": { "u_has_effect": "bg_eff_open_crouch_prone" } },
+                        { "math": [ "u_bg_is_aiming != 1" ] }
+                      ]
+                    },
+                    "then": [ { "u_add_effect": "bg_eff_open_crouch_prone", "duration": "60 seconds" } ]
+                  }
+                ],
+                "else": [ { "u_lose_effect": "bg_eff_open_crouch_prone" } ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_STANCE_CQB",
+    "effect": [
+      { "u_lose_effect": "bg_eff_stance_braced" },
+      { "u_add_effect": "bg_eff_stance_cqb", "duration": "PERMANENT" },
+      { "u_message": "You shift into a CQB point-shooting stance.", "type": "good" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_STANCE_STANDARD",
+    "effect": [
+      { "u_lose_effect": [ "bg_eff_stance_cqb", "bg_eff_stance_braced" ] },
+      { "u_message": "You return to a standard ready stance.", "type": "info" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_STANCE_BRACED",
+    "effect": [
+      { "u_lose_effect": "bg_eff_stance_cqb" },
+      { "u_add_effect": "bg_eff_stance_braced", "duration": "PERMANENT" },
+      { "u_message": "You brace into a steady precision stance.", "type": "good" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_TOGGLE",
+    "condition": {
+      "or": [
+        { "u_has_effect": "bg_eff_overwatch" },
+        { "test_eoc": "EOC_BG_IS_WIELDING_GUN" }
+      ]
+    },
+    "effect": [
+      {
+        "if": { "u_has_effect": "bg_eff_overwatch" },
+        "then": [
+          { "u_lose_effect": "bg_eff_overwatch" },
+          { "u_message": "You stand down from overwatch.", "type": "info" }
+        ],
+        "else": [
+          { "math": [ "bg_ow_seq += 1" ] },
+          {
+            "u_run_monster_eocs": [ "EOC_BG_OVERWATCH_STAMP_MON" ],
+            "monster_range": 24,
+            "monster_must_see": true
+          },
+          {
+            "u_run_npc_eocs": [ "EOC_BG_OVERWATCH_STAMP_NPC" ],
+            "local": true,
+            "npc_range": 24,
+            "npc_must_see": true
+          },
+          { "u_location_variable": { "u_val": "bg_overwatch_pos" } },
+          { "u_add_effect": "bg_eff_overwatch", "duration": "30 seconds" },
+          { "u_message": "Overwatch armed: holding your firing lane.", "type": "good" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_STAMP_MON",
+    "condition": { "math": [ "u_val('friendly') == 0" ] },
+    "effect": [ { "math": [ "u_bg_ow_ignored_seq = bg_ow_seq" ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_STAMP_NPC",
+    "condition": "u_hostile",
+    "effect": [ { "math": [ "u_bg_ow_ignored_seq = bg_ow_seq" ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_WATCH",
+    "eoc_type": "RECURRING",
+    "global": true,
+    "recurrence": 1,
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        { "u_has_effect": "bg_eff_overwatch" },
+        { "test_eoc": "EOC_BG_IS_WIELDING_GUN" }
+      ]
+    },
+    "effect": [
+      {
+        "u_run_monster_eocs": [ "EOC_BG_OVERWATCH_MONSTER_FOUND" ],
+        "monster_range": 22,
+        "monster_must_see": true
+      },
+      {
+        "u_run_npc_eocs": [ "EOC_BG_OVERWATCH_NPC_FOUND" ],
+        "local": true,
+        "npc_range": 22,
+        "npc_must_see": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_MONSTER_FOUND",
+    "condition": {
+      "and": [
+        { "math": [ "u_val('friendly') == 0" ] },
+        { "math": [ "u_bg_ow_ignored_seq != bg_ow_seq" ] }
+      ]
+    },
+    "effect": [
+      { "u_location_variable": { "context_val": "bg_mon_loc" } },
+      {
+        "if": { "math": [ "monsters_nearby('radius': 0, 'location': _bg_mon_loc, 'attitude': 'hostile') > 0" ] },
+        "then": [
+          { "run_eocs": "EOC_BG_OVERWATCH_TRIGGER_AVATAR", "alpha_talker": "avatar", "beta_talker": "u" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_NPC_FOUND",
+    "condition": {
+      "and": [
+        "u_hostile",
+        { "math": [ "u_bg_ow_ignored_seq != bg_ow_seq" ] }
+      ]
+    },
+    "effect": [
+      { "run_eocs": "EOC_BG_OVERWATCH_TRIGGER_AVATAR", "alpha_talker": "avatar", "beta_talker": "u" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_TRIGGER_AVATAR",
+    "condition": { "u_has_effect": "bg_eff_overwatch" },
+    "effect": [
+      { "u_lose_effect": "bg_eff_overwatch" },
+      { "npc_cast_spell": { "id": "bg_spell_overwatch_interrupt", "hit_self": true, "message": "" } },
+      { "u_cast_spell": { "id": "bg_spell_overwatch_snap_moves", "hit_self": true, "message": "" } },
+      { "u_add_effect": "bg_eff_overwatch_snap", "duration": "3 seconds" },
+      { "u_message": "Overwatch triggered!  You snap-aim onto the emerging threat!", "type": "good" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OVERWATCH_MOVE_CANCEL",
+    "eoc_type": "EVENT",
+    "required_event": "avatar_moves",
+    "condition": {
+      "and": [
+        { "u_has_effect": "bg_eff_overwatch" },
+        { "math": [ "distance('u', u_bg_overwatch_pos) >= 1" ] }
+      ]
+    },
+    "effect": [
+      { "u_lose_effect": "bg_eff_overwatch" },
+      { "u_message": "You move off position and break overwatch.", "type": "info" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_TOOK_DAMAGE",
+    "eoc_type": "EVENT",
+    "required_event": "character_takes_damage",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        "has_beta",
+        { "not": "npc_is_avatar" },
+        { "math": [ "_damage > 0" ] }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_bg_last_hit_at = time('now')" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPP_FROM_NPC_CHAR",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_character",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        "npc_is_avatar",
+        { "math": [ "_is_throw == 0" ] },
+        { "test_eoc": "EOC_BG_IS_WIELDING_GUN" }
+      ]
+    },
+    "effect": [
+      { "math": [ "_bg_anchor_supp = 0" ] },
+      { "run_eocs": "EOC_BG_PLAYER_SUPPRESSED_CHECK", "alpha_talker": "avatar", "beta_talker": "u" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPP_FROM_NPC_MON",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_monster",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        { "math": [ "_is_throw == 0" ] },
+        { "test_eoc": "EOC_BG_IS_WIELDING_GUN" }
+      ]
+    },
+    "effect": [
+      { "npc_location_variable": { "context_val": "bg_npc_shot_loc" } },
+      { "run_eocs": "EOC_BG_PLAYER_SUPP_MON_PROXIMITY", "alpha_talker": "avatar", "beta_talker": "u" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPP_MON_PROXIMITY",
+    "condition": {
+      "or": [
+        { "math": [ "distance('u', 'npc') <= 12" ] },
+        { "math": [ "distance('u', _bg_npc_shot_loc) <= 12" ] }
+      ]
+    },
+    "effect": [
+      { "u_location_variable": { "context_val": "bg_tmp_avatar_loc" } },
+      { "run_eocs": "EOC_BG_PLAYER_SUPPRESSED_CHECK" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPPRESSED_CHECK",
+    "condition": {
+      "and": [
+        { "math": [ "distance('u', 'npc') <= 25" ] },
+        "u_see_npc_loc"
+      ]
+    },
+    "effect": [
+      {
+        "if": { "u_has_effect": "bg_eff_cover_braced" },
+        "then": [
+          { "u_lose_effect": "bg_eff_player_suppressed" },
+          { "math": [ "u_bg_pre_shot_hp = u_hp('ALL')" ] },
+          { "run_eocs": "EOC_BG_PLAYER_COVER_SUPP_MSG", "time_in_future": 0 }
+        ],
+        "else": [
+          { "u_add_effect": "bg_eff_player_suppressed", "duration": "4 seconds" },
+          {
+            "if": {
+              "or": [
+                { "not": { "math": [ "has_var(u_bg_open_supp_msg_cd)" ] } },
+                { "math": [ "time_since(u_bg_open_supp_msg_cd) >= time('4 s')" ] }
+              ]
+            },
+            "then": [
+              { "math": [ "u_bg_open_supp_msg_cd = time('now')" ] },
+              { "u_message": "Incoming gunfire rattles you in the open!", "type": "warning" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_COVER_SUPP_MSG",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        { "u_has_effect": "bg_eff_cover_braced" },
+        { "math": [ "has_var(u_bg_pre_shot_hp)" ] },
+        { "math": [ "u_hp('ALL') >= u_bg_pre_shot_hp" ] },
+        {
+          "or": [
+            { "not": { "math": [ "has_var(u_bg_last_hit_at)" ] } },
+            { "math": [ "time_since(u_bg_last_hit_at) > time('1 s')" ] }
+          ]
+        },
+        {
+          "or": [
+            { "not": { "math": [ "has_var(u_bg_cover_supp_msg_cd)" ] } },
+            { "math": [ "time_since(u_bg_cover_supp_msg_cd) >= time('6 s')" ] }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_bg_cover_supp_msg_cd = time('now')" ] },
+      { "u_message": "Your cover shields you from suppression.", "type": "good" }
+    ]
+  }
+]

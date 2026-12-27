@@ -1,0 +1,50 @@
+[
+  {
+    "abstract": "gun_base_handgun_manual",
+    "copy-from": "gun_base_handgun_manual",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 3 },
+    "proportional": { "sight_dispersion": 0.75 }
+  },
+  {
+    "abstract": "gun_base_handgun_semi",
+    "copy-from": "gun_base_handgun_semi",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 3 },
+    "proportional": { "sight_dispersion": 0.75 }
+  },
+  {
+    "abstract": "gun_base_rifle_manual",
+    "copy-from": "gun_base_rifle_manual",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 3 },
+    "proportional": { "sight_dispersion": 0.75 }
+  },
+  {
+    "abstract": "gun_base_rifle_semi",
+    "copy-from": "gun_base_rifle_semi",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 4 },
+    "proportional": { "sight_dispersion": 0.75 }
+  },
+  {
+    "abstract": "gun_base_shotgun_manual",
+    "copy-from": "gun_base_shotgun_manual",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 3 },
+    "proportional": { "sight_dispersion": 0.75 }
+  },
+  {
+    "abstract": "gun_base_shotgun_semi",
+    "copy-from": "gun_base_shotgun_semi",
+    "type": "ITEM",
+    "subtypes": [ "GUN" ],
+    "relative": { "handling": 4 },
+    "proportional": { "sight_dispersion": 0.75 }
+  }
+]

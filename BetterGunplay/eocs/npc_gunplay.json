@@ -1,0 +1,5819 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_HEARTBEAT",
+    "eoc_type": "RECURRING",
+    "recurrence": 1,
+    "global": true,
+    "run_for_npcs": true,
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_NPC_CLASSIFY_TIER"
+      },
+      {
+        "if": {
+          "and": [
+            "u_hostile",
+            {
+              "not": "u_friend"
+            },
+            {
+              "not": "u_following"
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_tmp_acted = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_follow_tether = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_no_flank = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_ally_push = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_calm_vs_mon = 0"
+            ]
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_HAZARD_SCATTER"
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_COMBAT_TICK",
+            "beta_talker": "avatar"
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "and": [
+                {
+                  "not": "u_hostile"
+                },
+                {
+                  "or": [
+                    "u_friend",
+                    "u_following"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_BG_ALLY_HEARTBEAT"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_CLASSIFY_TIER",
+    "condition": {
+      "or": [
+        {
+          "u_has_class": "NC_SOLDIER"
+        },
+        {
+          "u_has_class": "NC_SOLDIER_QMASTER"
+        },
+        {
+          "u_has_class": "NC_CITY_COP"
+        },
+        {
+          "u_has_class": "NC_BOUNTY_HUNTER"
+        },
+        {
+          "u_has_class": "NC_CARAVAN_GUARD"
+        },
+        {
+          "u_has_class": "NC_HUNTER"
+        },
+        {
+          "u_has_class": "NC_SCAVENGER_MERC"
+        },
+        {
+          "u_has_class": "NC_ROBOFAC_MERC_1"
+        },
+        {
+          "u_has_class": "NC_ROBOFAC_SECURITY"
+        },
+        {
+          "u_has_class": "NC_ROBOFAC_SECURITY_HEAD"
+        },
+        {
+          "u_has_class": "NPC_ROBOFAC_MERC_PAT"
+        },
+        {
+          "u_has_class": "NC_FREE_MERCH_GUARD"
+        },
+        {
+          "u_has_class": "NC_CAMPUS_GUARD"
+        },
+        {
+          "u_has_class": "NC_OG_OFFICER"
+        },
+        {
+          "u_has_class": "NC_BANDIT_LEADER"
+        },
+        {
+          "u_has_class": "NC_COWBOY"
+        },
+        {
+          "u_has_class": "NC_SCAVENGER_EX_PILOT"
+        },
+        {
+          "u_has_class": "NC_SCAVENGER_PREPPER"
+        },
+        {
+          "math": [
+            "max(u_skill('gun'), u_skill('rifle'), u_skill('pistol'), u_skill('smg'), u_skill('shotgun'), u_skill('launcher')) >= 4"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_lose_effect": "bg_eff_npc_tier_desperate"
+      },
+      {
+        "u_add_effect": "bg_eff_npc_tier_trained",
+        "duration": "10 seconds"
+      },
+      {
+        "u_add_effect": "bg_eff_npc_trained_grit",
+        "duration": "10 seconds"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_lose_effect": [
+          "bg_eff_npc_tier_trained",
+          "bg_eff_npc_trained_grit"
+        ]
+      },
+      {
+        "u_add_effect": "bg_eff_npc_tier_desperate",
+        "duration": "10 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_SIGHT_CHECK",
+    "condition": "u_see_npc",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "u_has_effect": "bg_eff_npc_spotted_player"
+          }
+        },
+        "then": [
+          {
+            "u_add_effect": "bg_eff_npc_spotted_player",
+            "duration": "45 seconds"
+          },
+          {
+            "if": {
+              "and": [
+                "u_hostile",
+                {
+                  "not": "u_friend"
+                },
+                {
+                  "not": "u_following"
+                }
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "u_has_effect": "bg_eff_npc_tier_trained"
+                },
+                "then": [
+                  {
+                    "u_add_effect": "bg_eff_npc_first_sight_delay",
+                    "duration": "1 seconds"
+                  }
+                ],
+                "else": [
+                  {
+                    "u_add_effect": "bg_eff_npc_first_sight_delay",
+                    "duration": "2 seconds"
+                  }
+                ]
+              },
+              {
+                "if": "player_see_u",
+                "then": [
+                  {
+                    "message": "<u_name> spots you and scrambles to line up a shot!",
+                    "type": "warning"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_add_effect": "bg_eff_npc_spotted_player",
+            "duration": "45 seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_INIT_RULES",
+    "effect": [
+      {
+        "clear_npc_rule": "avoid_doors"
+      },
+      {
+        "math": [
+          "n_bg_npc_door_rule_state = 0"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_INIT_RULES",
+    "effect": [
+      {
+        "set_npc_rule": "avoid_doors"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_CLEAR_AVOID_DOORS",
+    "effect": [
+      {
+        "clear_npc_rule": "avoid_doors"
+      },
+      {
+        "math": [
+          "n_bg_npc_door_rule_state = 0"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_FORCE_SPRAY_AIM",
+    "effect": [
+      {
+        "if": {
+          "math": [
+            "n_bg_npc_aim_state != 2"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_npc_aim_state = 2"
+            ]
+          },
+          {
+            "set_npc_aim_rule": "AIM_SPRAY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_UPDATE_AIM_RULE",
+    "effect": [
+      {
+        "if": {
+          "or": [
+            {
+              "npc_has_effect": "bg_eff_npc_scatter"
+            },
+            {
+              "npc_has_effect": "bg_eff_npc_counter_peek"
+            },
+            {
+              "math": [
+                "distance('u', 'npc') <= 6"
+              ]
+            },
+            {
+              "math": [
+                "n_effect_intensity('bg_eff_npc_suppressed') >= 2"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_bg_desired_aim_state = 2"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "and": [
+                {
+                  "npc_has_effect": "bg_eff_npc_tier_trained"
+                },
+                {
+                  "math": [
+                    "n_bg_npc_in_cover == 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance('u', 'npc') >= 15"
+                  ]
+                },
+                {
+                  "not": {
+                    "npc_has_effect": "bg_eff_npc_suppressed"
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_desired_aim_state = 3"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "_bg_desired_aim_state = 1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "n_bg_npc_aim_state != _bg_desired_aim_state"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_npc_aim_state = _bg_desired_aim_state"
+            ]
+          },
+          {
+            "switch": {
+              "math": [
+                "_bg_desired_aim_state"
+              ]
+            },
+            "cases": [
+              {
+                "case": 1,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_WHEN_CONVENIENT"
+                  }
+                ]
+              },
+              {
+                "case": 2,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_SPRAY"
+                  }
+                ]
+              },
+              {
+                "case": 3,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_PRECISE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_MARK_HAS_AMMO",
+    "effect": [
+      {
+        "math": [
+          "u_bg_npc_has_ammo = 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_FOUND_EXPLOSIVE",
+    "effect": [
+      {
+        "npc_location_variable": {
+          "context_val": "bg_item_loc"
+        }
+      },
+      {
+        "math": [
+          "_bg_item_dist = distance('u', _bg_item_loc)"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "math": [
+                "u_bg_tmp_danger_found == 0"
+              ]
+            },
+            {
+              "math": [
+                "_bg_item_dist < u_bg_tmp_danger_dist"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "context_val": "bg_item_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_danger_loc"
+            }
+          },
+          {
+            "math": [
+              "u_bg_tmp_danger_dist = _bg_item_dist"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_danger_found = 1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_MARK_FIELD_HAZARD",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_danger_found = 2"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_EVAL_ESCAPE_STEP",
+    "effect": [
+      {
+        "math": [
+          "_bg_diag_ok = 1"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_esc_loc.x != u_bg_tmp_npc_pos.x"
+              ]
+            },
+            {
+              "math": [
+                "_bg_esc_loc.y != u_bg_tmp_npc_pos.y"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth1"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth1.x = _bg_esc_loc.x"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth2"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth2.y = _bg_esc_loc.y"
+            ]
+          },
+          {
+            "if": {
+              "and": [
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth1"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth2"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_diag_ok = 0"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "_bg_diag_ok == 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_bg_esc_score = distance(_bg_esc_loc, u_bg_danger_loc) * 10"
+            ]
+          },
+          {
+            "copy_var": {
+              "context_val": "bg_esc_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_probe_loc"
+            }
+          },
+          {
+            "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_door_res == 0"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_esc_score += 2"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_esc_found == 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "_bg_esc_score > u_bg_tmp_esc_score"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_tmp_esc_found = 1"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_esc_score = _bg_esc_score"
+                ]
+              },
+              {
+                "copy_var": {
+                  "context_val": "bg_esc_loc"
+                },
+                "target_var": {
+                  "u_val": "bg_tmp_esc_best"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_HAZARD_SCATTER",
+    "condition": {
+      "and": [
+        {
+          "not": {
+            "u_has_effect": "stunned"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "downed"
+          }
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "math": [
+                  "has_var(u_bg_npc_scatter_step_cd)"
+                ]
+              }
+            },
+            {
+              "math": [
+                "time_since(u_bg_npc_scatter_step_cd) >= time('2 s')"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "u_val": "bg_tmp_npc_pos"
+        }
+      },
+      {
+        "math": [
+          "u_bg_tmp_danger_found = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_danger_dist = 999"
+        ]
+      },
+      {
+        "u_map_run_item_eocs": "all",
+        "loc": {
+          "u_val": "bg_tmp_npc_pos"
+        },
+        "min_radius": 0,
+        "max_radius": 8,
+        "accessible": false,
+        "search_data": [
+          {
+            "flags": "DANGEROUS"
+          },
+          {
+            "flags": "SPAWN_ACTIVE"
+          }
+        ],
+        "true_eocs": [
+          "EOC_BG_NPC_FOUND_EXPLOSIVE"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_danger_found == 0"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "math": [
+                      "has_var(u_bg_npc_scatter_cd)"
+                    ]
+                  }
+                },
+                {
+                  "math": [
+                    "time_since(u_bg_npc_scatter_cd) >= time('2 s')"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_location_variable": {
+              "u_val": "bg_tmp_danger_loc"
+            },
+            "field": "fd_fire",
+            "target_max_radius": 2,
+            "true_eocs": [
+              "EOC_BG_NPC_MARK_FIELD_HAZARD"
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_danger_found == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_location_variable": {
+                  "u_val": "bg_tmp_danger_loc"
+                },
+                "field": "fd_tear_gas",
+                "target_max_radius": 2,
+                "true_eocs": [
+                  "EOC_BG_NPC_MARK_FIELD_HAZARD"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_danger_found == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_location_variable": {
+                  "u_val": "bg_tmp_danger_loc"
+                },
+                "field": "fd_toxic_gas",
+                "target_max_radius": 2,
+                "true_eocs": [
+                  "EOC_BG_NPC_MARK_FIELD_HAZARD"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_danger_found == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_location_variable": {
+                  "u_val": "bg_tmp_danger_loc"
+                },
+                "field": "fd_acid",
+                "target_max_radius": 2,
+                "true_eocs": [
+                  "EOC_BG_NPC_MARK_FIELD_HAZARD"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_tmp_danger_found > 0"
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_danger_loc"
+            },
+            "target_var": {
+              "u_val": "bg_danger_loc"
+            }
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_danger_found == 2"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_npc_scatter_cd = time('now')"
+                ]
+              }
+            ]
+          },
+          {
+            "u_add_effect": "bg_eff_npc_scatter",
+            "duration": "4 seconds"
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_FORCE_SPRAY_AIM",
+            "alpha_talker": "avatar",
+            "beta_talker": "u"
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_tmp_danger_found == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance('u', u_bg_danger_loc) <= 6"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_tmp_danger_found == 2"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance('u', u_bg_danger_loc) <= 1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "u_location_variable": {
+                  "u_val": "bg_tmp_npc_pos"
+                }
+              },
+              {
+                "math": [
+                  "u_bg_tmp_esc_found = 0"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_esc_score = -9999"
+                ]
+              },
+              {
+                "u_map_run_eocs": [
+                  "EOC_BG_NPC_EVAL_ESCAPE_STEP"
+                ],
+                "range": 1,
+                "store_coordinates_in": {
+                  "context_val": "bg_esc_loc"
+                },
+                "stop_at_first": false,
+                "condition": {
+                  "and": [
+                    {
+                      "map_is_passable": {
+                        "context_val": "bg_esc_loc"
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_open_air",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "LIQUID",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "SWIMMABLE",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "DEEP_WATER",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_lava",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_pit",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_pit_spiked",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_pit_glass",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_field_id": "fd_fire",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_field_id": "fd_tear_gas",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_field_id": "fd_toxic_gas",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_field_id": "fd_acid",
+                        "loc": {
+                          "context_val": "bg_esc_loc"
+                        }
+                      }
+                    },
+                    {
+                      "math": [
+                        "distance('u', _bg_esc_loc) == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance(_bg_esc_loc, u_bg_danger_loc) > distance('u', u_bg_danger_loc)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "monsters_nearby('radius': 0, 'location': _bg_esc_loc, 'attitude': 'both') == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "characters_nearby('radius': 0, 'location': _bg_esc_loc) == 0"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_esc_found == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_teleport": {
+                      "u_val": "bg_tmp_esc_best"
+                    }
+                  },
+                  {
+                    "if": "u_hostile",
+                    "then": [
+                      {
+                        "u_set_guard_pos": {
+                          "u_val": "bg_tmp_esc_best"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "u_cast_spell": {
+                      "id": "bg_spell_npc_sprint_cost",
+                      "hit_self": true,
+                      "message": ""
+                    }
+                  },
+                  {
+                    "math": [
+                      "u_bg_npc_scatter_step_cd = time('now')"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_npc_move_cd = time('now')"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_acted = 1"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "u_bg_tmp_danger_found == 2"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_bg_npc_scatter_cd = time('now')"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    "player_see_u",
+                    {
+                      "or": [
+                        {
+                          "not": {
+                            "math": [
+                              "has_var(u_bg_npc_scatter_msg_cd)"
+                            ]
+                          }
+                        },
+                        {
+                          "math": [
+                            "time_since(u_bg_npc_scatter_msg_cd) >= time('4 s')"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_npc_scatter_msg_cd = time('now')"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "u_bg_tmp_danger_found == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "message": "<u_name> scrambles away from the explosive!",
+                        "type": "warning"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "message": "<u_name> backs away from the hazard!",
+                        "type": "info"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_CHECK_TILE_IS_DOORWAY",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_door_res = 0"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "map_terrain_with_flag": "DOOR",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_with_flag": "BARRICADABLE_DOOR",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_white_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_gray_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_red_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_green_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_metal_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_glass_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_bar_o",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_door_frame",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_mdoor_frame",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_window_empty",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            },
+            {
+              "map_terrain_id": "t_window_frame",
+              "loc": {
+                "u_val": "bg_tmp_probe_loc"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_tmp_door_res = 1"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_probe_loc"
+            },
+            "target_var": {
+              "context_val": "bg_probe_n"
+            }
+          },
+          {
+            "math": [
+              "_bg_probe_n.y -= 1"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_probe_loc"
+            },
+            "target_var": {
+              "context_val": "bg_probe_s"
+            }
+          },
+          {
+            "math": [
+              "_bg_probe_s.y += 1"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_probe_loc"
+            },
+            "target_var": {
+              "context_val": "bg_probe_w"
+            }
+          },
+          {
+            "math": [
+              "_bg_probe_w.x -= 1"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_probe_loc"
+            },
+            "target_var": {
+              "context_val": "bg_probe_e"
+            }
+          },
+          {
+            "math": [
+              "_bg_probe_e.x += 1"
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "map_is_passable": {
+                          "context_val": "bg_probe_n"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_is_passable": {
+                          "context_val": "bg_probe_s"
+                        }
+                      }
+                    },
+                    {
+                      "map_is_passable": {
+                        "context_val": "bg_probe_w"
+                      }
+                    },
+                    {
+                      "map_is_passable": {
+                        "context_val": "bg_probe_e"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "map_is_passable": {
+                          "context_val": "bg_probe_w"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_is_passable": {
+                          "context_val": "bg_probe_e"
+                        }
+                      }
+                    },
+                    {
+                      "map_is_passable": {
+                        "context_val": "bg_probe_n"
+                      }
+                    },
+                    {
+                      "map_is_passable": {
+                        "context_val": "bg_probe_s"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_tmp_door_res = 1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_COVER_ADJ_MATCH",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_cov_res = 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_CHECK_TILE_HAS_COVER",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_cov_res = 0"
+        ]
+      },
+      {
+        "u_map_run_eocs": [
+          "EOC_BG_COVER_ADJ_MATCH"
+        ],
+        "target_var": {
+          "u_val": "bg_tmp_probe_loc"
+        },
+        "range": 1,
+        "store_coordinates_in": {
+          "context_val": "bg_adj_loc"
+        },
+        "stop_at_first": true,
+        "condition": {
+          "and": [
+            {
+              "math": [
+                "distance(u_bg_tmp_probe_loc, _bg_adj_loc) == 1"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "not": {
+                        "map_is_passable": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_id": "t_open_air",
+                        "loc": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "LIQUID",
+                        "loc": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "SWIMMABLE",
+                        "loc": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "DEEP_WATER",
+                        "loc": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "map_terrain_with_flag": "TRANSPARENT",
+                        "loc": {
+                          "context_val": "bg_adj_loc"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "map_terrain_with_flag": "WALL",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_terrain_with_flag": "TREE",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_furniture_with_flag": "SHORT",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_furniture_with_flag": "MOUNTABLE",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_furniture_with_flag": "BLOCKSDOOR",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_furniture_with_flag": "BLOCK_WIND",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                },
+                {
+                  "map_furniture_with_flag": "SMALL_HIDE",
+                  "loc": {
+                    "context_val": "bg_adj_loc"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_EVAL_DOOR_EXIT",
+    "effect": [
+      {
+        "math": [
+          "_bg_diag_ok = 1"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_step_loc.x != u_bg_tmp_npc_pos.x"
+              ]
+            },
+            {
+              "math": [
+                "_bg_step_loc.y != u_bg_tmp_npc_pos.y"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth1"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth1.x = _bg_step_loc.x"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth2"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth2.y = _bg_step_loc.y"
+            ]
+          },
+          {
+            "if": {
+              "and": [
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth1"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth2"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_diag_ok = 0"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_diag_ok == 1"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_follow_tether <= 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) <= u_bg_tmp_follow_tether"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) < distance('u', u_bg_tmp_avatar_pos)"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "context_val": "bg_step_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_probe_loc"
+            }
+          },
+          {
+            "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+          },
+          {
+            "math": [
+              "_bg_manh_new = abs(_bg_step_loc.x - u_bg_last_seen_pos.x) + abs(_bg_step_loc.y - u_bg_last_seen_pos.y)"
+            ]
+          },
+          {
+            "math": [
+              "_bg_manh_cur = abs(u_bg_tmp_npc_pos.x - u_bg_last_seen_pos.x) + abs(u_bg_tmp_npc_pos.y - u_bg_last_seen_pos.y)"
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_door_res == 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "_bg_manh_new < _bg_manh_cur"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_step_score = 0"
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_door_res == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score -= 4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "copy_var": {
+                  "context_val": "bg_step_loc"
+                },
+                "target_var": {
+                  "u_val": "bg_tmp_probe_loc"
+                }
+              },
+              {
+                "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_cov_res == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 10"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "or": [
+                        {
+                          "math": [
+                            "u_bg_tmp_anticheese_push == 1"
+                          ]
+                        },
+                        {
+                          "and": [
+                            {
+                              "math": [
+                                "u_bg_npc_role_flanker == 1"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "u_bg_npc_has_ammo == 1"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "u_effect_intensity('bg_eff_npc_suppressed') < 2"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_manh_new < _bg_manh_cur"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 12"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_npc_has_ammo == 1"
+                      ]
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "bg_eff_npc_suppressed"
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "line_of_sight": 26,
+                      "loc_1": {
+                        "context_val": "bg_step_loc"
+                      },
+                      "loc_2": {
+                        "u_val": "bg_last_seen_pos"
+                      }
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 6"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "not": {
+                        "line_of_sight": 26,
+                        "loc_1": {
+                          "context_val": "bg_step_loc"
+                        },
+                        "loc_2": {
+                          "u_val": "bg_last_seen_pos"
+                        }
+                      }
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 6"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "_bg_step_loc.x == u_bg_tmp_npc_pos.x"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_step_loc.y == u_bg_tmp_npc_pos.y"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "u_bg_tmp_step_found == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_step_score > u_bg_tmp_step_score"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_tmp_step_found = 1"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_step_score = _bg_step_score"
+                    ]
+                  },
+                  {
+                    "copy_var": {
+                      "context_val": "bg_step_loc"
+                    },
+                    "target_var": {
+                      "u_val": "bg_tmp_step_best"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_EVAL_COVER_CAND",
+    "condition": {
+      "or": [
+        {
+          "math": [
+            "u_bg_tmp_follow_tether <= 0"
+          ]
+        },
+        {
+          "math": [
+            "distance(_bg_cov_loc, u_bg_tmp_avatar_pos) <= u_bg_tmp_follow_tether"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "copy_var": {
+          "context_val": "bg_cov_loc"
+        },
+        "target_var": {
+          "u_val": "bg_tmp_probe_loc"
+        }
+      },
+      {
+        "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_tmp_door_res == 0"
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "context_val": "bg_cov_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_probe_loc"
+            }
+          },
+          {
+            "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_cov_res == 1"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_cov_score = 50 - distance('u', _bg_cov_loc) * 5"
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "or": [
+                        {
+                          "u_has_effect": "bg_eff_npc_suppressed"
+                        },
+                        {
+                          "math": [
+                            "u_bg_npc_has_ammo == 0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "not": {
+                        "line_of_sight": 26,
+                        "loc_1": {
+                          "context_val": "bg_cov_loc"
+                        },
+                        "loc_2": {
+                          "u_val": "bg_last_seen_pos"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_cov_score += 8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "u_bg_tmp_cov_found == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_cov_score > u_bg_tmp_cov_score"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_tmp_cov_found = 1"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_cov_score = _bg_cov_score"
+                    ]
+                  },
+                  {
+                    "copy_var": {
+                      "context_val": "bg_cov_loc"
+                    },
+                    "target_var": {
+                      "u_val": "bg_tmp_cov_best"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_EVAL_STEP_TO_TARGET",
+    "effect": [
+      {
+        "math": [
+          "_bg_diag_ok = 1"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_step_loc.x != u_bg_tmp_npc_pos.x"
+              ]
+            },
+            {
+              "math": [
+                "_bg_step_loc.y != u_bg_tmp_npc_pos.y"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth1"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth1.x = _bg_step_loc.x"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth2"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth2.y = _bg_step_loc.y"
+            ]
+          },
+          {
+            "if": {
+              "and": [
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth1"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth2"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_diag_ok = 0"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_diag_ok == 1"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_follow_tether <= 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) <= u_bg_tmp_follow_tether"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) < distance('u', u_bg_tmp_avatar_pos)"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "context_val": "bg_step_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_probe_loc"
+            }
+          },
+          {
+            "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+          },
+          {
+            "math": [
+              "_bg_manh_new = abs(_bg_step_loc.x - u_bg_tmp_move_target.x) + abs(_bg_step_loc.y - u_bg_tmp_move_target.y)"
+            ]
+          },
+          {
+            "math": [
+              "_bg_manh_cur = abs(u_bg_tmp_npc_pos.x - u_bg_tmp_move_target.x) + abs(u_bg_tmp_npc_pos.y - u_bg_tmp_move_target.y)"
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_door_res == 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "_bg_manh_new < _bg_manh_cur"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_step_score = (distance('u', u_bg_tmp_move_target) - distance(_bg_step_loc, u_bg_tmp_move_target)) * 10"
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_door_res == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score -= 4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_move_target) < distance('u', u_bg_tmp_move_target)"
+                  ]
+                },
+                "then": [
+                  {
+                    "copy_var": {
+                      "context_val": "bg_step_loc"
+                    },
+                    "target_var": {
+                      "u_val": "bg_tmp_probe_loc"
+                    }
+                  },
+                  {
+                    "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "u_bg_tmp_cov_res == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "or": [
+                        {
+                          "math": [
+                            "u_bg_tmp_step_found == 0"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "_bg_step_score > u_bg_tmp_step_score"
+                          ]
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_bg_tmp_step_found = 1"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_tmp_step_score = _bg_step_score"
+                        ]
+                      },
+                      {
+                        "copy_var": {
+                          "context_val": "bg_step_loc"
+                        },
+                        "target_var": {
+                          "u_val": "bg_tmp_step_best"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_EVAL_FLANK_STEP",
+    "effect": [
+      {
+        "math": [
+          "_bg_diag_ok = 1"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_step_loc.x != u_bg_tmp_npc_pos.x"
+              ]
+            },
+            {
+              "math": [
+                "_bg_step_loc.y != u_bg_tmp_npc_pos.y"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth1"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth1.x = _bg_step_loc.x"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "target_var": {
+              "context_val": "bg_orth2"
+            }
+          },
+          {
+            "math": [
+              "_bg_orth2.y = _bg_step_loc.y"
+            ]
+          },
+          {
+            "if": {
+              "and": [
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth1"
+                    }
+                  }
+                },
+                {
+                  "not": {
+                    "map_is_passable": {
+                      "context_val": "bg_orth2"
+                    }
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_diag_ok = 0"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "_bg_diag_ok == 1"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_follow_tether <= 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) <= u_bg_tmp_follow_tether"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_avatar_pos) < distance('u', u_bg_tmp_avatar_pos)"
+                  ]
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_anticheese_push == 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "u_bg_tmp_ally_push == 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance(_bg_step_loc, u_bg_tmp_flank_target) >= 2"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "context_val": "bg_step_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_probe_loc"
+            }
+          },
+          {
+            "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+          },
+          {
+            "math": [
+              "_bg_manh_new = abs(_bg_step_loc.x - u_bg_tmp_flank_target.x) + abs(_bg_step_loc.y - u_bg_tmp_flank_target.y)"
+            ]
+          },
+          {
+            "math": [
+              "_bg_manh_cur = abs(u_bg_tmp_npc_pos.x - u_bg_tmp_flank_target.x) + abs(u_bg_tmp_npc_pos.y - u_bg_tmp_flank_target.y)"
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "u_bg_tmp_door_res == 0"
+                  ]
+                },
+                {
+                  "math": [
+                    "_bg_manh_new < _bg_manh_cur"
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "has_var(bg_primary_choke_pos)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance(_bg_step_loc, bg_primary_choke_pos) >= 3"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_manh_new <= _bg_manh_cur"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_step_score = 0"
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_door_res == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score -= 4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "math": [
+                  "_bg_cur_d = distance('u', u_bg_tmp_flank_target)"
+                ]
+              },
+              {
+                "math": [
+                  "_bg_new_d = distance(_bg_step_loc, u_bg_tmp_flank_target)"
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "u_bg_tmp_anticheese_push == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_tmp_ally_push == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_cur_d > 3"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += (_bg_cur_d - _bg_new_d) * 10"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "_bg_cur_d > 3"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "_bg_new_d == _bg_cur_d"
+                          ]
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 2"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "_bg_step_score += (_bg_new_d <= _bg_cur_d ? 4 : -6)"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "_bg_new_d < _bg_cur_d"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 4"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "((_bg_step_loc.y - u_bg_tmp_npc_pos.y) * (u_bg_tmp_flank_target.x - u_bg_tmp_npc_pos.x) - (_bg_step_loc.x - u_bg_tmp_npc_pos.x) * (u_bg_tmp_flank_target.y - u_bg_tmp_npc_pos.y)) > 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "_bg_step_score += 2"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "_bg_step_loc.x == u_bg_tmp_npc_pos.x"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_step_loc.y == u_bg_tmp_npc_pos.y"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "has_var(u_bg_npc_prev_pos)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_npc_prev_pos.z == _bg_step_loc.z"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance(_bg_step_loc, u_bg_npc_prev_pos) == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_bg_new_d >= _bg_cur_d"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score -= 4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "line_of_sight": 26,
+                  "loc_1": {
+                    "context_val": "bg_step_loc"
+                  },
+                  "loc_2": {
+                    "u_val": "bg_tmp_flank_target"
+                  }
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 12"
+                    ]
+                  }
+                ]
+              },
+              {
+                "copy_var": {
+                  "context_val": "bg_step_loc"
+                },
+                "target_var": {
+                  "u_val": "bg_tmp_probe_loc"
+                }
+              },
+              {
+                "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+              },
+              {
+                "if": {
+                  "math": [
+                    "u_bg_tmp_cov_res == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "has_var(bg_primary_choke_pos)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "has_var(bg_primary_choke_time)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "time_since(bg_primary_choke_time) <= time('20 s')"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "has_var(u_bg_tmp_npc_pos)"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_tmp_npc_pos.z == bg_primary_choke_pos.z"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance('u', bg_primary_choke_pos) <= 20"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_tmp_anticheese_push != 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_tmp_ally_push != 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_tmp_door_res == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "distance(_bg_step_loc, bg_primary_choke_pos) >= 3"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_bg_step_score += 14"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "_bg_step_score > 0"
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "math": [
+                            "u_bg_tmp_step_found == 0"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "_bg_step_score > u_bg_tmp_step_score"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_tmp_step_found = 1"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_step_score = _bg_step_score"
+                    ]
+                  },
+                  {
+                    "copy_var": {
+                      "context_val": "bg_step_loc"
+                    },
+                    "target_var": {
+                      "u_val": "bg_tmp_step_best"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_TACTICAL_MOVE",
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_bg_tmp_acted != 1"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "stunned"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "downed"
+          }
+        },
+        {
+          "not": "u_has_activity"
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "math": [
+                  "has_var(u_bg_npc_move_cd)"
+                ]
+              }
+            },
+            {
+              "math": [
+                "time_since(u_bg_npc_move_cd) >= time('2 s')"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": []
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_ASSIGN_ROLE",
+    "condition": {
+      "math": [
+        "u_bg_npc_role_assigned != 1"
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_bg_npc_role_assigned = 1"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "not": {
+                "math": [
+                  "has_var(bg_squad_role_last_time)"
+                ]
+              }
+            },
+            {
+              "math": [
+                "time_since(bg_squad_role_last_time) >= time('60 s')"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "bg_squad_role_seq = 0"
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "bg_squad_role_last_time = time('now')"
+        ]
+      },
+      {
+        "math": [
+          "bg_squad_role_seq += 1"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "bg_squad_role_seq % 2 == 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_npc_role_flanker = 0"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "math": [
+              "u_bg_npc_role_flanker = 1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_COMBAT_TICK",
+    "effect": [
+      {
+        "if": {
+          "math": [
+            "u_bg_npc_rule_init != 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_npc_rule_init = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_state = 0"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_stuck_ticks = 0"
+            ]
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_ASSIGN_ROLE"
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_INIT_RULES",
+            "alpha_talker": "avatar",
+            "beta_talker": "u"
+          }
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_suppressed_now = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_pushed_step = 0"
+        ]
+      },
+      {
+        "if": "u_see_npc",
+        "then": [
+          {
+            "math": [
+              "u_bg_npc_has_los = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_state = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_stuck_ticks = 0"
+            ]
+          },
+          {
+            "npc_location_variable": {
+              "u_val": "bg_last_seen_pos"
+            }
+          },
+          {
+            "math": [
+              "u_bg_last_seen_time = time('now')"
+            ]
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_SIGHT_CHECK"
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "not": {
+                    "math": [
+                      "has_var(u_bg_npc_alert_cd)"
+                    ]
+                  }
+                },
+                {
+                  "math": [
+                    "time_since(u_bg_npc_alert_cd) >= time('4 s')"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_npc_alert_cd = time('now')"
+                ]
+              },
+              {
+                "u_location_variable": {
+                  "context_val": "bg_alert_sender_pos"
+                }
+              },
+              {
+                "npc_location_variable": {
+                  "global_val": "bg_squad_alert_pos"
+                }
+              },
+              {
+                "math": [
+                  "bg_squad_alert_z = _bg_alert_sender_pos.z"
+                ]
+              },
+              {
+                "u_run_npc_eocs": [
+                  "EOC_BG_NPC_RECEIVE_SQUAD_ALERT"
+                ],
+                "local": true,
+                "npc_range": 14
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "math": [
+              "u_bg_npc_has_los = 0"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "u_has_effect": "bg_eff_npc_spotted_player"
+            },
+            {
+              "math": [
+                "u_bg_npc_has_los == 1"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_npc_engaged = 1"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "math": [
+              "u_bg_npc_engaged = 0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_CADENCE_CHAR",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_character",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "math": [
+            "_is_throw == 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        },
+        {
+          "and": [
+            "has_beta",
+            {
+              "math": [
+                "n_hp('ALL') > 0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "copy_var": {
+          "context_val": "ammo"
+        },
+        "target_var": {
+          "u_val": "bg_npc_last_ammo"
+        }
+      },
+      {
+        "math": [
+          "u_bg_npc_supp_bursts = 0"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BG_NPC_APPLY_CADENCE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_CADENCE_MON",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_monster",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "math": [
+            "_is_throw == 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        },
+        {
+          "and": [
+            "has_beta",
+            {
+              "math": [
+                "n_hp('ALL') > 0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "copy_var": {
+          "context_val": "ammo"
+        },
+        "target_var": {
+          "u_val": "bg_npc_last_ammo"
+        }
+      },
+      {
+        "math": [
+          "u_bg_npc_supp_bursts = 0"
+        ]
+      },
+      {
+        "run_eocs": "EOC_BG_NPC_APPLY_CADENCE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_APPLY_CADENCE",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            {
+              "not": {
+                "u_has_effect": "bg_eff_npc_tier_trained"
+              }
+            },
+            {
+              "not": {
+                "u_has_effect": "bg_eff_npc_tier_desperate"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_BG_NPC_CLASSIFY_TIER"
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "bg_eff_npc_tier_trained"
+        },
+        "then": [
+          {
+            "u_add_effect": "bg_eff_npc_cadence_tax",
+            "duration": "2 seconds"
+          }
+        ],
+        "else": [
+          {
+            "u_add_effect": "bg_eff_npc_cadence_tax",
+            "duration": "3 seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPPRESSION_CHAR",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_character",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        {
+          "math": [
+            "_is_throw == 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_PLAYER_SUPPRESSION_BROADCAST"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPPRESSION_MON",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_monster",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        {
+          "math": [
+            "_is_throw == 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_PLAYER_SUPPRESSION_BROADCAST"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALERT_BANDITS_TO_SHOT",
+    "condition": "u_is_avatar",
+    "effect": [
+      {
+        "u_location_variable": {
+          "global_val": "bg_last_player_shot_pos"
+        }
+      },
+      {
+        "math": [
+          "bg_last_player_shot_time = time('now')"
+        ]
+      },
+      {
+        "u_run_npc_eocs": [
+          "EOC_BG_NPC_HEAR_PLAYER_SHOT"
+        ],
+        "local": true,
+        "npc_range": 22
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_HEAR_PLAYER_SHOT",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        {
+          "not": "u_friend"
+        },
+        {
+          "not": "u_following"
+        },
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        },
+        {
+          "math": [
+            "has_var(bg_last_player_shot_pos)"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "context_val": "bg_hear_pos"
+        }
+      },
+      {
+        "if": {
+          "math": [
+            "_bg_hear_pos.z == bg_last_player_shot_pos.z"
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "global_val": "bg_last_player_shot_pos"
+            },
+            "target_var": {
+              "u_val": "bg_last_seen_pos"
+            }
+          },
+          {
+            "math": [
+              "u_bg_last_seen_time = time('now')"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_engaged = 1"
+            ]
+          },
+          {
+            "u_add_effect": "bg_eff_npc_spotted_player",
+            "duration": "45 seconds"
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_ASSIGN_ROLE",
+            "beta_talker": "avatar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_PLAYER_SUPPRESSION_BROADCAST",
+    "effect": [
+      {
+        "math": [
+          "bg_shot_seq += 1"
+        ]
+      },
+      {
+        "u_location_variable": {
+          "global_val": "bg_last_player_shot_pos"
+        }
+      },
+      {
+        "math": [
+          "bg_last_player_shot_time = time('now')"
+        ]
+      },
+      {
+        "if": "has_beta",
+        "then": [
+          {
+            "npc_location_variable": {
+              "global_val": "bg_last_shot_target_loc"
+            }
+          }
+        ],
+        "else": [
+          {
+            "u_location_variable": {
+              "global_val": "bg_last_shot_target_loc"
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            "has_beta",
+            "npc_is_npc",
+            "npc_hostile",
+            {
+              "math": [
+                "n_hp('ALL') > 0"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "global_val": "bg_last_player_shot_pos"
+            },
+            "target_var": {
+              "npc_val": "bg_last_seen_pos"
+            }
+          },
+          {
+            "math": [
+              "n_bg_last_seen_time = time('now')"
+            ]
+          },
+          {
+            "math": [
+              "n_bg_npc_engaged = 1"
+            ]
+          },
+          {
+            "npc_add_effect": "bg_eff_npc_spotted_player",
+            "duration": "45 seconds"
+          },
+          {
+            "npc_add_effect": "bg_eff_npc_suppressed",
+            "duration": "6 seconds"
+          },
+          {
+            "math": [
+              "n_bg_supp_direct_seq = bg_shot_seq"
+            ]
+          },
+          {
+            "if": "player_see_npc",
+            "then": [
+              {
+                "message": "<npc_name> flinches under fire!",
+                "type": "info"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_run_npc_eocs": [
+          "EOC_BG_NPC_HEAR_PLAYER_SHOT"
+        ],
+        "local": true,
+        "npc_range": 22
+      },
+      {
+        "u_run_npc_eocs": [
+          "EOC_BG_NPC_RECEIVE_SUPPRESSION"
+        ],
+        "local": true,
+        "npc_range": 40
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_RECEIVE_SUPPRESSION",
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_NPC_RECEIVE_SUPPRESSION_INNER",
+        "beta_talker": "avatar"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_RECEIVE_SUPPRESSION_INNER",
+    "condition": {
+      "and": [
+        "u_hostile",
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "math": [
+            "u_bg_supp_direct_seq != bg_shot_seq"
+          ]
+        },
+        "u_see_npc_loc",
+        {
+          "or": [
+            {
+              "math": [
+                "distance('u', 'npc') <= 18"
+              ]
+            },
+            {
+              "math": [
+                "distance('u', bg_last_shot_target_loc) <= 6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "bg_eff_npc_suppressed",
+        "duration": "6 seconds"
+      },
+      {
+        "if": "player_see_u",
+        "then": [
+          {
+            "message": "<u_name> flinches under fire!",
+            "type": "info"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ON_KILL_CHAR",
+    "eoc_type": "EVENT",
+    "required_event": "character_kills_character",
+    "condition": "u_is_avatar",
+    "effect": [
+      {
+        "if": {
+          "math": [
+            "u_bg_is_aiming == 1"
+          ]
+        },
+        "then": [
+          "u_cancel_activity",
+          {
+            "math": [
+              "u_bg_is_aiming = 0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ON_KILL_MON",
+    "eoc_type": "EVENT",
+    "required_event": "character_kills_monster",
+    "condition": "u_is_avatar",
+    "effect": [
+      {
+        "if": {
+          "math": [
+            "u_bg_is_aiming == 1"
+          ]
+        },
+        "then": [
+          "u_cancel_activity",
+          {
+            "math": [
+              "u_bg_is_aiming = 0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_RECEIVE_SQUAD_ALERT",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        {
+          "not": "u_friend"
+        },
+        {
+          "not": "u_following"
+        },
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        },
+        {
+          "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+        },
+        {
+          "math": [
+            "u_bg_npc_engaged != 1"
+          ]
+        },
+        {
+          "math": [
+            "has_var(bg_squad_alert_pos)"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "context_val": "bg_recv_pos"
+        }
+      },
+      {
+        "if": {
+          "math": [
+            "_bg_recv_pos.z == bg_squad_alert_z"
+          ]
+        },
+        "then": [
+          {
+            "copy_var": {
+              "global_val": "bg_squad_alert_pos"
+            },
+            "target_var": {
+              "u_val": "bg_last_seen_pos"
+            }
+          },
+          {
+            "math": [
+              "u_bg_last_seen_time = time('now')"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_npc_engaged = 1"
+            ]
+          },
+          {
+            "run_eocs": "EOC_BG_NPC_ASSIGN_ROLE",
+            "beta_talker": "avatar"
+          },
+          {
+            "u_add_effect": "bg_eff_npc_spotted_player",
+            "duration": "45 seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_HEARTBEAT",
+    "condition": {
+      "math": [
+        "u_bg_ally_mode != 4"
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_acted = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_anticheese = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_anticheese_push = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_ally_push = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_calm_vs_mon = 0"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_ally_rule_init != 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_ally_rule_init = 1"
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_ally_doors_manual != 1"
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_BG_ALLY_INIT_RULES",
+                "alpha_talker": "avatar",
+                "beta_talker": "u"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_eocs": "EOC_BG_NPC_HAZARD_SCATTER"
+      },
+      {
+        "run_eocs": "EOC_BG_ALLY_COMBAT_TICK",
+        "beta_talker": "avatar"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_CHECK_RULES",
+    "effect": [
+      {
+        "math": [
+          "n_bg_ally_forbid_engage = 0"
+        ]
+      },
+      {
+        "math": [
+          "n_bg_ally_no_move = 0"
+        ]
+      },
+      {
+        "math": [
+          "n_bg_tmp_follow_tether = 0"
+        ]
+      },
+      {
+        "math": [
+          "n_bg_ally_use_guns = 0"
+        ]
+      },
+      {
+        "math": [
+          "n_bg_ally_avoid_ff = 0"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "npc_rule": "forbid_engage"
+            },
+            {
+              "npc_engagement_rule": "ENGAGE_NONE"
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_ally_forbid_engage = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "npc_rule": "hold_the_line"
+            },
+            {
+              "npc_engagement_rule": "ENGAGE_NO_MOVE"
+            },
+            {
+              "npc_engagement_rule": "ENGAGE_FREE_FIRE"
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_ally_no_move = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "npc_rule": "follow_close"
+        },
+        "then": [
+          {
+            "if": {
+              "npc_rule": "follow_distance_2"
+            },
+            "then": [
+              {
+                "math": [
+                  "n_bg_tmp_follow_tether = 3"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "n_bg_tmp_follow_tether = 5"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "npc_rule": "use_guns"
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_ally_use_guns = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "npc_rule": "avoid_friendly_fire"
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_ally_avoid_ff = 1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_SCAN_HOSTILE_NPC",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        {
+          "not": "u_friend"
+        },
+        {
+          "not": "u_following"
+        },
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "context_val": "cand_loc"
+        }
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "has_var(bg_ally_scan_origin)"
+              ]
+            },
+            {
+              "math": [
+                "_cand_loc.z == bg_ally_scan_origin.z"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_d = distance(_cand_loc, bg_ally_scan_origin)"
+            ]
+          },
+          {
+            "if": {
+              "test_eoc": "EOC_BG_IS_WIELDING_GUN"
+            },
+            "then": [
+              {
+                "math": [
+                  "_is_shooter = 1"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "_is_shooter = 0"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "bg_ally_scan_found == 0"
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "_is_shooter == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "bg_ally_scan_is_npc == 0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "_is_shooter == bg_ally_scan_is_npc"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_d < bg_ally_scan_dist"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "copy_var": {
+                  "context_val": "cand_loc"
+                },
+                "target_var": {
+                  "global_val": "bg_ally_scan_pos"
+                }
+              },
+              {
+                "math": [
+                  "bg_ally_scan_dist = _d"
+                ]
+              },
+              {
+                "math": [
+                  "bg_ally_scan_found = 1"
+                ]
+              },
+              {
+                "math": [
+                  "bg_ally_scan_is_npc = _is_shooter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_SCAN_HOSTILE_MON",
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('friendly') == 0"
+          ]
+        },
+        {
+          "math": [
+            "u_hp('ALL') > 0"
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "context_val": "bg_mon_loc"
+        }
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "has_var(bg_ally_scan_origin)"
+              ]
+            },
+            {
+              "math": [
+                "_bg_mon_loc.z == bg_ally_scan_origin.z"
+              ]
+            },
+            {
+              "math": [
+                "monsters_nearby('radius': 0, 'location': _bg_mon_loc, 'attitude': 'hostile') > 0"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_d = distance(_bg_mon_loc, bg_ally_scan_origin)"
+            ]
+          },
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "bg_ally_scan_found == 0"
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "math": [
+                        "bg_ally_scan_is_npc == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_d < bg_ally_scan_dist"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "copy_var": {
+                  "context_val": "bg_mon_loc"
+                },
+                "target_var": {
+                  "global_val": "bg_ally_scan_pos"
+                }
+              },
+              {
+                "math": [
+                  "bg_ally_scan_dist = _d"
+                ]
+              },
+              {
+                "math": [
+                  "bg_ally_scan_found = 1"
+                ]
+              },
+              {
+                "math": [
+                  "bg_ally_scan_is_npc = 0"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_UPDATE_AIM_RULE",
+    "condition": {
+      "math": [
+        "has_var(n_bg_last_seen_pos)"
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "_enemy_dist = distance(n_bg_last_seen_pos, 'npc')"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "npc_has_effect": "bg_eff_npc_scatter"
+            },
+            {
+              "math": [
+                "_enemy_dist <= 4"
+              ]
+            },
+            {
+              "and": [
+                {
+                  "math": [
+                    "n_bg_ally_mode != 3"
+                  ]
+                },
+                {
+                  "math": [
+                    "n_effect_intensity('bg_eff_npc_suppressed') >= 2"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_bg_desired_aim_state = 2"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "or": [
+                {
+                  "math": [
+                    "n_bg_ally_mode == 3"
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "npc_has_effect": "bg_eff_npc_tier_trained"
+                    },
+                    {
+                      "math": [
+                        "n_bg_npc_in_cover == 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "_enemy_dist >= 15"
+                      ]
+                    },
+                    {
+                      "not": {
+                        "npc_has_effect": "bg_eff_npc_suppressed"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "_bg_desired_aim_state = 3"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "_bg_desired_aim_state = 1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "n_bg_npc_aim_state != _bg_desired_aim_state"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "n_bg_npc_aim_state = _bg_desired_aim_state"
+            ]
+          },
+          {
+            "switch": {
+              "math": [
+                "_bg_desired_aim_state"
+              ]
+            },
+            "cases": [
+              {
+                "case": 1,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_WHEN_CONVENIENT"
+                  }
+                ]
+              },
+              {
+                "case": 2,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_SPRAY"
+                  }
+                ]
+              },
+              {
+                "case": 3,
+                "effect": [
+                  {
+                    "set_npc_aim_rule": "AIM_PRECISE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_ALLY_COMBAT_TICK",
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_ALLY_CHECK_RULES",
+        "alpha_talker": "avatar",
+        "beta_talker": "u"
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_ally_forbid_engage != 1"
+              ]
+            },
+            {
+              "math": [
+                "u_bg_ally_use_guns == 1"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_location_variable": {
+              "u_val": "bg_tmp_npc_pos"
+            }
+          },
+          {
+            "npc_location_variable": {
+              "u_val": "bg_tmp_avatar_pos"
+            }
+          },
+          {
+            "math": [
+              "bg_ally_scan_found = 0"
+            ]
+          },
+          {
+            "math": [
+              "bg_ally_scan_dist = 999"
+            ]
+          },
+          {
+            "math": [
+              "bg_ally_scan_is_npc = 0"
+            ]
+          },
+          {
+            "u_location_variable": {
+              "global_val": "bg_ally_scan_origin"
+            }
+          },
+          {
+            "u_run_npc_eocs": [
+              "EOC_BG_ALLY_SCAN_HOSTILE_NPC"
+            ],
+            "local": true,
+            "npc_range": 28,
+            "npc_must_see": true
+          },
+          {
+            "u_run_monster_eocs": [
+              "EOC_BG_ALLY_SCAN_HOSTILE_MON"
+            ],
+            "monster_range": 28,
+            "monster_must_see": true
+          },
+          {
+            "if": {
+              "math": [
+                "bg_ally_scan_found == 1"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_npc_has_los = 1"
+                ]
+              },
+              {
+                "copy_var": {
+                  "global_val": "bg_ally_scan_pos"
+                },
+                "target_var": {
+                  "u_val": "bg_last_seen_pos"
+                }
+              },
+              {
+                "math": [
+                  "u_bg_last_seen_time = time('now')"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_ally_target_is_npc = bg_ally_scan_is_npc"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_npc_engaged = 1"
+                ]
+              },
+              {
+                "u_add_effect": "bg_eff_npc_spotted_player",
+                "duration": "45 seconds"
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "u_bg_npc_has_los = 0"
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "not": {
+                        "math": [
+                          "has_var(u_bg_last_seen_time)"
+                        ]
+                      }
+                    },
+                    {
+                      "math": [
+                        "time_since(u_bg_last_seen_time) > time('15 s')"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_npc_engaged = 0"
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "has_var(u_bg_last_seen_pos)"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "u_bg_tmp_npc_pos.z == u_bg_last_seen_pos.z"
+                          ]
+                        },
+                        {
+                          "line_of_sight": 28,
+                          "loc_1": {
+                            "u_val": "bg_tmp_npc_pos"
+                          },
+                          "loc_2": {
+                            "u_val": "bg_last_seen_pos"
+                          }
+                        },
+                        {
+                          "math": [
+                            "monsters_nearby('radius': 1, 'location': u_bg_last_seen_pos, 'attitude': 'hostile') == 0"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "characters_nearby('radius': 1, 'location': u_bg_last_seen_pos, 'attitude': 'hostile') == 0"
+                          ]
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_bg_npc_engaged = 0"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "u_bg_npc_engaged == 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "has_var(u_bg_last_seen_pos)"
+                  ]
+                },
+                {
+                  "math": [
+                    "u_bg_tmp_npc_pos.z == u_bg_last_seen_pos.z"
+                  ]
+                }
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "u_bg_npc_has_ammo = 0"
+                ]
+              },
+              {
+                "u_run_inv_eocs": "all",
+                "search_data": [
+                  {
+                    "wielded_only": true,
+                    "condition": "has_ammo"
+                  }
+                ],
+                "true_eocs": [
+                  "EOC_BG_NPC_MARK_HAS_AMMO"
+                ]
+              },
+              {
+                "copy_var": {
+                  "u_val": "bg_tmp_npc_pos"
+                },
+                "target_var": {
+                  "u_val": "bg_tmp_probe_loc"
+                }
+              },
+              {
+                "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+              },
+              {
+                "math": [
+                  "u_bg_npc_in_doorway = u_bg_tmp_door_res"
+                ]
+              },
+              {
+                "copy_var": {
+                  "u_val": "bg_tmp_npc_pos"
+                },
+                "target_var": {
+                  "u_val": "bg_tmp_probe_loc"
+                }
+              },
+              {
+                "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+              },
+              {
+                "math": [
+                  "u_bg_npc_in_cover = u_bg_tmp_cov_res"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_no_flank = 1"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_ally_push = 0"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_calm_vs_mon = 0"
+                ]
+              },
+              {
+                "switch": {
+                  "math": [
+                    "u_bg_ally_mode"
+                  ]
+                },
+                "cases": [
+                  {
+                    "case": 0,
+                    "effect": [
+                      {
+                        "if": {
+                          "math": [
+                            "u_bg_ally_target_is_npc == 1"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "u_bg_tmp_no_flank = 0"
+                            ]
+                          },
+                          {
+                            "math": [
+                              "u_bg_npc_role_flanker = 1"
+                            ]
+                          }
+                        ],
+                        "else": [
+                          {
+                            "math": [
+                              "u_bg_tmp_no_flank = 1"
+                            ]
+                          },
+                          {
+                            "if": {
+                              "and": [
+                                {
+                                  "not": {
+                                    "u_has_effect": "bg_eff_npc_suppressed"
+                                  }
+                                },
+                                {
+                                  "math": [
+                                    "u_bg_npc_has_ammo == 1"
+                                  ]
+                                }
+                              ]
+                            },
+                            "then": [
+                              {
+                                "math": [
+                                  "u_bg_tmp_calm_vs_mon = 1"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "case": 1,
+                    "effect": [
+                      {
+                        "math": [
+                          "u_bg_tmp_no_flank = 1"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "case": 2,
+                    "effect": [
+                      {
+                        "math": [
+                          "u_bg_tmp_no_flank = 0"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_npc_role_flanker = 1"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_tmp_ally_push = 1"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "case": 3,
+                    "effect": [
+                      {
+                        "math": [
+                          "u_bg_tmp_no_flank = 1"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_ally_no_move = 1"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_npc_has_los == 0"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_npc_has_ammo == 1"
+                      ]
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "stunned"
+                      }
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "downed"
+                      }
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "bg_eff_npc_scatter"
+                      }
+                    },
+                    {
+                      "or": [
+                        {
+                          "math": [
+                            "u_bg_ally_mode == 3"
+                          ]
+                        },
+                        {
+                          "and": [
+                            {
+                              "math": [
+                                "u_bg_npc_in_cover == 1"
+                              ]
+                            },
+                            {
+                              "or": [
+                                {
+                                  "math": [
+                                    "u_bg_tmp_no_flank == 1"
+                                  ]
+                                },
+                                {
+                                  "math": [
+                                    "u_bg_npc_role_flanker == 0"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "math": [
+                                "has_var(u_bg_last_seen_time)"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "time_since(u_bg_last_seen_time) < time('8 s')"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "u_add_effect": "bg_eff_npc_counter_peek",
+                    "duration": "6 seconds"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_tmp_acted != 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_ally_no_move != 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_npc_in_doorway == 1"
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "math": [
+                            "u_bg_npc_has_los == 0"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "bg_eff_npc_suppressed"
+                        },
+                        {
+                          "math": [
+                            "u_bg_npc_has_ammo == 0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "stunned"
+                      }
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "downed"
+                      }
+                    },
+                    {
+                      "not": "u_has_activity"
+                    },
+                    {
+                      "or": [
+                        {
+                          "not": {
+                            "math": [
+                              "has_var(u_bg_npc_move_cd)"
+                            ]
+                          }
+                        },
+                        {
+                          "math": [
+                            "time_since(u_bg_npc_move_cd) >= time('2 s')"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_tmp_step_found = 0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_step_score = -9999"
+                    ]
+                  },
+                  {
+                    "u_map_run_eocs": [
+                      "EOC_BG_NPC_EVAL_DOOR_EXIT"
+                    ],
+                    "range": 1,
+                    "store_coordinates_in": {
+                      "context_val": "bg_step_loc"
+                    },
+                    "stop_at_first": false,
+                    "condition": {
+                      "and": [
+                        {
+                          "map_is_passable": {
+                            "context_val": "bg_step_loc"
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_id": "t_open_air",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_with_flag": "LIQUID",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_with_flag": "SWIMMABLE",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_with_flag": "DEEP_WATER",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_id": "t_lava",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_id": "t_pit",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_id": "t_pit_spiked",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_terrain_id": "t_pit_glass",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_field_id": "fd_fire",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_field_id": "fd_tear_gas",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_field_id": "fd_toxic_gas",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "not": {
+                            "map_field_id": "fd_acid",
+                            "loc": {
+                              "context_val": "bg_step_loc"
+                            }
+                          }
+                        },
+                        {
+                          "math": [
+                            "distance('u', _bg_step_loc) == 1"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "monsters_nearby('radius': 0, 'location': _bg_step_loc, 'attitude': 'both') == 0"
+                          ]
+                        },
+                        {
+                          "math": [
+                            "characters_nearby('radius': 0, 'location': _bg_step_loc) == 0"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "u_bg_tmp_step_found == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_teleport": {
+                          "u_val": "bg_tmp_step_best"
+                        }
+                      },
+                      {
+                        "u_cast_spell": {
+                          "id": "bg_spell_npc_move_cost",
+                          "hit_self": true,
+                          "message": ""
+                        }
+                      },
+                      {
+                        "math": [
+                          "u_bg_npc_move_cd = time('now')"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_npc_in_doorway = 0"
+                        ]
+                      },
+                      {
+                        "math": [
+                          "u_bg_tmp_acted = 1"
+                        ]
+                      },
+                      {
+                        "u_location_variable": {
+                          "u_val": "bg_tmp_npc_pos"
+                        }
+                      },
+                      {
+                        "copy_var": {
+                          "u_val": "bg_tmp_npc_pos"
+                        },
+                        "target_var": {
+                          "u_val": "bg_tmp_probe_loc"
+                        }
+                      },
+                      {
+                        "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+                      },
+                      {
+                        "math": [
+                          "u_bg_npc_in_cover = u_bg_tmp_cov_res"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "u_bg_tmp_acted != 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "u_bg_ally_no_move != 1"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "run_eocs": "EOC_BG_NPC_TACTICAL_MOVE",
+                    "beta_talker": "avatar"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "not": {
+                    "u_has_effect": "bg_eff_npc_scatter"
+                  }
+                },
+                "then": [
+                  {
+                    "run_eocs": "EOC_BG_ALLY_UPDATE_AIM_RULE",
+                    "alpha_talker": "avatar",
+                    "beta_talker": "u"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_EVAL_SUPP_TILE",
+    "effect": [
+      {
+        "copy_var": {
+          "context_val": "supp_loc"
+        },
+        "target_var": {
+          "u_val": "bg_tmp_probe_loc"
+        }
+      },
+      {
+        "run_eocs": "EOC_BG_CHECK_TILE_IS_DOORWAY"
+      },
+      {
+        "copy_var": {
+          "context_val": "supp_loc"
+        },
+        "target_var": {
+          "u_val": "bg_tmp_probe_loc"
+        }
+      },
+      {
+        "run_eocs": "EOC_BG_CHECK_TILE_HAS_COVER"
+      },
+      {
+        "math": [
+          "_supp_score = 0"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_tmp_door_res == 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_supp_score += 40"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_tmp_cov_res == 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_supp_score += 8"
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "_supp_score -= distance(_supp_loc, u_bg_last_seen_pos) * 6"
+        ]
+      },
+      {
+        "if": {
+          "or": [
+            {
+              "math": [
+                "u_bg_tmp_supp_found == 0"
+              ]
+            },
+            {
+              "math": [
+                "_supp_score > u_bg_tmp_supp_score"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_tmp_supp_found = 1"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_supp_score = _supp_score"
+            ]
+          },
+          {
+            "copy_var": {
+              "context_val": "supp_loc"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_supp_target"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_FIND_SUPP_TILE",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_supp_found = 0"
+        ]
+      },
+      {
+        "math": [
+          "u_bg_tmp_supp_score = -9999"
+        ]
+      },
+      {
+        "if": {
+          "line_of_sight": 18,
+          "loc_1": {
+            "u_val": "bg_tmp_npc_pos"
+          },
+          "loc_2": {
+            "u_val": "bg_last_seen_pos"
+          }
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_tmp_supp_found = 1"
+            ]
+          },
+          {
+            "copy_var": {
+              "u_val": "bg_last_seen_pos"
+            },
+            "target_var": {
+              "u_val": "bg_tmp_supp_target"
+            }
+          }
+        ],
+        "else": [
+          {
+            "u_map_run_eocs": [
+              "EOC_BG_EVAL_SUPP_TILE"
+            ],
+            "target_var": {
+              "u_val": "bg_last_seen_pos"
+            },
+            "range": 4,
+            "store_coordinates_in": {
+              "context_val": "supp_loc"
+            },
+            "stop_at_first": false,
+            "condition": {
+              "and": [
+                {
+                  "map_is_passable": {
+                    "context_val": "supp_loc"
+                  }
+                },
+                {
+                  "math": [
+                    "distance('u', _supp_loc) >= 2"
+                  ]
+                },
+                {
+                  "math": [
+                    "distance('u', _supp_loc) <= 18"
+                  ]
+                },
+                {
+                  "line_of_sight": 18,
+                  "loc_1": {
+                    "u_val": "bg_tmp_npc_pos"
+                  },
+                  "loc_2": {
+                    "context_val": "supp_loc"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_CONSUME_SUPP_AMMO",
+    "effect": [
+      {
+        "math": [
+          "u_bg_tmp_ammo_ok = 0"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "has_var(u_bg_npc_last_ammo)"
+              ]
+            },
+            {
+              "u_has_items": {
+                "item": {
+                  "u_val": "bg_npc_last_ammo"
+                },
+                "charges": 2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_consume_item": {
+              "u_val": "bg_npc_last_ammo"
+            },
+            "charges": 2
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "223"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "u_has_items": {
+                "item": "556",
+                "charges": 2
+              }
+            },
+            "then": [
+              {
+                "u_consume_item": "556",
+                "charges": 2
+              },
+              {
+                "map_spawn_item": "223_casing",
+                "loc": {
+                  "u_val": "bg_tmp_npc_pos"
+                },
+                "count": 2
+              },
+              {
+                "math": [
+                  "u_bg_tmp_ammo_ok = 1"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "u_has_items": {
+                    "item": "223",
+                    "charges": 2
+                  }
+                },
+                "then": [
+                  {
+                    "u_consume_item": "223",
+                    "charges": 2
+                  },
+                  {
+                    "map_spawn_item": "223_casing",
+                    "loc": {
+                      "u_val": "bg_tmp_npc_pos"
+                    },
+                    "count": 2
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_ammo_ok = 1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "9mm"
+            },
+            {
+              "u_has_items": {
+                "item": "9mm",
+                "charges": 2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_consume_item": "9mm",
+            "charges": 2
+          },
+          {
+            "map_spawn_item": "9mm_casing",
+            "loc": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "count": 2
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "308"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "u_has_items": {
+                "item": "762_51",
+                "charges": 2
+              }
+            },
+            "then": [
+              {
+                "u_consume_item": "762_51",
+                "charges": 2
+              },
+              {
+                "map_spawn_item": "762_51_casing",
+                "loc": {
+                  "u_val": "bg_tmp_npc_pos"
+                },
+                "count": 2
+              },
+              {
+                "math": [
+                  "u_bg_tmp_ammo_ok = 1"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "u_has_items": {
+                    "item": "308",
+                    "charges": 2
+                  }
+                },
+                "then": [
+                  {
+                    "u_consume_item": "308",
+                    "charges": 2
+                  },
+                  {
+                    "map_spawn_item": "762_51_casing",
+                    "loc": {
+                      "u_val": "bg_tmp_npc_pos"
+                    },
+                    "count": 2
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_ammo_ok = 1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "762"
+            },
+            {
+              "u_has_items": {
+                "item": "762_m43",
+                "charges": 2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_consume_item": "762_m43",
+            "charges": 2
+          },
+          {
+            "map_spawn_item": "762_m43_casing",
+            "loc": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "count": 2
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "shot"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "u_has_items": {
+                "item": "shot_00",
+                "charges": 1
+              }
+            },
+            "then": [
+              {
+                "u_consume_item": "shot_00",
+                "charges": 1
+              },
+              {
+                "map_spawn_item": "shot_hull",
+                "loc": {
+                  "u_val": "bg_tmp_npc_pos"
+                },
+                "count": 1
+              },
+              {
+                "math": [
+                  "u_bg_tmp_ammo_ok = 1"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "u_has_items": {
+                    "item": "shot_bird",
+                    "charges": 1
+                  }
+                },
+                "then": [
+                  {
+                    "u_consume_item": "shot_bird",
+                    "charges": 1
+                  },
+                  {
+                    "map_spawn_item": "shot_hull",
+                    "loc": {
+                      "u_val": "bg_tmp_npc_pos"
+                    },
+                    "count": 1
+                  },
+                  {
+                    "math": [
+                      "u_bg_tmp_ammo_ok = 1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "45"
+            },
+            {
+              "u_has_items": {
+                "item": "45_acp",
+                "charges": 2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_consume_item": "45_acp",
+            "charges": 2
+          },
+          {
+            "map_spawn_item": "45_casing",
+            "loc": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "count": 2
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "u_has_wielded_with_ammotype": "22"
+            },
+            {
+              "u_has_items": {
+                "item": "22_lr",
+                "charges": 2
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_consume_item": "22_lr",
+            "charges": 2
+          },
+          {
+            "map_spawn_item": "22_casing",
+            "loc": {
+              "u_val": "bg_tmp_npc_pos"
+            },
+            "count": 2
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "u_bg_tmp_ammo_ok == 0"
+              ]
+            },
+            {
+              "math": [
+                "u_bg_npc_has_ammo == 1"
+              ]
+            },
+            {
+              "math": [
+                "u_bg_npc_supp_bursts < 6"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "u_bg_npc_supp_bursts += 1"
+            ]
+          },
+          {
+            "math": [
+              "u_bg_tmp_ammo_ok = 1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_NPC_DOORWAY_SUPPRESS",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        "u_hostile",
+        {
+          "not": "u_friend"
+        },
+        {
+          "not": "u_following"
+        },
+        {
+          "math": [
+            "u_bg_npc_has_los == 0"
+          ]
+        },
+        {
+          "math": [
+            "u_bg_npc_has_ammo == 1"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "stunned"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "bg_eff_npc_scatter"
+          }
+        },
+        {
+          "not": "u_has_activity"
+        },
+        {
+          "math": [
+            "u_effect_intensity('bg_eff_npc_suppressed') < 3"
+          ]
+        },
+        {
+          "math": [
+            "distance('u', u_bg_last_seen_pos) >= 2"
+          ]
+        },
+        {
+          "math": [
+            "distance('u', u_bg_last_seen_pos) <= 18"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "math": [
+                  "has_var(u_bg_npc_supp_cd)"
+                ]
+              }
+            },
+            {
+              "math": [
+                "time_since(u_bg_npc_supp_cd) >= time('4 s')"
+              ]
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "math": [
+                  "has_var(bg_squad_supp_cd)"
+                ]
+              }
+            },
+            {
+              "math": [
+                "time_since(bg_squad_supp_cd) >= time('3 s')"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_BG_FIND_SUPP_TILE"
+      },
+      {
+        "if": {
+          "math": [
+            "u_bg_tmp_supp_found == 1"
+          ]
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_BG_NPC_CONSUME_SUPP_AMMO"
+          },
+          {
+            "if": {
+              "math": [
+                "u_bg_tmp_ammo_ok == 1"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "or": [
+                    {
+                      "not": {
+                        "math": [
+                          "has_var(u_bg_npc_supp_msg_cd)"
+                        ]
+                      }
+                    },
+                    {
+                      "math": [
+                        "time_since(u_bg_npc_supp_msg_cd) >= time('4 s')"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_bg_npc_supp_msg_cd = time('now')"
+                    ]
+                  },
+                  {
+                    "message": "<u_name> lays down suppressive fire across your corner!",
+                    "type": "warning"
+                  }
+                ]
+              },
+              {
+                "u_cast_spell": {
+                  "id": "bg_spell_npc_doorway_suppress"
+                },
+                "loc": {
+                  "u_val": "bg_tmp_supp_target"
+                }
+              },
+              {
+                "u_make_sound": "kerblam!",
+                "volume": 110,
+                "type": "combat"
+              },
+              {
+                "sound_effect": "default",
+                "id": "fire_gun",
+                "volume": 100
+              },
+              {
+                "u_cast_spell": {
+                  "id": "bg_spell_npc_suppress_cost",
+                  "hit_self": true,
+                  "message": ""
+                }
+              },
+              {
+                "u_add_effect": "bg_eff_npc_cadence_tax",
+                "duration": "2 seconds"
+              },
+              {
+                "math": [
+                  "u_bg_npc_supp_cd = time('now')"
+                ]
+              },
+              {
+                "math": [
+                  "bg_squad_supp_cd = time('now')"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_suppressed_now = 1"
+                ]
+              },
+              {
+                "math": [
+                  "u_bg_tmp_acted = 1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

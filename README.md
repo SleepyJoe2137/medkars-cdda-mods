@@ -13,13 +13,14 @@ A collection of **Cataclysm: Dark Days Ahead (Experimental)** mods built for the
 | **Noosphere: Anomaly Fields & Artifacts** | [`noosphere-v1.2.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/noosphere-v1.2.0) | [`NoosphereV1-v1.2.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/noosphere-v1.2.0/NoosphereV1-v1.2.0.zip) | C:DDA Experimental + UltiCa |
 | **Visible Items** | [`visible-items-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/visible-items-v1.0.0) | [`VisibleItems-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/visible-items-v1.0.0/VisibleItems-v1.0.0.zip) | C:DDA Experimental + UltiCa |
 | **Hub 01 Hardshell** | [`hubhardshell-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/hubhardshell-v1.0.0) | [`hubhardshell-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/hubhardshell-v1.0.0/hubhardshell-v1.0.0.zip) | C:DDA Experimental + UltiCa |
+| **Better Gunplay** | [`better-gunplay-v1.0.0`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/tag/better-gunplay-v1.0.0) | [`BetterGunplay-v1.0.0.zip`](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases/download/better-gunplay-v1.0.0/BetterGunplay-v1.0.0.zip) | C:DDA Experimental |
 
 ---
 
 ## Installation
 
 1. Download the `.zip` archive(s) from the table above (or from the [Releases](https://github.com/SleepyJoe2137/medkars-cdda-mods/releases) page).
-2. Extract the mod folder(s) (`NoosphereV1/`, `VisibleItems/`, and/or `hubhardshell/`) into your Cataclysm: Dark Days Ahead mods directory:
+2. Extract the mod folder(s) (`NoosphereV1/`, `VisibleItems/`, `hubhardshell/`, and/or `BetterGunplay/`) into your Cataclysm: Dark Days Ahead mods directory:
    - `<C:DDA folder>/data/mods/` (or your user `mods/` folder)
 3. Ensure your tileset is set to **UltiCa (`UltimateCataclysm`)** in **Options → Graphics → Tileset**.
 4. Enable the mod(s) you want during world creation (or add them to your world's `mods.json`).
@@ -87,6 +88,18 @@ Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
 ---
 
+## 4. Better Gunplay
+
+Reworks Cataclysm's gunplay so firefights feel snappier and armed NPCs actually behave like shooters instead of standing around or losing track of you the second you step into darkness. It adds an innate **Firearm Stance** ability in the activation menu (`[`) with **CQB Point-Shooting**, **Standard Ready**, **Braced / Precision**, and a 30-second **Overwatch / Hold Angle** mode that interrupts and snap-aims onto the first hostile stepping into view.
+
+Standing next to walls, trees, or waist-high cover automatically braces you for softer recoil, bullet mitigation, and protection from suppression, while taking gunfire in the open rattles your aim and slows you down. Your own gunfire also suppresses hostile shooters so you can pin them down while repositioning or reloading.
+
+Armed NPCs are split into desperate and trained tiers with a brief first-sight acquisition delay and recoil recovery between shots. Indoors and around corners, hostile bandits hold pre-aimed angles, lay down real-ammo suppressive bursts across contested doorways (even if you step into darkness), push your last known position instead of camping forever, and scramble away from grenades, fire, acid, and gas. Friendly followers get their own fireteam tactics menu under `TALK_FRIEND` (Auto / Smart Fireteam, Hold Cover, Aggressive Flank & Push, Stationary Overwatch, or Vanilla / Off). Base firearm handling and sight dispersion are tightened across handguns, rifles, and shotguns, and 13 select-fire rifles and SMGs gain `2 rd.` / `3 rd.` burst modes.
+
+Read the full breakdown in [BetterGunplay/README.md](BetterGunplay/README.md).
+
+---
+
 ## Compatibility & Synergy
 
 - **Target Version**: Cataclysm: Dark Days Ahead **Experimental** (modern `ITEM` + `subtypes` and `effect_on_condition` schema).
@@ -97,4 +110,4 @@ Read the full breakdown in [hubhardshell/README.md](hubhardshell/README.md).
 
 ## License
 
-This repository and all three mods are licensed under the **Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)** license. See [LICENSE](LICENSE).
+This repository and all four mods are licensed under the **Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)** license. See [LICENSE](LICENSE).

@@ -1,0 +1,119 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_IS_WIELDING_GUN",
+    "condition": {
+      "or": [
+        { "u_has_wielded_with_skill": "pistol" },
+        { "u_has_wielded_with_skill": "rifle" },
+        { "u_has_wielded_with_skill": "smg" },
+        { "u_has_wielded_with_skill": "shotgun" },
+        { "u_has_wielded_with_skill": "launcher" }
+      ]
+    },
+    "effect": []
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_GRANT_ABILITY_GAME_BEGIN",
+    "eoc_type": "EVENT",
+    "required_event": "game_begin",
+    "condition": { "not": { "u_has_trait": "bg_firearm_stance_ability" } },
+    "effect": [
+      { "u_add_trait": "bg_firearm_stance_ability" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_GRANT_ABILITY_GAME_START",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "condition": { "not": { "u_has_trait": "bg_firearm_stance_ability" } },
+    "effect": [ { "u_add_trait": "bg_firearm_stance_ability" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_GRANT_ABILITY_GAME_LOAD",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "condition": { "not": { "u_has_trait": "bg_firearm_stance_ability" } },
+    "effect": [ { "u_add_trait": "bg_firearm_stance_ability" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_RESET_TRANSIENT_BEGIN",
+    "eoc_type": "EVENT",
+    "required_event": "game_begin",
+    "effect": [
+      { "math": [ "u_bg_is_aiming = 0" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_RESET_TRANSIENT_LOAD",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "effect": [
+      { "math": [ "u_bg_is_aiming = 0" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_AIM_START",
+    "eoc_type": "EVENT",
+    "required_event": "character_starts_activity",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        { "compare_string": [ "ACT_AIM", { "context_val": "activity" } ] }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_bg_is_aiming = 1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_AIM_END",
+    "eoc_type": "EVENT",
+    "required_event": "character_finished_activity",
+    "condition": {
+      "and": [
+        "u_is_avatar",
+        { "compare_string": [ "ACT_AIM", { "context_val": "activity" } ] }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_bg_is_aiming = 0" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BG_OPEN_STANCE_MENU",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_BG_STANCE_CQB",
+          "EOC_BG_STANCE_STANDARD",
+          "EOC_BG_STANCE_BRACED",
+          "EOC_BG_OVERWATCH_TOGGLE"
+        ],
+        "names": [
+          "Stance: CQB Point-Shooting",
+          "Stance: Standard Ready",
+          "Stance: Braced / Precision",
+          "Toggle Overwatch / Hold Angle"
+        ],
+        "keys": [ "c", "s", "b", "o" ],
+        "descriptions": [
+          "Fast close-range snap aim and mobility (+55% aim speed, +5 speed, +25% dispersion, -8% recoil).",
+          "Balanced default firearm readiness with no stance modifiers.",
+          "Steady long-range precision (-15% dispersion, -12% recoil, -15% aim speed, +25% move cost).",
+          "Hold your current firing lane for 30s; interrupts the first new hostile entering sight and grants snap-aim."
+        ],
+        "title": "Firearm Stance & Tactics",
+        "allow_cancel": true
+      }
+    ]
+  }
+]

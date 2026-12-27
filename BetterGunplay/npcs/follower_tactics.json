@@ -1,0 +1,220 @@
+[
+  {
+    "type": "talk_topic",
+    "id": [ "TALK_FRIEND" ],
+    "insert_before_standard_exits": true,
+    "responses": [
+      {
+        "text": "Let's coordinate our gunplay & fireteam tactics.",
+        "topic": "TALK_BG_ALLY_TACTICS"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BG_ALLY_TACTICS",
+    "dynamic_line": "Ready for fireteam orders.  How should I handle cover, suppression, and positioning?",
+    "responses": [
+      {
+        "truefalsetext": {
+          "true": "[ACTIVE] Mode: Auto / Smart Fireteam (Tactical vs shooters, calm vs monsters)",
+          "false": "Mode: Auto / Smart Fireteam (Tactical vs shooters, calm vs monsters)",
+          "condition": { "math": [ "n_bg_ally_mode == 0" ] }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          {
+            "run_eocs": {
+              "id": "EOC_BG_ALLY_CLEAR_FORCED_HOLD_0",
+              "condition": {
+                "or": [
+                  { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  { "math": [ "n_bg_ally_mode == 3" ] }
+                ]
+              },
+              "effect": [
+                { "math": [ "n_bg_npc_aim_state = 0" ] },
+                { "set_npc_aim_rule": "AIM_WHEN_CONVENIENT" },
+                {
+                  "if": { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  "then": [
+                    { "math": [ "n_bg_ally_forced_hold = 0" ] },
+                    { "clear_npc_rule": "hold_the_line" }
+                  ]
+                }
+              ]
+            }
+          },
+          { "math": [ "n_bg_ally_mode = 0" ] }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "[ACTIVE] Mode: Hold Cover & Overwatch (Defensive)",
+          "false": "Mode: Hold Cover & Overwatch (Defensive)",
+          "condition": { "math": [ "n_bg_ally_mode == 1" ] }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          {
+            "run_eocs": {
+              "id": "EOC_BG_ALLY_CLEAR_FORCED_HOLD_1",
+              "condition": {
+                "or": [
+                  { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  { "math": [ "n_bg_ally_mode == 3" ] }
+                ]
+              },
+              "effect": [
+                { "math": [ "n_bg_npc_aim_state = 0" ] },
+                { "set_npc_aim_rule": "AIM_WHEN_CONVENIENT" },
+                {
+                  "if": { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  "then": [
+                    { "math": [ "n_bg_ally_forced_hold = 0" ] },
+                    { "clear_npc_rule": "hold_the_line" }
+                  ]
+                }
+              ]
+            }
+          },
+          { "math": [ "n_bg_ally_mode = 1" ] }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "[ACTIVE] Mode: Aggressive Flank & Push",
+          "false": "Mode: Aggressive Flank & Push",
+          "condition": { "math": [ "n_bg_ally_mode == 2" ] }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          {
+            "run_eocs": {
+              "id": "EOC_BG_ALLY_CLEAR_FORCED_HOLD_2",
+              "condition": {
+                "or": [
+                  { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  { "math": [ "n_bg_ally_mode == 3" ] }
+                ]
+              },
+              "effect": [
+                { "math": [ "n_bg_npc_aim_state = 0" ] },
+                { "set_npc_aim_rule": "AIM_WHEN_CONVENIENT" },
+                {
+                  "if": { "math": [ "n_bg_ally_forced_hold == 1" ] },
+                  "then": [
+                    { "math": [ "n_bg_ally_forced_hold = 0" ] },
+                    { "clear_npc_rule": "hold_the_line" }
+                  ]
+                }
+              ]
+            }
+          },
+          { "math": [ "n_bg_ally_mode = 2" ] }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "[ACTIVE] Mode: Hold Angle / Overwatch (Stationary precision)",
+          "false": "Mode: Hold Angle / Overwatch (Stationary precision)",
+          "condition": { "math": [ "n_bg_ally_mode == 3" ] }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          { "math": [ "n_bg_ally_mode = 3" ] },
+          { "math": [ "n_bg_ally_forced_hold = 1" ] },
+          { "math": [ "n_bg_npc_aim_state = 3" ] },
+          { "set_npc_rule": "hold_the_line" },
+          { "set_npc_aim_rule": "AIM_PRECISE" }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "[ACTIVE] Mode: Vanilla AI (Disable BetterGunplay ally overrides)",
+          "false": "Mode: Vanilla AI (Disable BetterGunplay ally overrides)",
+          "condition": { "math": [ "n_bg_ally_mode == 4" ] }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          { "math": [ "n_bg_ally_mode = 4" ] },
+          { "math": [ "n_bg_ally_rule_init = 0" ] },
+          { "math": [ "n_bg_npc_aim_state = 0" ] },
+          { "set_npc_aim_rule": "AIM_WHEN_CONVENIENT" },
+          {
+            "run_eocs": {
+              "id": "EOC_BG_ALLY_CLEAR_FORCED_HOLD_4",
+              "condition": { "math": [ "n_bg_ally_forced_hold == 1" ] },
+              "effect": [
+                { "math": [ "n_bg_ally_forced_hold = 0" ] },
+                { "clear_npc_rule": "hold_the_line" }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Keep close formation (follow_close)",
+          "false": "Rule [OFF]: Keep close formation (follow_close)",
+          "condition": { "npc_rule": "follow_close" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [ { "toggle_npc_rule": "follow_close" } ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Hold the line / don't roam (hold_the_line)",
+          "false": "Rule [OFF]: Hold the line / don't roam (hold_the_line)",
+          "condition": { "npc_rule": "hold_the_line" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          { "toggle_npc_rule": "hold_the_line" },
+          { "math": [ "n_bg_ally_forced_hold = 0" ] }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Avoid lingering in doorways (avoid_doors)",
+          "false": "Rule [OFF]: Avoid lingering in doorways (avoid_doors)",
+          "condition": { "npc_rule": "avoid_doors" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [
+          { "toggle_npc_rule": "avoid_doors" },
+          { "math": [ "n_bg_ally_doors_manual = 1" ] }
+        ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Use firearms in combat (use_guns)",
+          "false": "Rule [OFF]: Use firearms in combat (use_guns)",
+          "condition": { "npc_rule": "use_guns" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [ { "toggle_npc_rule": "use_guns" } ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Hold fire / do not engage (forbid_engage)",
+          "false": "Rule [OFF]: Hold fire / do not engage (forbid_engage)",
+          "condition": { "npc_rule": "forbid_engage" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [ { "toggle_npc_rule": "forbid_engage" } ]
+      },
+      {
+        "truefalsetext": {
+          "true": "Rule [ON]: Avoid friendly fire (avoid_friendly_fire)",
+          "false": "Rule [OFF]: Avoid friendly fire (avoid_friendly_fire)",
+          "condition": { "npc_rule": "avoid_friendly_fire" }
+        },
+        "topic": "TALK_BG_ALLY_TACTICS",
+        "effect": [ { "toggle_npc_rule": "avoid_friendly_fire" } ]
+      },
+      { "text": "Back to follower menu.", "topic": "TALK_FRIEND" },
+      { "text": "<lets_go>", "topic": "TALK_DONE" }
+    ]
+  }
+]

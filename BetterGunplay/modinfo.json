@@ -1,0 +1,11 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "BetterGunplay",
+    "name": "Better Gunplay",
+    "authors": [ "Medkar" ],
+    "description": "Tactical gunplay overhaul for Cataclysm: universal firearm handling and burst-fire patches, a Firearm Stance & Overwatch menu, cover-based suppression, smarter armed bandits who hold angles, suppress doorways, and push corners, plus fireteam tactics for friendly followers.",
+    "category": "rebalance",
+    "dependencies": [ "dda" ]
+  }
+]
