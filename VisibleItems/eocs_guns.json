@@ -3669,388 +3669,404 @@
   },
   {
     "type": "effect_on_condition",
+    "id": "EOC_VIS_INC_GUN_CNT",
+    "effect": [
+      {
+        "math": [
+          "vis_tmp_cnt += 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_MARK_SLING_HIT",
+    "effect": [
+      {
+        "math": [
+          "vis_tmp_hit = 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_TRY_SLING_ARCH",
+    "condition": {
+      "u_has_worn_with_flag": {
+        "context_val": "gflag"
+      }
+    },
+    "effect": [
+      {
+        "math": [
+          "vis_tmp_cnt = 0"
+        ]
+      },
+      {
+        "math": [
+          "vis_tmp_hit = 0"
+        ]
+      },
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+          {
+            "flags": [
+              {
+                "context_val": "gflag"
+              }
+            ],
+            "condition": {
+              "not": {
+                "or": [
+                  {
+                    "npc_has_flag": "VIS_SLING_VEST"
+                  },
+                  {
+                    "npc_has_flag": "VIS_SLING_FRONT"
+                  },
+                  {
+                    "npc_has_flag": "VIS_SLING_BACK"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "true_eocs": [
+          "EOC_VIS_INC_GUN_CNT"
+        ]
+      },
+      {
+        "if": {
+          "u_has_wielded_with_flag": {
+            "context_val": "gflag"
+          }
+        },
+        "then": [
+          {
+            "math": [
+              "vis_tmp_cnt -= 1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "vis_tmp_cnt > 0"
+          ]
+        },
+        "then": [
+          {
+            "u_run_inv_eocs": "all",
+            "search_data": [
+              {
+                "worn_only": true,
+                "flags": [
+                  {
+                    "context_val": "sflag"
+                  },
+                  {
+                    "context_val": "gflag"
+                  }
+                ]
+              }
+            ],
+            "true_eocs": [
+              "EOC_VIS_MARK_SLING_HIT"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "vis_tmp_hit > 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "compare_string": [
+                "back",
+                {
+                  "context_val": "slot"
+                }
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "compare_string": [
+                    "",
+                    {
+                      "global_val": "vis_tmp_back"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "copy_var": {
+                      "context_val": "ov_primary"
+                    },
+                    "target_var": {
+                      "global_val": "vis_tmp_back"
+                    }
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "compare_string": [
+                    "",
+                    {
+                      "global_val": "vis_tmp_front"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "copy_var": {
+                      "context_val": "ov_primary"
+                    },
+                    "target_var": {
+                      "global_val": "vis_tmp_front"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "not": {
+                            "compare_string": [
+                              "",
+                              {
+                                "context_val": "ov_fallback"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "compare_string": [
+                            "",
+                            {
+                              "global_val": "vis_tmp_back"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "copy_var": {
+                          "context_val": "ov_fallback"
+                        },
+                        "target_var": {
+                          "global_val": "vis_tmp_back"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
     "id": "EOC_VIS_SCAN_VEST_SLINGS",
     "condition": {
       "u_has_worn_with_flag": "VIS_SLING_VEST"
     },
     "effect": [
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_LMG"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_LMG"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_LMG",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_lmg",
+          "ov_fallback": "vis_gun_back_lmg"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_SNIPER"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_SNIPER"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_SNIPER",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_sniper",
+          "ov_fallback": "vis_gun_back_sniper"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_SCIFI_ENERGY"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_SCIFI_ENERGY"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_SCIFI_ENERGY",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_scifi_energy",
+          "ov_fallback": "vis_gun_back_scifi_energy"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_BULLPUP_MIL"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_BULLPUP_MIL"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_BULLPUP_MIL",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_bullpup_mil",
+          "ov_fallback": "vis_gun_back_bullpup_mil"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_AR_FDE"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_AR_FDE"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_AR_FDE",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_ar_fde",
+          "ov_fallback": "vis_gun_back_ar_fde"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_BATTLE_RIFLE"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_BATTLE_RIFLE"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_BATTLE_RIFLE",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_battle_rifle",
+          "ov_fallback": "vis_gun_back_battle_rifle"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_AR_BLACK"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_AR_BLACK"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_AR_BLACK",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_ar_black",
+          "ov_fallback": "vis_gun_back_ar_black"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_AK_MODERN"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_AK_MODERN"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_AK_MODERN",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_ak_modern",
+          "ov_fallback": "vis_gun_back_ak_modern"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_AK_WOOD"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_AK_WOOD"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_AK_WOOD",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_ak_wood",
+          "ov_fallback": "vis_gun_back_ak_wood"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_WOOD_RIFLE"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_WOOD_RIFLE"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_WOOD_RIFLE",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_wood_rifle",
+          "ov_fallback": "vis_gun_back_wood_rifle"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_SYNTH_RIFLE"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_SYNTH_RIFLE"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_SYNTH_RIFLE",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_synth_rifle",
+          "ov_fallback": "vis_gun_back_synth_rifle"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_TAC_SHOTGUN"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_TAC_SHOTGUN"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_TAC_SHOTGUN",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_tac_shotgun",
+          "ov_fallback": "vis_gun_back_tac_shotgun"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_WOOD_SHOTGUN"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_WOOD_SHOTGUN"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_WOOD_SHOTGUN",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_wood_shotgun",
+          "ov_fallback": "vis_gun_back_wood_shotgun"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_DOUBLE_SHOTGUN"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_DOUBLE_SHOTGUN"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_DOUBLE_SHOTGUN",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_double_shotgun",
+          "ov_fallback": "vis_gun_back_double_shotgun"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_GL_LAUNCHER"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_GL_LAUNCHER"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_GL_LAUNCHER",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_gl_launcher",
+          "ov_fallback": "vis_gun_back_gl_launcher"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_SMG_TAC"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_SMG_TAC"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_SMG_TAC",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_smg_tac",
+          "ov_fallback": "vis_gun_back_smg_tac"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_SMG_CLASSIC"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_SMG_CLASSIC"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_SMG_CLASSIC",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_smg_classic",
+          "ov_fallback": "vis_gun_back_smg_classic"
+        }
       },
       {
-        "u_run_inv_eocs": "all",
-        "search_data": [
-          {
-            "worn_only": true,
-            "condition": {
-              "and": [
-                {
-                  "npc_has_flag": "VIS_SLING_VEST"
-                },
-                {
-                  "npc_has_flag": "VIS_GUN_COMPACT"
-                }
-              ]
-            }
-          }
-        ],
-        "true_eocs": [
-          "EOC_VIS_SET_VEST_COMPACT"
-        ]
+        "run_eocs": "EOC_VIS_TRY_SLING_ARCH",
+        "variables": {
+          "sflag": "VIS_SLING_VEST",
+          "gflag": "VIS_GUN_COMPACT",
+          "slot": "vest",
+          "ov_primary": "vis_gun_vest_compact",
+          "ov_fallback": "vis_gun_back_compact"
+        }
       }
     ]
   },
@@ -6235,8 +6251,18 @@
     },
     "effect": [
       {
-        "run_eocs": "EOC_VIS_GUN_SYNC",
-        "time_in_future": 1
+        "run_eocs": "EOC_VIS_GUN_SYNC_DELAYED",
+        "time_in_future": "1 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_GUN_SYNC_DELAYED",
+    "global": true,
+    "effect": [
+      {
+        "run_eocs": "EOC_VIS_GUN_SYNC"
       }
     ]
   },
@@ -6247,8 +6273,8 @@
     "required_event": "character_takeoff_item",
     "effect": [
       {
-        "run_eocs": "EOC_VIS_GUN_SYNC",
-        "time_in_future": 1
+        "run_eocs": "EOC_VIS_GUN_SYNC_DELAYED",
+        "time_in_future": "1 seconds"
       }
     ]
   },
@@ -6259,7 +6285,69 @@
     "required_event": "character_wields_item",
     "effect": [
       {
-        "run_eocs": "EOC_VIS_GUN_SYNC"
+        "if": {
+          "or": [
+            {
+              "compare_string": [
+                "null",
+                {
+                  "context_val": "itype"
+                }
+              ]
+            },
+            {
+              "compare_string": [
+                "",
+                {
+                  "context_val": "itype"
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_VIS_GUN_SYNC"
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "or": [
+                {
+                  "u_has_worn_with_flag": "VIS_WORN_GUN_FRONT"
+                },
+                {
+                  "u_has_worn_with_flag": "VIS_WORN_GUN_BACK"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": [
+                  "EOC_VIS_CLEAR_GUN_FRONT",
+                  "EOC_VIS_CLEAR_GUN_BACK"
+                ]
+              },
+              {
+                "set_string_var": "",
+                "target_var": {
+                  "u_val": "vis_gun_front_worn"
+                }
+              },
+              {
+                "set_string_var": "",
+                "target_var": {
+                  "u_val": "vis_gun_back_worn"
+                }
+              }
+            ]
+          },
+          {
+            "run_eocs": "EOC_VIS_GUN_SYNC_DELAYED",
+            "time_in_future": "1 seconds"
+          }
+        ]
       }
     ]
   },
@@ -6281,8 +6369,19 @@
     "required_event": "character_armor_destroyed",
     "effect": [
       {
-        "run_eocs": "EOC_VIS_GUN_SYNC",
-        "time_in_future": 1
+        "run_eocs": "EOC_VIS_GUN_SYNC_DELAYED",
+        "time_in_future": "1 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_VIS_GUN_ON_LOAD",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "effect": [
+      {
+        "run_eocs": "EOC_VIS_GUN_SYNC"
       }
     ]
   },
@@ -6291,7 +6390,7 @@
     "id": "EOC_VIS_GUN_SYNC_FALLBACK",
     "eoc_type": "RECURRING",
     "global": true,
-    "recurrence": 1,
+    "recurrence": "1 seconds",
     "effect": [
       {
         "run_eocs": "EOC_VIS_GUN_SYNC"
