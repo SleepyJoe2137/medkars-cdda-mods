@@ -1,5 +1,39 @@
 [
   {
+    "type": "mutation",
+    "id": "VIS_ENHANCED_NVG_OFF",
+    "name": { "str": "Mounted Enhanced NVGs (raised)" },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "VIS_ENHANCED_NVG_ON",
+    "name": { "str": "Mounted Enhanced NVGs (lowered)" },
+    "points": 0,
+    "description": "Internal visual state marker.",
+    "valid": false,
+    "purifiable": false,
+    "player_display": false
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_noosphere_recon_goggles_off",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [ "VIS_ENHANCED_NVG_OFF" ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_noosphere_recon_goggles_on",
+    "has": "WORN",
+    "condition": "ALWAYS",
+    "mutations": [ "VIS_ENHANCED_NVG_ON" ]
+  },
+  {
     "id": "noosphere_hub_recon_goggles",
     "copy-from": "enhanced_nvg",
     "type": "ITEM",
@@ -9,6 +43,11 @@
     "description": "A compact helmet-mounted Hub 01 optical suite combining light amplification and thermal imaging in a low-profile goggle housing.  Clips onto any standard helmet NVG shroud without requiring the full modular recon headgear.",
     "price": "10000 USD",
     "price_postapoc": "60 USD",
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "THERMAL_VISION_GOOD" },
+      { "id": "ench_noosphere_recon_goggles_off" }
+    ],
     "use_action": {
       "type": "transform",
       "msg": "You flip the Hub 01 recon goggles down and switch them on.",
@@ -26,6 +65,11 @@
     "looks_like": "enhanced_nvg_on",
     "description": "The Hub 01 recon goggles are lowered and running in combined night vision and thermal mode.  Activate them to switch them off and flip them up.",
     "revert_to": "noosphere_hub_recon_goggles",
+    "passive_effects": [
+      { "id": "nvg_good" },
+      { "id": "THERMAL_VISION_GOOD" },
+      { "id": "ench_noosphere_recon_goggles_on" }
+    ],
     "use_action": {
       "ammo_scale": 0,
       "type": "transform",
@@ -68,16 +112,6 @@
     "flags": [ "BELTED", "OVERSIZE", "WATER_FRIENDLY", "ELECTRONIC", "USE_UPS", "VARSIZE" ],
     "armor": [
       {
-        "covers": [ "torso" ],
-        "specifically_covers": [ "torso_waist" ],
-        "coverage": 20,
-        "encumbrance": 4,
-        "material": [
-          { "type": "aluminum", "covered_by_mat": 70, "thickness": 1.5 },
-          { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 }
-        ]
-      },
-      {
         "covers": [ "leg_l", "leg_r" ],
         "specifically_covers": [ "leg_hip_l", "leg_hip_r", "leg_upper_l", "leg_upper_r" ],
         "coverage": 20,
@@ -118,16 +152,6 @@
     "extend": { "flags": [ "SPAWN_ACTIVE" ] },
     "passive_effects": [ { "id": "ench_noosphere_hip_exo_active" } ],
     "armor": [
-      {
-        "covers": [ "torso" ],
-        "specifically_covers": [ "torso_waist" ],
-        "coverage": 20,
-        "encumbrance": 2,
-        "material": [
-          { "type": "aluminum", "covered_by_mat": 70, "thickness": 1.5 },
-          { "type": "nylon", "covered_by_mat": 100, "thickness": 1.0 }
-        ]
-      },
       {
         "covers": [ "leg_l", "leg_r" ],
         "specifically_covers": [ "leg_hip_l", "leg_hip_r", "leg_upper_l", "leg_upper_r" ],
