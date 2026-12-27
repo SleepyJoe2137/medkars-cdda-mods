@@ -66,6 +66,40 @@
   },
   {
     "type": "item_group",
+    "id": "noosphere_skat9_ballistic_recon_loaded",
+    "subtype": "collection",
+    "container-item": "noosphere_skat9_suit",
+    "entries": [
+      {
+        "item": "heavy_battery_cell",
+        "ammo-item": "battery",
+        "charges": 259
+      },
+      {
+        "item": "gasfilter_med",
+        "ammo-item": "gasfilter_m",
+        "charges": 100
+      },
+      {
+        "item": "noosphere_internal_air_tank",
+        "ammo-item": "noosphere_compressed_air",
+        "charges": 40
+      },
+      {
+        "item": "noosphere_hub01_plate_basic",
+        "count": 2
+      },
+      {
+        "item": "noosphere_hub01_side_plate_basic",
+        "count": 2
+      },
+      {
+        "item": "noosphere_hub_recon_goggles"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
     "id": "noosphere_hunter_backpack",
     "subtype": "distribution",
     "entries": [
@@ -203,6 +237,41 @@
   },
   {
     "type": "item_group",
+    "id": "noosphere_hunter_kit_skat9_recon",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "under_armor",
+        "prob": 100
+      },
+      {
+        "item": "under_armor_shorts",
+        "prob": 100
+      },
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "group": "noosphere_skat9_ballistic_recon_loaded",
+        "prob": 100
+      },
+      {
+        "group": "noosphere_bolt_pouch_loaded",
+        "prob": 100
+      },
+      {
+        "group": "noosphere_hunter_backpack",
+        "prob": 100
+      },
+      {
+        "item": "noosphere_cloak_camonet",
+        "prob": 50
+      }
+    ]
+  },
+  {
+    "type": "item_group",
     "id": "noosphere_hunter_kit_hub01",
     "subtype": "collection",
     "entries": [
@@ -322,7 +391,11 @@
       },
       {
         "group": "noosphere_hunter_kit_skat9_nvg",
-        "prob": 20
+        "prob": 13
+      },
+      {
+        "group": "noosphere_hunter_kit_skat9_recon",
+        "prob": 7
       },
       {
         "group": "noosphere_hunter_kit_hub01",

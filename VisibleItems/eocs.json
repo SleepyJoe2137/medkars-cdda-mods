@@ -210,7 +210,10 @@
             { "compare_string": [ "combat_exoskeleton_medium", { "context_val": "itype" } ] },
             { "compare_string": [ "combat_exoskeleton_heavy", { "context_val": "itype" } ] },
             { "compare_string": [ "robofac_hardshell_armor", { "context_val": "itype" } ] },
-            { "compare_string": [ "robofac_hardshell_armor_on", { "context_val": "itype" } ] }
+            { "compare_string": [ "robofac_hardshell_armor_on", { "context_val": "itype" } ] },
+            { "compare_string": [ "noosphere_skat9_suit", { "context_val": "itype" } ] },
+            { "compare_string": [ "noosphere_skat9_suit_papr", { "context_val": "itype" } ] },
+            { "compare_string": [ "noosphere_skat9_suit_scba", { "context_val": "itype" } ] }
           ]
         },
         "then": [ { "run_eocs": "EOC_VIS_CLEAR_ALL" } ]

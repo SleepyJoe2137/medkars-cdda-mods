@@ -14,7 +14,23 @@
         { "item": "noosphere_internal_air_tank", "prob": 100, "count": [ 1, 2 ] },
         { "item": "noosphere_artifact_container", "prob": 100, "count": [ 1, 2 ] },
         { "item": "noosphere_bolt_pouch", "prob": 100 },
-        { "item": "noosphere_throwing_bolt", "prob": 100, "charges": [ 10, 20 ] }
+        { "item": "noosphere_throwing_bolt", "prob": 100, "charges": [ 10, 20 ] },
+        { "item": "noosphere_hub_recon_goggles", "prob": 30 },
+        { "item": "noosphere_hip_exo", "prob": 25 },
+        { "item": "noosphere_ups_pouch", "prob": 90 },
+        { "item": "battery_ups", "count": [ 1, 3 ], "prob": 85 }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "NC_ROBOFAC_INTERCOM_trade",
+    "copy-from": "NC_ROBOFAC_INTERCOM_trade",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "item": "noosphere_ups_pouch", "count": [ 1, 2 ], "prob": 100 },
+        { "item": "battery_ups", "count": [ 1, 3 ], "prob": 100 }
       ]
     }
   },
@@ -267,6 +283,26 @@
           { "u_spawn_item": "noosphere_hub01_side_plate_uhmwpe", "count": 2 }
         ],
         "topic": "TALK_ROBOFAC_INTERCOM_PLATES_UHMWPE_BOUGHT"
+      },
+      {
+        "text": "[4 HGC] Purchase a set of Hub 01 recon goggles (helmet-mounted NV+IR).",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 4 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 4, "popup": true },
+          { "u_spawn_item": "noosphere_hub_recon_goggles", "count": 1 },
+          { "u_spawn_item": "medium_battery_cell", "count": 1 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_RECON_GOGGLES_BOUGHT"
+      },
+      {
+        "text": "[6 HGC] Purchase a Hub 01 kinetic hip exoskeleton.",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 6 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 6, "popup": true },
+          { "u_spawn_item": "noosphere_hip_exo", "count": 1 },
+          { "u_spawn_item": "heavy_plus_battery_cell", "count": 1 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_HIP_EXO_BOUGHT"
       }
     ]
   },
@@ -332,6 +368,22 @@
     "id": "TALK_ROBOFAC_INTERCOM_CANISTER_BOUGHT",
     "type": "talk_topic",
     "dynamic_line": "&A lead-lined olive cylinder rolls into the transfer tray, fitted with a steel belt clip and heavy locking latches.  \"Throw the stasis latches once a specimen is inside to kill its resonance and passive effects for transport back here.\"",
+    "responses": [
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_RECON_GOGGLES_BOUGHT",
+    "type": "talk_topic",
+    "dynamic_line": "&A padded hard case slides into the transfer tray containing low-profile Hub 01 recon goggles and a medium battery cell.  \"Same dual light-amp and thermal optics as the modular headgear, stripped down to clip onto any standard NVG shroud.\"",
+    "responses": [
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_HIP_EXO_BOUGHT",
+    "type": "talk_topic",
+    "dynamic_line": "&A compact crate slides out of the bulk transfer hatch holding a lightweight aluminum-and-polymer hip frame and a big tool battery.  \"Not a combat exo—no armor to speak of, just brushless assist on long hauls.  Toggle it on when you need it.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]

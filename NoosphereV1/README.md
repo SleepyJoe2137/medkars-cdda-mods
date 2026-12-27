@@ -40,6 +40,8 @@ When powered on, it seals shut with active climate control, electric immunity, g
 
 Hub 01 also sells matching composite ballistic plate sets: standard polymer-steel plates (2 HGC, available immediately) and upgraded UHMWPE-steel plates (4 HGC, unlocked after the collapsed tower research). Camouflage netting from Hub 01 Hardshell is ported directly into this mod as a standalone item and recipe.
 
+Additional Hub 01 field gear includes helmet-mounted recon goggles (4 HGC, same NV+IR optics as the modular recon headgear), a lightweight kinetic hip exoskeleton (6 HGC, reduces walking/running exertion and eases carry weight without replacing full combat exoskeletons), a belt-clippable UPS pouch sized for plugged-in heavy batteries (craftable at Tailoring 2 and sold by Hub 01 and Artie), and UPS conversion kits stocked in Hub 01 and Artie trade inventories.
+
 NPCS AND STARTING OPTIONS
 
 Outside Hub 01 you will find a small campfire camp of artifact hunters who trade basic field gear and explain how probing and detectors work if you ask. Off-duty and hireable hunters also rotate through the Ancilla Bar. Past day 20 (or after finishing a Hub 01 contract), Quartermaster Arthur "Artie" Kowalski sets up a surplus shack outside Hub 01 selling Western rifles, ammo, attachments, meds, and field gear.

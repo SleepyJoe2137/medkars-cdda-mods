@@ -159,6 +159,31 @@
         "tiles": [
           { "id": "f_noosphere_artifact_analyzer", "fg": 33 }
         ]
+      },
+      {
+        "file": "gfx/hub01_field_gear_32x32.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "noosphere_hip_exo", "fg": 34 },
+          { "id": "noosphere_hip_exo_on", "fg": 35 },
+          { "id": "noosphere_ups_pouch", "fg": 36 }
+        ]
+      },
+      {
+        "file": "gfx/hub01_hip_exo_worn_32x36.png",
+        "sprite_width": 32,
+        "sprite_height": 36,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -8,
+        "tiles": [
+          { "id": [ "overlay_male_worn_noosphere_hip_exo", "overlay_worn_noosphere_hip_exo" ], "fg": 37 },
+          { "id": "overlay_female_worn_noosphere_hip_exo", "fg": 38 },
+          { "id": [ "overlay_male_worn_noosphere_hip_exo_on", "overlay_worn_noosphere_hip_exo_on" ], "fg": 39 },
+          { "id": "overlay_female_worn_noosphere_hip_exo_on", "fg": 40 }
+        ]
       }
     ]
   }
