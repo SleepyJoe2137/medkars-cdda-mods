@@ -703,5 +703,25 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NOOSPHERE_VENT_SPILLED_AIR",
+    "effect": [
+      { "u_location_variable": { "context_val": "vent_loc" } },
+      {
+        "u_map_run_item_eocs": "all",
+        "loc": { "context_val": "vent_loc" },
+        "min_radius": 0,
+        "max_radius": 3,
+        "search_data": [ { "id": "noosphere_compressed_air" } ],
+        "true_eocs": [
+          {
+            "id": "EOC_NOOSPHERE_DELETE_LOOSE_AIR",
+            "effect": [ "npc_die" ]
+          }
+        ]
+      }
+    ]
   }
 ]

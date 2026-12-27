@@ -37,6 +37,8 @@
     "time": "18 m",
     "autolearn": true,
     "qualities": [ { "id": "PRESSURIZATION", "level": 1 } ],
+    "flags": [ "FULL_MAGAZINE" ],
+    "result_eocs": [ "EOC_NOOSPHERE_VENT_SPILLED_AIR" ],
     "components": [ [ [ "noosphere_internal_air_tank", 1 ] ] ]
   },
   {

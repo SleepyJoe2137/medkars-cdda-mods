@@ -40,7 +40,7 @@
     "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
     "name": { "str_sp": "Hub 01 recon goggles" },
     "looks_like": "enhanced_nvg",
-    "description": "A compact helmet-mounted Hub 01 optical suite combining light amplification and thermal imaging in a low-profile goggle housing.  Clips onto any standard helmet NVG shroud without requiring the full modular recon headgear.",
+    "description": "A compact helmet-mounted Hub 01 optical suite combining light amplification and thermal imaging in a low-profile goggle housing.  Clips onto any standard helmet NVG shroud.",
     "price": "10000 USD",
     "price_postapoc": "60 USD",
     "passive_effects": [
@@ -96,7 +96,7 @@
     "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
     "category": "armor",
     "name": { "str": "Hub 01 kinetic hip exoskeleton" },
-    "description": "A lightweight aluminum-and-polymer hip and thigh assist frame built by Hub 01 for long overland hauls.  Two compact brushless actuators at the hips take some of the strain out of walking, sprinting, and carrying heavy packs without the bulk of a full combat exoskeleton.  Runs on a heavy tool battery or a UPS.",
+    "description": "A lightweight aluminum-and-polymer hip and thigh assist frame built by Hub 01 for long overland hauls.  Two compact actuators at the hips ease the strain of walking, sprinting, and carrying heavy loads.  Runs on a heavy tool battery or a UPS.",
     "weight": "2500 g",
     "volume": "3500 ml",
     "longest_side": "45 cm",
@@ -176,8 +176,8 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "category": "container",
-    "name": { "str": "UPS belt pouch", "str_pl": "UPS belt pouches" },
-    "description": "A stiffened nylon pouch with a heavy-duty belt clip, PALS webbing, and a pass-through port sized to hold a Unified Power Supply with a heavy tool battery attached.",
+    "name": { "str": "UPS thigh pouch", "str_pl": "UPS thigh pouches" },
+    "description": "A stiffened nylon drop-leg pouch with a thigh strap, PALS webbing, and a cable pass-through port, sized to hold a Unified Power Supply with a heavy tool battery attached.",
     "weight": "220 g",
     "volume": "500 ml",
     "longest_side": "24 cm",
@@ -186,13 +186,13 @@
     "material": [ "nylon", "plastic" ],
     "symbol": "[",
     "color": "dark_gray",
-    "flags": [ "BELT_CLIP", "BELTED", "PALS_MEDIUM", "STURDY", "WATER_FRIENDLY" ],
+    "flags": [ "BELTED", "OVERSIZE", "PALS_MEDIUM", "STURDY", "WATER_FRIENDLY" ],
     "armor": [
       {
         "encumbrance": [ 1, 3 ],
-        "coverage": 8,
-        "covers": [ "torso" ],
-        "specifically_covers": [ "torso_waist" ]
+        "coverage": 15,
+        "covers": [ "leg_r" ],
+        "specifically_covers": [ "leg_upper_r" ]
       }
     ],
     "pocket_data": [

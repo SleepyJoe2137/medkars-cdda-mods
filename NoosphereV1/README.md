@@ -40,7 +40,7 @@ When powered on, it seals shut with active climate control, electric immunity, g
 
 Hub 01 also sells matching composite ballistic plate sets: standard polymer-steel plates (2 HGC, available immediately) and upgraded UHMWPE-steel plates (4 HGC, unlocked after the collapsed tower research). Camouflage netting from Hub 01 Hardshell is ported directly into this mod as a standalone item and recipe.
 
-Additional Hub 01 field gear includes helmet-mounted recon goggles (4 HGC, same NV+IR optics as the modular recon headgear), a lightweight kinetic hip exoskeleton (6 HGC, reduces walking/running exertion and eases carry weight without replacing full combat exoskeletons), a belt-clippable UPS pouch sized for plugged-in heavy batteries (craftable at Tailoring 2 and sold by Hub 01 and Artie), and UPS conversion kits stocked in Hub 01 and Artie trade inventories.
+Additional Hub 01 field gear includes helmet-mounted recon goggles (4 HGC, same NV+IR optics as the modular recon headgear), a lightweight kinetic hip exoskeleton (6 HGC, reduces walking/running exertion and eases carry weight without replacing full combat exoskeletons), a drop-leg/MOLLE UPS thigh pouch sized for plugged-in heavy batteries (craftable at Tailoring 2 and sold by Hub 01 and Artie), and UPS conversion kits stocked in Hub 01 and Artie trade inventories.
 
 NPCS AND STARTING OPTIONS
 
