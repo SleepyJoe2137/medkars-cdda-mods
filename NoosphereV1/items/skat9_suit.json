@@ -25,18 +25,18 @@
           "EOC_NOOSPHERE_SKAT9_TO_SCBA"
         ],
         "allow_cancel": true,
-        "title": "Excursion suit controls (unsealed)",
+        "title": "Excursion suit controls (standby)",
         "names": [
-          "Seal & engage PAPR",
-          "Seal & engage SCBA"
+          "Engage PAPR & climate control",
+          "Engage SCBA & climate control"
         ],
         "keys": [
           "1",
           "2"
         ],
         "descriptions": [
-          "Seal bypass vents and run climate control + positive-pressure PAPR filtration (heavy battery + CBRN filter).",
-          "Seal bypass vents and run climate control + closed-cycle internal air supply (heavy battery + air cylinder)."
+          "Start the positive-pressure respirator blower and climate control (heavy battery + CBRN filter).",
+          "Open the internal air cylinder valve and start climate control (heavy battery + air cylinder)."
         ]
       }
     ]
@@ -53,7 +53,7 @@
         "allow_cancel": true,
         "title": "Excursion suit controls (PAPR active)",
         "names": [
-          "Power down & unseal",
+          "Power down (standby)",
           "Switch to SCBA"
         ],
         "keys": [
@@ -61,8 +61,8 @@
           "2"
         ],
         "descriptions": [
-          "Shut down the PAPR blower and climate control, and crack open the bypass vents.",
-          "Close the PAPR intake and switch breathing supply to the internal compressed air cylinder."
+          "Shut down the respirator blower and climate control.",
+          "Close the blower intake and switch breathing supply to the internal air cylinder."
         ]
       }
     ]
@@ -79,7 +79,7 @@
         "allow_cancel": true,
         "title": "Excursion suit controls (SCBA active)",
         "names": [
-          "Power down & unseal",
+          "Power down (standby)",
           "Switch to PAPR"
         ],
         "keys": [
@@ -87,8 +87,8 @@
           "2"
         ],
         "descriptions": [
-          "Close the air cylinder valve, shut down climate control, and crack open the bypass vents.",
-          "Close the air cylinder valve and switch breathing supply to the positive-pressure PAPR blower."
+          "Close the air cylinder valve and shut down climate control.",
+          "Close the air cylinder valve and start the positive-pressure respirator blower."
         ]
       }
     ]
@@ -102,7 +102,7 @@
         "active": true
       },
       {
-        "u_message": "You seal the bypass vents and engage the PAPR blower."
+        "u_message": "You start the respirator blower and climate control."
       }
     ]
   },
@@ -115,7 +115,7 @@
         "active": true
       },
       {
-        "u_message": "You seal the bypass vents and open the internal compressed air cylinder valve."
+        "u_message": "You open the internal air cylinder valve and start climate control."
       }
     ]
   },
@@ -127,7 +127,7 @@
         "transform_item": "noosphere_skat9_suit"
       },
       {
-        "u_message": "You shut down the PAPR blower and crack open the bypass vents."
+        "u_message": "You shut down the respirator blower and climate control."
       }
     ]
   },
@@ -140,7 +140,7 @@
         "active": true
       },
       {
-        "u_message": "You close the PAPR intake and open the internal compressed air cylinder valve."
+        "u_message": "You close the blower intake and open the internal air cylinder valve."
       }
     ]
   },
@@ -152,7 +152,7 @@
         "transform_item": "noosphere_skat9_suit"
       },
       {
-        "u_message": "You close the air cylinder valve and crack open the bypass vents."
+        "u_message": "You close the air cylinder valve and shut down climate control."
       }
     ]
   },
@@ -165,7 +165,7 @@
         "active": true
       },
       {
-        "u_message": "You close the air cylinder valve and engage the PAPR blower."
+        "u_message": "You close the air cylinder valve and start the respirator blower."
       }
     ]
   },
@@ -321,8 +321,8 @@
     },
     "looks_like": "smoxygen_tank",
     "description": "A slim, high-pressure carbon-wrapped aluminum cylinder holding filtered compressed air, contoured to slot into the dorsal SCBA bay of a Hub 01 Hazardous Excursion Suit.  It can be repressurized with a hand pump or air compressor.",
-    "weight": "1850 g",
-    "volume": "1500 ml",
+    "weight": "1150 g",
+    "volume": "1100 ml",
     "longest_side": "28 cm",
     "price": "120 USD",
     "price_postapoc": "15 USD",
@@ -364,7 +364,7 @@
     "name": {
       "str": "Hub 01 polymer-steel ballistic plate"
     },
-    "description": "A concave ballistic insert printed by Hub 01, pairing a thin tempered steel strike face with a molded standard-polymer spall backer.  Lighter than heavy steel and field-repairable, it stops pistol rounds, fragments, and shrapnel without shattering like ceramic.  Designed to slot into a standard large plate pocket.",
+    "description": "A concave ballistic plate issued by Hub 01, pairing a thin steel face with a molded polymer backing.  Designed to slot into a plate carrier to stop pistol rounds and fragments.",
     "looks_like": "esapi_plate",
     "symbol": ",",
     "color": "dark_gray",
@@ -424,11 +424,11 @@
     "name": {
       "str": "Hub 01 polymer-steel side plate"
     },
-    "description": "A compact side ballistic insert printed by Hub 01, pairing a thin tempered steel strike face with a molded standard-polymer spall backer.  Designed to slot into a standard medium side plate pocket.",
+    "description": "A compact side ballistic plate issued by Hub 01, pairing a thin steel face with a molded polymer backing.  Designed to slot into a side plate pocket.",
     "looks_like": "esbi_plate",
     "symbol": ",",
     "color": "dark_gray",
-    "weight": "850 g",
+    "weight": "750 g",
     "volume": "600 ml",
     "longest_side": "18 cm",
     "price": "450 USD",
@@ -484,7 +484,7 @@
     "name": {
       "str": "Hub 01 UHMWPE-steel ballistic plate"
     },
-    "description": "A concave ballistic insert printed from Hub 01's upgraded UHMW polyethylene feedstock bonded behind a thin tempered steel strike face.  Built on the same mold as the standard polymer-steel plate, it handles standard rifle ball rounds at the same weight while retaining steel's multi-hit durability and field repairability.",
+    "description": "A lightweight concave ballistic plate manufactured by Hub 01 with a steel strike face bonded to a dense polyethylene backing.  Intended to slot into a plate carrier for protection against rifle fire.",
     "price": "1200 USD",
     "price_postapoc": "45 USD",
     "material": [
@@ -520,7 +520,8 @@
           "torso_upper"
         ]
       }
-    ]
+    ],
+    "weight": "1300 g"
   },
   {
     "id": "noosphere_hub01_side_plate_uhmwpe",
@@ -532,7 +533,7 @@
     "name": {
       "str": "Hub 01 UHMWPE-steel side plate"
     },
-    "description": "A compact side ballistic insert printed from Hub 01's upgraded UHMW polyethylene feedstock bonded behind a thin tempered steel strike face.  Provides lightweight, multi-hit flank protection without ceramic fragility.",
+    "description": "A lightweight side ballistic plate manufactured by Hub 01 with a steel strike face bonded to a dense polyethylene backing.  Intended to slot into a side plate pocket.",
     "price": "700 USD",
     "price_postapoc": "25 USD",
     "material": [
@@ -568,7 +569,8 @@
           "torso_lower"
         ]
       }
-    ]
+    ],
+    "weight": "550 g"
   },
   {
     "type": "MIGRATION",
@@ -663,25 +665,19 @@
       "str_pl": "Hub 01 excursion suits (unsealed)"
     },
     "looks_like": "robofac_enviro_suit",
-    "description": "A full-body hazardous environment and fragmentation suit issued by Hub 01, built from layered Nomex, Kevlar, and butyl rubber with reinforced boots, knuckle-plated gloves, and an integrated ballistic helmet with a tinted anti-glare faceplate.  It features front, back, and side ballistic plate pockets alongside an integrated powered air-purifying respirator (PAPR) and internal compressed-air SCBA bay.  Its environmental systems are powered down and the bypass vents are open for passive breathing; activate it to seal the suit and engage PAPR or SCBA mode.",
+    "description": "A heavy olive-drab environmental suit issued by Hub 01 for prolonged surface operations, with reinforced plating across the chest, upper limbs, and an integrated visored helmet.  Its layered fabric insulates against electrical discharges and light splashes while remaining slightly breathable, and pockets along the torso accept ballistic inserts.  Activate it to run the respirator blower or air supply for full gas and radiation protection alongside climate control.",
     "price": "8 kUSD",
     "price_postapoc": "500 USD",
     "material": [
       "nomex",
       "kevlar_layered",
-      "kevlar_rigid",
-      "kevlar",
-      "butyl_rubber",
-      "rubber",
-      "thermo_resin",
-      "hc_steel",
-      "lycra",
-      "hard_plastic_transp"
+      "nylon",
+      "thermo_resin"
     ],
-    "weight": "11100 g",
-    "volume": "14 L",
-    "warmth": 20,
-    "environmental_protection": 6,
+    "weight": "7400 g",
+    "volume": "12 L",
+    "warmth": 15,
+    "environmental_protection": 10,
     "flags": [
       "STURDY",
       "WATERPROOF",
@@ -694,7 +690,8 @@
       "USE_UPS",
       "SUN_GLASSES",
       "SWIM_GOGGLES",
-      "FLASH_PROTECTION"
+      "FLASH_PROTECTION",
+      "ELECTRIC_IMMUNE"
     ],
     "pocket_data": [
       {
@@ -853,6 +850,12 @@
     ],
     "armor": [
       {
+        "covers": [
+          "eyes"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "rigid_layer_only": true,
         "material": [
           {
             "type": "hard_plastic_transp",
@@ -864,25 +867,24 @@
             "covered_by_mat": 25,
             "thickness": 1.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "eyes"
-        ],
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "head"
+        ],
+        "coverage": 100,
+        "encumbrance": 14,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
@@ -894,199 +896,342 @@
             "covered_by_mat": 100,
             "thickness": 5.0
           }
-        ],
-        "encumbrance": 14,
-        "coverage": 100,
-        "covers": [
-          "head"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "mouth"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
             "covered_by_mat": 90,
             "thickness": 3.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "mouth"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "torso"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
             "thickness": 4.4
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "cover_vitals": 95,
-        "covers": [
-          "torso"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.25
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar_layered",
-            "covered_by_mat": 100,
-            "thickness": 3.0,
-            "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
         "covers": [
           "arm_l",
           "arm_r"
         ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "specifically_covers": [
+          "arm_shoulder_l",
+          "arm_shoulder_r",
+          "arm_upper_l",
+          "arm_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 3.0,
+            "thickness": 1.5,
             "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "leg_l",
-          "leg_r"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 30,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 16,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_back_r",
-          "hand_back_l"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
             "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
+        ],
+        "specifically_covers": [
+          "arm_elbow_l",
+          "arm_elbow_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.0
           }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
         ],
-        "encumbrance": 0,
+        "specifically_covers": [
+          "arm_lower_l",
+          "arm_lower_r"
+        ],
         "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_hip_l",
+          "leg_hip_r",
+          "leg_upper_l",
+          "leg_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar_layered",
+            "covered_by_mat": 100,
+            "thickness": 1.5,
+            "ignore_sheet_thickness": true
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_knee_l",
+          "leg_knee_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_lower_l",
+          "leg_lower_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
         "covers": [
           "hand_l",
           "hand_r"
         ],
         "specifically_covers": [
-          "hand_palm_r",
-          "hand_wrist_r",
-          "hand_palm_l",
-          "hand_wrist_l"
+          "hand_back_l",
+          "hand_back_r"
         ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 9,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
             "thickness": 2.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_palm_l",
+          "hand_palm_r",
+          "hand_wrist_l",
+          "hand_wrist_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_fingers_l",
+          "hand_fingers_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
           },
           {
             "type": "kevlar",
@@ -1097,56 +1242,10 @@
             "type": "lycra",
             "covered_by_mat": 100,
             "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_fingers_r",
-          "hand_fingers_l"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 85,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 90,
-            "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 18,
-        "coverage": 100,
         "covers": [
           "foot_l",
           "foot_r"
@@ -1157,38 +1256,33 @@
           "foot_ankle_r",
           "foot_heel_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 11,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
-            "covered_by_mat": 25,
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
             "thickness": 1.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -1197,38 +1291,33 @@
           "foot_arch_l",
           "foot_arch_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 1.0
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
+            "thickness": 1.5
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -1237,14 +1326,43 @@
           "foot_toes_l",
           "foot_toes_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          }
+        ]
       },
       {
+        "covers": [
+          "foot_l",
+          "foot_r"
+        ],
+        "specifically_covers": [
+          "foot_sole_l",
+          "foot_sole_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
         "material": [
           {
             "type": "rubber",
@@ -1254,25 +1372,9 @@
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "foot_l",
-          "foot_r"
-        ],
-        "specifically_covers": [
-          "foot_sole_l",
-          "foot_sole_r"
-        ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "POOR",
-        "volume_encumber_modifier": 0.2
+        ]
       }
     ]
   },
@@ -1289,8 +1391,8 @@
       "str": "Hub 01 excursion suit (PAPR)",
       "str_pl": "Hub 01 excursion suits (PAPR)"
     },
-    "description": "The Hub 01 hazardous excursion suit is sealed, with its climate control and positive-pressure PAPR blower drawing filtered air through the CBRN canister.  Electrical grounding and radiological seals are active; the filter only expends charges when airborne contaminants are present.",
-    "environmental_protection": 6,
+    "description": "A heavy olive-drab environmental suit issued by Hub 01 for prolonged surface operations, with reinforced plating across the chest, upper limbs, and an integrated visored helmet.  The positive-pressure respirator blower and climate control are currently running.",
+    "environmental_protection": 10,
     "environmental_protection_with_filter": 20,
     "consumption_per_use": [
       {
@@ -1330,6 +1432,12 @@
     ],
     "armor": [
       {
+        "covers": [
+          "eyes"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "rigid_layer_only": true,
         "material": [
           {
             "type": "hard_plastic_transp",
@@ -1341,25 +1449,24 @@
             "covered_by_mat": 25,
             "thickness": 1.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "eyes"
-        ],
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "head"
+        ],
+        "coverage": 100,
+        "encumbrance": 14,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
@@ -1371,199 +1478,342 @@
             "covered_by_mat": 100,
             "thickness": 5.0
           }
-        ],
-        "encumbrance": 14,
-        "coverage": 100,
-        "covers": [
-          "head"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "mouth"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
             "covered_by_mat": 90,
             "thickness": 3.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "mouth"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "torso"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
             "thickness": 4.4
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "cover_vitals": 95,
-        "covers": [
-          "torso"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.25
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar_layered",
-            "covered_by_mat": 100,
-            "thickness": 3.0,
-            "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
         "covers": [
           "arm_l",
           "arm_r"
         ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "specifically_covers": [
+          "arm_shoulder_l",
+          "arm_shoulder_r",
+          "arm_upper_l",
+          "arm_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 3.0,
+            "thickness": 1.5,
             "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "leg_l",
-          "leg_r"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 30,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 16,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_back_r",
-          "hand_back_l"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
             "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
+        ],
+        "specifically_covers": [
+          "arm_elbow_l",
+          "arm_elbow_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.0
           }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
         ],
-        "encumbrance": 0,
+        "specifically_covers": [
+          "arm_lower_l",
+          "arm_lower_r"
+        ],
         "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_hip_l",
+          "leg_hip_r",
+          "leg_upper_l",
+          "leg_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar_layered",
+            "covered_by_mat": 100,
+            "thickness": 1.5,
+            "ignore_sheet_thickness": true
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_knee_l",
+          "leg_knee_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_lower_l",
+          "leg_lower_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
         "covers": [
           "hand_l",
           "hand_r"
         ],
         "specifically_covers": [
-          "hand_palm_r",
-          "hand_wrist_r",
-          "hand_palm_l",
-          "hand_wrist_l"
+          "hand_back_l",
+          "hand_back_r"
         ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 9,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
             "thickness": 2.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_palm_l",
+          "hand_palm_r",
+          "hand_wrist_l",
+          "hand_wrist_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_fingers_l",
+          "hand_fingers_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
           },
           {
             "type": "kevlar",
@@ -1574,56 +1824,10 @@
             "type": "lycra",
             "covered_by_mat": 100,
             "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_fingers_r",
-          "hand_fingers_l"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 85,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 90,
-            "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 18,
-        "coverage": 100,
         "covers": [
           "foot_l",
           "foot_r"
@@ -1634,38 +1838,33 @@
           "foot_ankle_r",
           "foot_heel_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 11,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
-            "covered_by_mat": 25,
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
             "thickness": 1.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -1674,38 +1873,33 @@
           "foot_arch_l",
           "foot_arch_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 1.0
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
+            "thickness": 1.5
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -1714,14 +1908,43 @@
           "foot_toes_l",
           "foot_toes_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          }
+        ]
       },
       {
+        "covers": [
+          "foot_l",
+          "foot_r"
+        ],
+        "specifically_covers": [
+          "foot_sole_l",
+          "foot_sole_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
         "material": [
           {
             "type": "rubber",
@@ -1731,25 +1954,9 @@
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "foot_l",
-          "foot_r"
-        ],
-        "specifically_covers": [
-          "foot_sole_l",
-          "foot_sole_r"
-        ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       }
     ],
     "use_action": [
@@ -1760,6 +1967,15 @@
           "EOC_NOOSPHERE_SUIT_MENU_PAPR"
         ]
       }
+    ],
+    "weight": "7400 g",
+    "volume": "12 L",
+    "warmth": 15,
+    "material": [
+      "nomex",
+      "kevlar_layered",
+      "nylon",
+      "thermo_resin"
     ]
   },
   {
@@ -1775,7 +1991,7 @@
       "str": "Hub 01 excursion suit (SCBA)",
       "str_pl": "Hub 01 excursion suits (SCBA)"
     },
-    "description": "The Hub 01 hazardous excursion suit is sealed and isolated from the outside atmosphere, running its climate control while drawing breathable air from the internal compressed air cylinder.  Electrical grounding and radiological seals are active.",
+    "description": "A heavy olive-drab environmental suit issued by Hub 01 for prolonged surface operations, with reinforced plating across the chest, upper limbs, and an integrated visored helmet.  The internal air supply and climate control are currently running.",
     "environmental_protection": 25,
     "consumption_per_use": [
       {
@@ -1815,6 +2031,12 @@
     ],
     "armor": [
       {
+        "covers": [
+          "eyes"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "rigid_layer_only": true,
         "material": [
           {
             "type": "hard_plastic_transp",
@@ -1826,25 +2048,24 @@
             "covered_by_mat": 25,
             "thickness": 1.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "eyes"
-        ],
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "head"
+        ],
+        "coverage": 100,
+        "encumbrance": 14,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
@@ -1856,199 +2077,342 @@
             "covered_by_mat": 100,
             "thickness": 5.0
           }
-        ],
-        "encumbrance": 14,
-        "coverage": 100,
-        "covers": [
-          "head"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "mouth"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
           },
           {
             "type": "thermo_resin",
             "covered_by_mat": 90,
             "thickness": 3.0
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "mouth"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
+        "covers": [
+          "torso"
+        ],
+        "coverage": 100,
+        "encumbrance": 10,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
             "thickness": 4.4
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "cover_vitals": 95,
-        "covers": [
-          "torso"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.25
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar_layered",
-            "covered_by_mat": 100,
-            "thickness": 3.0,
-            "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
         "covers": [
           "arm_l",
           "arm_r"
         ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "specifically_covers": [
+          "arm_shoulder_l",
+          "arm_shoulder_r",
+          "arm_upper_l",
+          "arm_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
           },
           {
             "type": "kevlar_layered",
             "covered_by_mat": 100,
-            "thickness": 3.0,
+            "thickness": 1.5,
             "ignore_sheet_thickness": true
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 10,
-        "coverage": 100,
-        "covers": [
-          "leg_l",
-          "leg_r"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 30,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 16,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_back_r",
-          "hand_back_l"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
             "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
+        ],
+        "specifically_covers": [
+          "arm_elbow_l",
+          "arm_elbow_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
           },
           {
-            "type": "butyl_rubber",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.0
           }
+        ]
+      },
+      {
+        "covers": [
+          "arm_l",
+          "arm_r"
         ],
-        "encumbrance": 0,
+        "specifically_covers": [
+          "arm_lower_l",
+          "arm_lower_r"
+        ],
         "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_hip_l",
+          "leg_hip_r",
+          "leg_upper_l",
+          "leg_upper_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 6,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar_layered",
+            "covered_by_mat": 100,
+            "thickness": 1.5,
+            "ignore_sheet_thickness": true
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_knee_l",
+          "leg_knee_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          }
+        ]
+      },
+      {
+        "covers": [
+          "leg_l",
+          "leg_r"
+        ],
+        "specifically_covers": [
+          "leg_lower_l",
+          "leg_lower_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
         "covers": [
           "hand_l",
           "hand_r"
         ],
         "specifically_covers": [
-          "hand_palm_r",
-          "hand_wrist_r",
-          "hand_palm_l",
-          "hand_wrist_l"
+          "hand_back_l",
+          "hand_back_r"
         ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 9,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
             "thickness": 2.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_palm_l",
+          "hand_palm_r",
+          "hand_wrist_l",
+          "hand_wrist_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          }
+        ]
+      },
+      {
+        "covers": [
+          "hand_l",
+          "hand_r"
+        ],
+        "specifically_covers": [
+          "hand_fingers_l",
+          "hand_fingers_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.0
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.4
           },
           {
             "type": "kevlar",
@@ -2059,56 +2423,10 @@
             "type": "lycra",
             "covered_by_mat": 100,
             "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "hand_l",
-          "hand_r"
-        ],
-        "specifically_covers": [
-          "hand_fingers_r",
-          "hand_fingers_l"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       },
       {
-        "material": [
-          {
-            "type": "nomex",
-            "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "thermo_resin",
-            "covered_by_mat": 85,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 100,
-            "thickness": 1.0
-          },
-          {
-            "type": "kevlar",
-            "covered_by_mat": 90,
-            "thickness": 1.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
-          }
-        ],
-        "encumbrance": 18,
-        "coverage": 100,
         "covers": [
           "foot_l",
           "foot_r"
@@ -2119,38 +2437,33 @@
           "foot_ankle_r",
           "foot_heel_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 11,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
-            "covered_by_mat": 25,
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 85,
             "thickness": 1.0
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -2159,38 +2472,33 @@
           "foot_arch_l",
           "foot_arch_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
-      },
-      {
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
         "material": [
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           },
           {
-            "type": "hc_steel",
+            "type": "nylon",
             "covered_by_mat": 100,
-            "thickness": 1.0
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 35,
+            "thickness": 1.5
           },
           {
             "type": "kevlar",
             "covered_by_mat": 100,
-            "thickness": 2.0
-          },
-          {
-            "type": "butyl_rubber",
-            "covered_by_mat": 100,
-            "thickness": 0.2
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
+        ]
+      },
+      {
         "covers": [
           "foot_l",
           "foot_r"
@@ -2199,14 +2507,43 @@
           "foot_toes_l",
           "foot_toes_r"
         ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        "coverage": 100,
+        "encumbrance": 0,
+        "breathability": "AVERAGE",
+        "material": [
+          {
+            "type": "nomex",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          },
+          {
+            "type": "nylon",
+            "covered_by_mat": 100,
+            "thickness": 0.5
+          },
+          {
+            "type": "thermo_resin",
+            "covered_by_mat": 100,
+            "thickness": 2.5
+          },
+          {
+            "type": "kevlar",
+            "covered_by_mat": 100,
+            "thickness": 1.5
+          }
+        ]
       },
       {
+        "covers": [
+          "foot_l",
+          "foot_r"
+        ],
+        "specifically_covers": [
+          "foot_sole_l",
+          "foot_sole_r"
+        ],
+        "coverage": 100,
+        "encumbrance": 0,
         "material": [
           {
             "type": "rubber",
@@ -2216,25 +2553,9 @@
           {
             "type": "nomex",
             "covered_by_mat": 100,
-            "thickness": 2.0
+            "thickness": 1.5
           }
-        ],
-        "encumbrance": 0,
-        "coverage": 100,
-        "covers": [
-          "foot_l",
-          "foot_r"
-        ],
-        "specifically_covers": [
-          "foot_sole_l",
-          "foot_sole_r"
-        ],
-        "layers": [
-          "NORMAL",
-          "OUTER"
-        ],
-        "breathability": "IMPERMEABLE",
-        "volume_encumber_modifier": 0.2
+        ]
       }
     ],
     "use_action": [
@@ -2243,6 +2564,201 @@
         "menu_text": "Suit controls",
         "effect_on_conditions": [
           "EOC_NOOSPHERE_SUIT_MENU_SCBA"
+        ]
+      }
+    ],
+    "weight": "7400 g",
+    "volume": "12 L",
+    "warmth": 15,
+    "material": [
+      "nomex",
+      "kevlar_layered",
+      "nylon",
+      "thermo_resin"
+    ]
+  },
+  {
+    "type": "material",
+    "id": "noosphere_ballistic_ceramic",
+    "name": "Boron-Carbide Ceramic",
+    "copy-from": "ceramic",
+    "chip_resist": 36,
+    "resist": {
+      "bash": 2.0,
+      "cut": 2.6,
+      "acid": 10,
+      "heat": 12,
+      "bullet": 2.6
+    }
+  },
+  {
+    "id": "noosphere_hub01_plate_ceramic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "Hub 01 boron-carbide ceramic plate"
+    },
+    "description": "A heavy, slightly concave ballistic plate made of dark ceramic with a tough polymer outer wrap.  \"STRIKE FACE — HUB 01\" is stenciled across the front.  Intended to be worn in a plate carrier, it can withstand several high-powered rifle rounds before cracking.",
+    "looks_like": "esapi_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "2500 g",
+    "volume": "1915 ml",
+    "longest_side": "32 cm",
+    "price": "1500 USD",
+    "price_postapoc": "55 USD",
+    "material": [
+      "noosphere_ballistic_ceramic"
+    ],
+    "material_thickness": 25,
+    "non_functional": "noosphere_hub01_plate_ceramic_broken",
+    "damage_verb": "makes a sharp crack as the ceramic strike face fractures",
+    "flags": [
+      "ABLATIVE_LARGE",
+      "CANT_WEAR",
+      "NO_SALVAGE",
+      "NO_REPAIR"
+    ],
+    "armor": [
+      {
+        "encumbrance": 2,
+        "coverage": 45,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_plate_ceramic_broken",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "compromised Hub 01 ceramic plate"
+    },
+    "description": "A heavy Hub 01 ceramic front plate that has been cracked by damage.  It no longer provides reliable protection, but it's still just as heavy.",
+    "looks_like": "destroyed_large_ceramic_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "2500 g",
+    "volume": "1915 ml",
+    "longest_side": "32 cm",
+    "price": "0 cent",
+    "price_postapoc": "1 cent",
+    "material": [
+      "damaged_ceramic"
+    ],
+    "material_thickness": 25,
+    "flags": [
+      "ABLATIVE_LARGE",
+      "CANT_WEAR",
+      "NO_SALVAGE",
+      "NO_REPAIR"
+    ],
+    "armor": [
+      {
+        "encumbrance": 2,
+        "coverage": 45,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_upper"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_side_plate_ceramic",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "Hub 01 boron-carbide ceramic side plate"
+    },
+    "description": "A compact side ballistic plate made of dark ceramic with a tough polymer outer wrap.  \"STRIKE FACE — HUB 01\" is stenciled across the front.  Intended for side plate pockets, it can withstand several high-powered rifle rounds before cracking.",
+    "looks_like": "esbi_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "993 g",
+    "volume": "774 ml",
+    "longest_side": "20 cm",
+    "price": "900 USD",
+    "price_postapoc": "35 USD",
+    "material": [
+      "noosphere_ballistic_ceramic"
+    ],
+    "material_thickness": 25,
+    "non_functional": "noosphere_hub01_side_plate_ceramic_broken",
+    "damage_verb": "makes a sharp crack as the ceramic strike face fractures",
+    "flags": [
+      "ABLATIVE_MEDIUM",
+      "CANT_WEAR",
+      "NO_SALVAGE",
+      "NO_REPAIR"
+    ],
+    "armor": [
+      {
+        "encumbrance": 1,
+        "coverage": 35,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_lower"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noosphere_hub01_side_plate_ceramic_broken",
+    "type": "ITEM",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "name": {
+      "str": "compromised Hub 01 ceramic side plate"
+    },
+    "description": "A Hub 01 ceramic side plate that has been cracked by damage.  It no longer provides reliable protection, but it's still just as heavy.",
+    "looks_like": "destroyed_medium_ceramic_plate",
+    "symbol": ",",
+    "color": "dark_gray",
+    "weight": "993 g",
+    "volume": "774 ml",
+    "longest_side": "20 cm",
+    "price": "0 cent",
+    "price_postapoc": "1 cent",
+    "material": [
+      "damaged_ceramic"
+    ],
+    "material_thickness": 25,
+    "flags": [
+      "ABLATIVE_MEDIUM",
+      "CANT_WEAR",
+      "NO_SALVAGE",
+      "NO_REPAIR"
+    ],
+    "armor": [
+      {
+        "encumbrance": 1,
+        "coverage": 35,
+        "covers": [
+          "torso"
+        ],
+        "specifically_covers": [
+          "torso_lower"
         ]
       }
     ]

@@ -18,7 +18,9 @@
         { "item": "noosphere_hub_recon_goggles", "prob": 30 },
         { "item": "noosphere_hip_exo", "prob": 25 },
         { "item": "noosphere_ups_pouch", "prob": 90 },
-        { "item": "battery_ups", "count": [ 1, 3 ], "prob": 85 }
+        { "item": "battery_ups", "count": [ 1, 3 ], "prob": 85 },
+        { "item": "noosphere_hub01_plate_ceramic", "prob": 30 },
+        { "item": "noosphere_hub01_side_plate_ceramic", "prob": 25 }
       ]
     }
   },
@@ -270,6 +272,16 @@
         "topic": "TALK_ROBOFAC_INTERCOM_CANISTER_BOUGHT"
       },
       {
+        "text": "[6 HGC] Purchase a set of Hub 01 boron-carbide ceramic plates (front, back, sides).",
+        "condition": { "u_has_items": { "item": "RobofacCoin", "count": 6 } },
+        "effect": [
+          { "u_consume_item": "RobofacCoin", "count": 6, "popup": true },
+          { "u_spawn_item": "noosphere_hub01_plate_ceramic", "count": 2 },
+          { "u_spawn_item": "noosphere_hub01_side_plate_ceramic", "count": 2 }
+        ],
+        "topic": "TALK_ROBOFAC_INTERCOM_PLATES_CERAMIC_BOUGHT"
+      },
+      {
         "text": "[4 HGC] Purchase a set of Hub 01 UHMWPE-steel ballistic plates (front, back, sides).",
         "condition": {
           "and": [
@@ -343,7 +355,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_SKAT9_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A heavy crate slides out of the bulk transfer hatch: an olive-camo hazardous excursion suit, a charged heavy battery, a CBRN filter canister, and an internal compressed air cylinder.  \"Environmental and frag chassis first.  Slot front, back, and side ballistic plates into the carrier before taking rifle fire.\"",
+    "dynamic_line": "&A heavy crate slides out of the bulk transfer hatch containing the olive-drab suit, a charged battery, a filter, and an air cylinder.  \"Standard issue.  Check the seals and slot your plates before heading out.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
@@ -351,7 +363,15 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_PLATES_BASIC_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 polymer-steel ballistic plates.  \"Good against fragments, pistol rounds, and rough handling.  Easy to patch up in the field.\"",
+    "dynamic_line": "&A flat parcel thuds into the transfer tray holding four polymer-steel plates.  \"Requisition complete.\"",
+    "responses": [
+      { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
+    ]
+  },
+  {
+    "id": "TALK_ROBOFAC_INTERCOM_PLATES_CERAMIC_BOUGHT",
+    "type": "talk_topic",
+    "dynamic_line": "&A heavy padded parcel thuds into the transfer tray holding four dark ceramic plates.  \"Requisition complete.  Replace them once the strike face fractures.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
@@ -359,7 +379,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_PLATES_UHMWPE_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A flat parcel thuds into the transfer tray: two front/back and two side Hub 01 UHMWPE-steel ballistic plates.  \"Same mold weight as the standard set, upgraded polyethylene backer.  Built to shrug off rifle ball without shattering.\"",
+    "dynamic_line": "&A flat parcel thuds into the transfer tray holding four lightweight UHMWPE-steel plates.  \"Requisition complete.  Handle the surface stock well.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
@@ -367,7 +387,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_CANISTER_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A lead-lined olive cylinder rolls into the transfer tray, fitted with a steel belt clip and heavy locking latches.  \"Throw the stasis latches once a specimen is inside to kill its resonance and passive effects for transport back here.\"",
+    "dynamic_line": "&A lead-lined olive cylinder rolls into the transfer tray.  \"Seal specimens inside before bringing them back to the facility.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
@@ -375,7 +395,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_RECON_GOGGLES_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A padded hard case slides into the transfer tray containing low-profile Hub 01 recon goggles and a medium battery cell.  \"Same dual light-amp and thermal optics as the modular headgear, stripped down to clip onto any standard NVG shroud.\"",
+    "dynamic_line": "&A padded hard case slides into the transfer tray containing the recon goggles and a battery cell.  \"Requisition complete.  Compatible with standard helmet shrouds.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]
@@ -383,7 +403,7 @@
   {
     "id": "TALK_ROBOFAC_INTERCOM_HIP_EXO_BOUGHT",
     "type": "talk_topic",
-    "dynamic_line": "&A compact crate slides out of the bulk transfer hatch holding a lightweight aluminum-and-polymer hip frame and a big tool battery.  \"Not a combat exo—no armor to speak of, just brushless assist on long hauls.  Toggle it on when you need it.\"",
+    "dynamic_line": "&A compact crate slides out of the bulk transfer hatch holding the hip frame and a tool battery.  \"Requisition complete.  Keep it clear of heavy impacts.\"",
     "responses": [
       { "text": "Thanks.", "topic": "TALK_ROBOFAC_INTERCOM_ARMOR_REQUEST" }
     ]

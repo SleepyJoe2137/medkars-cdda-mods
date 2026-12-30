@@ -1,6 +1,27 @@
 [
   {
     "type": "item_group",
+    "id": "noosphere_hunter_plate_set",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "collection": [
+          { "item": "noosphere_hub01_plate_basic", "count": 2 },
+          { "item": "noosphere_hub01_side_plate_basic", "count": 2 }
+        ],
+        "prob": 75
+      },
+      {
+        "collection": [
+          { "item": "noosphere_hub01_plate_ceramic", "count": 2 },
+          { "item": "noosphere_hub01_side_plate_ceramic", "count": 2 }
+        ],
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
     "id": "noosphere_skat9_ballistic_loaded",
     "subtype": "collection",
     "container-item": "noosphere_skat9_suit",
@@ -21,12 +42,7 @@
         "charges": 40
       },
       {
-        "item": "noosphere_hub01_plate_basic",
-        "count": 2
-      },
-      {
-        "item": "noosphere_hub01_side_plate_basic",
-        "count": 2
+        "group": "noosphere_hunter_plate_set"
       }
     ]
   },
@@ -52,12 +68,7 @@
         "charges": 40
       },
       {
-        "item": "noosphere_hub01_plate_basic",
-        "count": 2
-      },
-      {
-        "item": "noosphere_hub01_side_plate_basic",
-        "count": 2
+        "group": "noosphere_hunter_plate_set"
       },
       {
         "item": "military_nvg"
@@ -86,12 +97,7 @@
         "charges": 40
       },
       {
-        "item": "noosphere_hub01_plate_basic",
-        "count": 2
-      },
-      {
-        "item": "noosphere_hub01_side_plate_basic",
-        "count": 2
+        "group": "noosphere_hunter_plate_set"
       },
       {
         "item": "noosphere_hub_recon_goggles"
